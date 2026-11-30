@@ -14,6 +14,7 @@ import {
   removeTaskAttachmentAction,
   fetchClienteEquipeAction,
 } from "@/lib/tarefas/upload-actions";
+import { AttachmentThumb } from "./AttachmentThumb";
 import { createClient } from "@/lib/supabase/client";
 import type { TaskLink } from "@/lib/tarefas/queries";
 
@@ -480,13 +481,14 @@ export function TaskForm({
 
       {/* Anexos */}
       <div className="space-y-2">
-        <Label className="flex items-center gap-1.5"><ImageIcon className="h-3.5 w-3.5" /> Anexos / prints (opcional)</Label>
+        <Label className="flex items-center gap-1.5"><ImageIcon className="h-3.5 w-3.5" /> Anexos / prints / PDF (opcional)</Label>
         <div className="rounded-lg border border-dashed bg-muted/20 p-4">
           <div className="flex flex-wrap gap-2">
             {attachments.map((url) => (
               <div key={url} className="group relative h-20 w-20 overflow-hidden rounded-md border bg-muted">
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src={url} alt="" className="h-full w-full object-cover" />
+                <a href={url} target="_blank" rel="noopener noreferrer" className="block h-full w-full">
+                  <AttachmentThumb url={url} />
+                </a>
                 <button
                   type="button"
                   onClick={() => onRemoveAttachment(url)}
@@ -511,7 +513,7 @@ export function TaskForm({
             </label>
           </div>
           <p className="mt-2 text-[10px] text-muted-foreground">
-            Imagens: PNG, JPEG, WebP ou GIF. Máx 5MB cada, até 10 arquivos.
+            Imagens (PNG, JPEG, WebP, GIF) ou PDF. Máx 15MB cada.
           </p>
           {uploadError && <p className="mt-1 text-xs text-destructive">{uploadError}</p>}
         </div>

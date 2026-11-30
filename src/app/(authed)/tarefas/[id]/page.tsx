@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { AttachmentThumb } from "@/components/tarefas/AttachmentThumb";
 import { ArrowLeft, CheckCircle2, History, Pencil, SearchX, Trash2 } from "lucide-react";
 import { requireAuth } from "@/lib/auth/session";
 import type { CurrentUser } from "@/lib/auth/session";
@@ -329,8 +330,7 @@ export default async function TarefaPage({
               <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
                 {task.attachment_urls?.map((url) => (
                   <a key={url} href={url} target="_blank" rel="noopener noreferrer" className="block aspect-square overflow-hidden rounded-lg border bg-muted">
-                    {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img src={url} alt="anexo" className="h-full w-full object-cover transition-transform hover:scale-105" />
+                    <AttachmentThumb url={url} className="transition-transform hover:scale-105" />
                   </a>
                 ))}
               </div>
