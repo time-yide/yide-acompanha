@@ -99,7 +99,7 @@ export function HorariosDePico({ peakByHour }: { peakByHour: number[][] }) {
   return (
     <Card className="space-y-3 p-4">
       <h3 className="text-sm font-semibold">Horários de pico</h3>
-      <div className="grid grid-cols-[auto_repeat(7,1fr)] gap-1 text-[10px]">
+      <div className="grid grid-cols-[auto_repeat(7,minmax(0,1fr))] gap-1 text-[10px]">
         <div />
         {DIAS.map((d) => (
           <div key={d} className="text-center text-muted-foreground">

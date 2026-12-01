@@ -11,6 +11,8 @@ export interface TempEvent {
   fim: string;
   criado_por?: string | null;
   participantes_ids?: string[] | null;
+  /** Videomaker designado (gravações). Conta como quem faz o evento. */
+  videomaker_assigned_id?: string | null;
 }
 
 export interface PersonLoad {
@@ -80,11 +82,19 @@ export function getPeriodRange(period: TempPeriod, reference: Date = new Date())
   return { start: new Date(startUtcMs), end: new Date(endUtcMs) };
 }
 
+/**
+ * Quem do time FAZ o evento: participantes + videomaker designado. Quem só
+ * criou/agendou NÃO conta — assessor que marca gravação pro videomaker, ou a
+ * coordenação que agenda pra equipe, não está ocupado naquele horário. (Antes
+ * o criador contava e inflava a carga de quem agenda: a coordenadora aparecia
+ * com o dobro de eventos.) Só quando o evento não lista ninguém é que o
+ * criador vale — é um compromisso dele mesmo.
+ */
 function involvedTeamMembers(e: TempEvent, teamSet: Set<string>): string[] {
-  const ids = new Set<string>();
-  if (e.criado_por && teamSet.has(e.criado_por)) ids.add(e.criado_por);
-  for (const p of e.participantes_ids ?? []) if (teamSet.has(p)) ids.add(p);
-  return [...ids];
+  const pessoas = new Set<string>(e.participantes_ids ?? []);
+  if (e.videomaker_assigned_id) pessoas.add(e.videomaker_assigned_id);
+  if (pessoas.size === 0 && e.criado_por) pessoas.add(e.criado_por);
+  return [...pessoas].filter((id) => teamSet.has(id));
 }
 
 /** Agrega os eventos de UM período nas 4 métricas, restrito ao time. */
@@ -174,10 +184,11 @@ async function fetchTeamEventsInRange(start: Date, end: Date): Promise<TempEvent
   const supabase = createServiceRoleClient();
   const { data } = await supabase
     .from("calendar_events")
-    .select("inicio, fim, criado_por, participantes_ids")
+    .select("inicio, fim, criado_por, participantes_ids, videomaker_assigned_id")
     .gte("inicio", start.toISOString())
     .lt("inicio", end.toISOString());
-  return (data ?? []) as TempEvent[];
+  // videomaker_assigned_id existe no banco mas não nos tipos gerados (queries.ts lê igual).
+  return (data ?? []) as unknown as TempEvent[];
 }
 
 export interface TemperaturaResult {
@@ -186,32 +197,51 @@ export interface TemperaturaResult {
   temperatura: Temperatura;
   trend: Trend;
   teamMemberIds: string[];
+  /** id → nome dos membros do time (só pra exibição). */
+  nomes: Record<string, string>;
+}
+
+async function fetchNomes(ids: string[]): Promise<Record<string, string>> {
+  if (ids.length === 0) return {};
+  const supabase = createServiceRoleClient();
+  const { data } = await supabase.from("profiles").select("id, nome").in("id", ids);
+  const nomes: Record<string, string> = {};
+  for (const p of data ?? []) nomes[p.id] = p.nome;
+  return nomes;
 }
 
 async function _getTemperaturaImpl(
   coordinatorId: string,
-  refIso: string,
+  rangeStartIso: string,
   period: TempPeriod,
 ): Promise<TemperaturaResult> {
-  const teamMemberIds = await fetchTeamMemberIds(coordinatorId);
-  const range = getPeriodRange(period, new Date(refIso));
+  const range = getPeriodRange(period, new Date(rangeStartIso));
 
-  const events = await fetchTeamEventsInRange(range.start, range.end);
-  const temperatura = aggregateTemperatura(events, teamMemberIds);
-
-  // 4 períodos anteriores para a tendência. Iteramos a partir do início do
-  // período atual e voltamos um período por vez usando getPeriodRange no
-  // instante imediatamente anterior ao início — assim funciona pra mês/
-  // trimestre sem depender do tamanho fixo do período.
-  const previousTotals: number[] = [];
+  // 4 períodos anteriores para a tendência. Voltamos um período por vez usando
+  // getPeriodRange no instante imediatamente anterior ao início — funciona pra
+  // mês/trimestre sem depender do tamanho fixo do período. Cálculo puro (sem
+  // banco), então dá pra disparar todas as consultas em paralelo abaixo.
+  const previousRanges: PeriodRange[] = [];
   let cursorStart = range.start;
   for (let i = 1; i <= 4; i++) {
-    const prevRef = new Date(cursorStart.getTime() - 1);
-    const prev = getPeriodRange(period, prevRef);
-    const evs = await fetchTeamEventsInRange(prev.start, prev.end);
-    previousTotals.push(aggregateTemperatura(evs, teamMemberIds).total);
+    const prev = getPeriodRange(period, new Date(cursorStart.getTime() - 1));
+    previousRanges.push(prev);
     cursorStart = prev.start;
   }
+
+  // Antes eram 5 consultas de eventos + time + nomes, uma depois da outra.
+  // Agora tudo que não depende entre si sai junto.
+  const [teamMemberIds, events, ...previousEvents] = await Promise.all([
+    fetchTeamMemberIds(coordinatorId),
+    fetchTeamEventsInRange(range.start, range.end),
+    ...previousRanges.map((r) => fetchTeamEventsInRange(r.start, r.end)),
+  ]);
+  const nomes = await fetchNomes(teamMemberIds);
+
+  const temperatura = aggregateTemperatura(events, teamMemberIds);
+  const previousTotals = previousEvents.map(
+    (evs) => aggregateTemperatura(evs, teamMemberIds).total,
+  );
 
   const trend = computeTrend(temperatura.total, previousTotals);
   return {
@@ -220,29 +250,30 @@ async function _getTemperaturaImpl(
     temperatura,
     trend,
     teamMemberIds,
+    nomes,
   };
 }
 
 /**
- * Versão cacheada por (coordenador + referência + período). Service-role only
- * (roda dentro de unstable_cache, sem request context). Tag "calendar" —
- * invalida junto com as mutations de evento.
+ * Versão cacheada por (coordenador + início do período + período).
+ * Service-role only (roda dentro de unstable_cache, sem request context).
+ * Tag "calendar" — invalida junto com as mutations de evento.
  */
 export async function getTemperaturaForCoordinator(
   coordinatorId: string,
   ref: Date,
   period: TempPeriod,
 ): Promise<TemperaturaResult> {
-  const refIso = ref.toISOString();
-  // IMPORTANTE: os parâmetros que variam (coordenador + referência + período)
-  // vão na CHAVE do unstable_cache (keyParts), não só como argumento. Passar só
-  // como argumento não estava diferenciando as entradas nesta versão do Next, e
-  // trocar semana/mês/trimestre servia sempre o mesmo resultado (números não
-  // mudavam). Com os params na chave, cada combinação tem sua própria entrada.
+  // A chave usa o INÍCIO DO PERÍODO, não a data de referência crua. Sem `?ref`
+  // a página passa `new Date()` (muda a cada milissegundo) → a chave nunca se
+  // repetia e o cache nunca acertava: toda visita refazia todas as consultas.
+  // Os params que variam vão em keyParts (só como argumento não diferenciava
+  // as entradas nesta versão do Next).
+  const rangeStartIso = getPeriodRange(period, ref).start.toISOString();
   const cached = unstable_cache(
-    async () => _getTemperaturaImpl(coordinatorId, refIso, period),
-    // v4: params (coord/ref/period) movidos pra keyParts — corrige o filtro por período.
-    ["calendario-temperatura-v4", coordinatorId, refIso, period],
+    async () => _getTemperaturaImpl(coordinatorId, rangeStartIso, period),
+    // v5: chave pelo início do período + `nomes` no resultado + carga só de quem faz.
+    ["calendario-temperatura-v5", coordinatorId, rangeStartIso, period],
     { revalidate: 300, tags: ["calendar"] },
   );
   return cached();

@@ -11,18 +11,18 @@ export function CargaPorPessoa({ byPerson, nomes }: { byPerson: PersonLoad[]; no
       ) : (
         <div className="space-y-1.5">
           {byPerson.map((p) => {
-            const horas = Math.round((p.minutes / 60) * 10) / 10;
+            const horas = (Math.round((p.minutes / 60) * 10) / 10).toLocaleString("pt-BR");
             const overloaded = p.count >= maxCount && maxCount > 1;
             return (
               <div key={p.userId} className="flex items-center gap-2 text-xs">
-                <span className="w-28 truncate text-muted-foreground">{nomes[p.userId] ?? "—"}</span>
+                <span className="w-28 shrink-0 truncate text-muted-foreground" title={nomes[p.userId]}>{nomes[p.userId] ?? "—"}</span>
                 <div className="h-4 flex-1 overflow-hidden rounded bg-muted">
                   <div
                     className={overloaded ? "h-full rounded bg-destructive" : "h-full rounded bg-primary"}
                     style={{ width: `${(p.count / maxCount) * 100}%` }}
                   />
                 </div>
-                <span className="w-20 text-right tabular-nums">
+                <span className="w-24 shrink-0 text-right tabular-nums">
                   {p.count} ev · {horas}h
                 </span>
               </div>
