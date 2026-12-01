@@ -75,7 +75,9 @@ export function GravadorReuniao({ clientId, tituloInicial = "", autoAbrir = fals
       }
 
       chunksRef.current = [];
-      const rec = new MediaRecorder(dest.stream, { mimeType: "audio/webm" });
+      // 32 kbps (voz): ~14 MB/hora. O padrão do Chrome (~128 kbps) passava do
+      // limite de 25 MB do Groq Whisper em reuniões de ~25+ min (erro 413).
+      const rec = new MediaRecorder(dest.stream, { mimeType: "audio/webm", audioBitsPerSecond: 32_000 });
       rec.ondataavailable = (e) => { if (e.data.size > 0) chunksRef.current.push(e.data); };
       rec.onstop = () => void finalizar();
       rec.start(1000);
