@@ -29,16 +29,26 @@ describe("aggregateTemperatura", () => {
     expect(t.total).toBe(3);
   });
 
-  it("carga por pessoa: conta e soma minutos por participante OU criador, ordenado desc", () => {
+  it("carga por pessoa: conta quem participa; criador só quando o evento não lista ninguém", () => {
     const events: TempEvent[] = [
-      ev("2026-07-20T09:00:00Z", "2026-07-20T11:00:00Z", "ana", ["bruno"]), // ana(criador) + bruno(part), 120min
-      ev("2026-07-21T09:00:00Z", "2026-07-21T10:00:00Z", "ana"), // ana, 60min
+      ev("2026-07-20T09:00:00Z", "2026-07-20T11:00:00Z", "ana", ["bruno"]), // ana só agendou → só bruno, 120min
+      ev("2026-07-21T09:00:00Z", "2026-07-21T10:00:00Z", "ana"), // sem participantes → ana, 60min
+      ev("2026-07-22T09:00:00Z", "2026-07-22T10:00:00Z", "ana", ["ana", "bruno"]), // ana participa também, 60min
     ];
     const t = aggregateTemperatura(events, team);
     expect(t.byPerson).toEqual([
-      { userId: "ana", count: 2, minutes: 180 },
-      { userId: "bruno", count: 1, minutes: 120 },
+      { userId: "bruno", count: 2, minutes: 180 },
+      { userId: "ana", count: 2, minutes: 120 },
     ]);
+    expect(t.total).toBe(3);
+  });
+
+  it("videomaker designado conta na carga mesmo fora de participantes_ids", () => {
+    const events: TempEvent[] = [
+      { inicio: "2026-07-20T09:00:00Z", fim: "2026-07-20T10:00:00Z", criado_por: "ana", participantes_ids: [], videomaker_assigned_id: "bruno" },
+    ];
+    const t = aggregateTemperatura(events, team);
+    expect(t.byPerson).toEqual([{ userId: "bruno", count: 1, minutes: 60 }]);
   });
 
   it("evento com mais de 24h (bloco longo / erro de data) não conta como carga em horas", () => {
@@ -48,8 +58,8 @@ describe("aggregateTemperatura", () => {
       ev("2026-07-21T09:00:00Z", "2026-07-21T10:00:00Z", "ana"), // 60min normal
     ];
     const t = aggregateTemperatura(events, team);
-    // ana: 2 eventos, mas só 60min de carga (o de 10 anos vira 0).
-    expect(t.byPerson).toContainEqual({ userId: "ana", count: 2, minutes: 60 });
+    // ana: só o evento normal (no longo ela só agendou), 60min.
+    expect(t.byPerson).toContainEqual({ userId: "ana", count: 1, minutes: 60 });
     // bruno: participou do evento longo → conta como 1 evento, 0 min.
     expect(t.byPerson).toContainEqual({ userId: "bruno", count: 1, minutes: 0 });
     // o evento longo ainda conta no total.

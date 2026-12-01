@@ -1,4 +1,3 @@
-import { createServiceRoleClient } from "@/lib/supabase/service-role";
 import { getTemperaturaForCoordinator, type TempPeriod } from "@/lib/calendario/temperatura";
 import { DiasMaisCheios } from "./DiasMaisCheios";
 import { CargaPorPessoa } from "./CargaPorPessoa";
@@ -14,27 +13,29 @@ export async function TemperaturaSection({
   refDate: Date;
   period: TempPeriod;
 }) {
-  const { temperatura, trend, teamMemberIds } = await getTemperaturaForCoordinator(
+  // Nomes do time já vêm no resultado cacheado (antes era 1 consulta extra
+  // fora do cache a cada visita).
+  const { temperatura, trend, nomes } = await getTemperaturaForCoordinator(
     coordinatorId,
     refDate,
     period,
   );
 
-  // Nomes dos membros do time (fora do cache — só para exibição).
-  const supabase = createServiceRoleClient();
-  const { data: profs } = await supabase
-    .from("profiles")
-    .select("id, nome")
-    .in("id", teamMemberIds.length ? teamMemberIds : ["00000000-0000-0000-0000-000000000000"]);
-  const nomes: Record<string, string> = {};
-  for (const p of profs ?? []) nomes[p.id] = p.nome;
-
+  // Layout: tendência numa faixa compacta no topo; embaixo, à esquerda os dois
+  // gráficos de barras empilhados e à direita o mapa de calor (o mais alto).
+  // Assim nenhum card estica pra acompanhar a altura do vizinho e sobra buraco.
   return (
-    <div className="grid grid-cols-1 gap-3 md:grid-cols-2">
-      <DiasMaisCheios byWeekday={temperatura.byWeekday} />
+    <div className="space-y-3">
       <Tendencia trend={trend} />
-      <CargaPorPessoa byPerson={temperatura.byPerson} nomes={nomes} />
-      <HorariosDePico peakByHour={temperatura.peakByHour} />
+      <div className="grid grid-cols-1 items-start gap-3 lg:grid-cols-2">
+        <div className="min-w-0 space-y-3">
+          <DiasMaisCheios byWeekday={temperatura.byWeekday} />
+          <CargaPorPessoa byPerson={temperatura.byPerson} nomes={nomes} />
+        </div>
+        <div className="min-w-0">
+          <HorariosDePico peakByHour={temperatura.peakByHour} />
+        </div>
+      </div>
     </div>
   );
 }
