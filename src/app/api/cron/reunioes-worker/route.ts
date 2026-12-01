@@ -33,6 +33,15 @@ export async function GET(req: Request) {
 
   const results: Array<{ id: string; ok: boolean; msg: string }> = [];
   for (const job of (jobs ?? [])) {
+    // Reserva atômica: com o cron a cada 2 min e maxDuration de 5 min, duas
+    // execuções podem ver o mesmo job 'pending'. Só processa quem virar o status.
+    const { data: claimed } = await sb
+      .from("meeting_processing_jobs")
+      .update({ status: "running", started_at: new Date().toISOString() })
+      .eq("id", job.id)
+      .eq("status", "pending")
+      .select("id");
+    if (!claimed || claimed.length === 0) continue;
     try {
       const msg = job.step === "summarization" ? await processarResumo(sb, job) : await processarTranscricao(sb, job);
       results.push({ id: job.id, ok: true, msg });
@@ -50,8 +59,6 @@ export async function GET(req: Request) {
 
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 async function processarTranscricao(sb: SB, job: any): Promise<string> {
-  await sb.from("meeting_processing_jobs").update({ status: "running", started_at: new Date().toISOString() }).eq("id", job.id);
-
   const { data: rec } = await sb
     .from("meeting_recordings")
     .select("audio_url")
@@ -104,8 +111,6 @@ async function processarTranscricao(sb: SB, job: any): Promise<string> {
 
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 async function processarResumo(sb: SB, job: any): Promise<string> {
-  await sb.from("meeting_processing_jobs").update({ status: "running", started_at: new Date().toISOString() }).eq("id", job.id);
-
   const { data: tr } = await sb.from("meeting_transcripts").select("texto_completo").eq("meeting_id", job.meeting_id).order("created_at", { ascending: false }).limit(1).maybeSingle();
   if (!tr?.texto_completo) throw new Error("sem transcrição pra resumir");
 
