@@ -14,7 +14,7 @@ export function Tendencia({ trend }: { trend: Trend }) {
         ? "text-amber-600"
         : "text-muted-foreground";
   return (
-    <Card className="flex flex-wrap items-center gap-x-6 gap-y-2 p-4">
+    <Card className="flex-row flex-wrap items-center gap-x-6 gap-y-2 p-4">
       <div className="flex items-baseline gap-2">
         <span className="text-3xl font-bold tabular-nums">{trend.current}</span>
         <span className="text-sm text-muted-foreground">
