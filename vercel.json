@@ -14,7 +14,7 @@
     { "path": "/api/cron/refresh-gmb", "schedule": "0 6 * * *" },
     { "path": "/api/cron/dados-snapshot", "schedule": "0 7 * * *" },
     { "path": "/api/cron/editor-ia-worker", "schedule": "*/15 * * * *" },
-    { "path": "/api/cron/reunioes-worker", "schedule": "*/15 * * * *" },
+    { "path": "/api/cron/reunioes-worker", "schedule": "*/2 * * * *" },
     { "path": "/api/cron/gravacoes-pendentes", "schedule": "*/15 * * * *" },
     { "path": "/api/cron/calendar-recurrence-extend", "schedule": "0 5 * * *" },
     { "path": "/api/cron/weekly-report-generate", "schedule": "0 12 * * 1" },
