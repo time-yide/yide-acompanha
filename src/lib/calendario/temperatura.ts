@@ -186,7 +186,11 @@ async function fetchTeamEventsInRange(start: Date, end: Date): Promise<TempEvent
     .from("calendar_events")
     .select("inicio, fim, criado_por, participantes_ids, videomaker_assigned_id")
     .gte("inicio", start.toISOString())
-    .lt("inicio", end.toISOString());
+    .lt("inicio", end.toISOString())
+    // Gravação cancelada não é carga (mesmo critério do Audiovisual). O `or`
+    // com is.null é obrigatório: .neq sozinho também descartaria reuniões e
+    // eventos da agência, que têm videomaker_status NULL.
+    .or("videomaker_status.is.null,videomaker_status.neq.cancelled");
   // videomaker_assigned_id existe no banco mas não nos tipos gerados (queries.ts lê igual).
   return (data ?? []) as unknown as TempEvent[];
 }
@@ -272,8 +276,8 @@ export async function getTemperaturaForCoordinator(
   const rangeStartIso = getPeriodRange(period, ref).start.toISOString();
   const cached = unstable_cache(
     async () => _getTemperaturaImpl(coordinatorId, rangeStartIso, period),
-    // v5: chave pelo início do período + `nomes` no resultado + carga só de quem faz.
-    ["calendario-temperatura-v5", coordinatorId, rangeStartIso, period],
+    // v6: gravações canceladas fora da conta.
+    ["calendario-temperatura-v6", coordinatorId, rangeStartIso, period],
     { revalidate: 300, tags: ["calendar"] },
   );
   return cached();
