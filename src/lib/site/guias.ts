@@ -1152,6 +1152,60 @@ A Yide faz fotos e vídeo de eventos corporativos em Cuiabá e Várzea Grande, c
       { pergunta: "Quem faz fotos e vídeos de eventos corporativos em Cuiabá?", resposta: "A Yide Digital faz a cobertura de eventos corporativos em Cuiabá e Várzea Grande, com fotógrafo e videomaker, stories no mesmo dia e vídeo resumo." },
     ],
   },
+  {
+    slug: "quanto-custa-gestao-de-ifood",
+    titulo: "Quanto custa uma gestão de iFood? O que inclui e quando vale a pena",
+    metaTitulo: "Quanto custa uma gestão de iFood? O que inclui e quando vale",
+    metaDescricao: "Quanto custa contratar gestão de iFood: o que está incluído, do que depende o preço, quando vale a pena e cases reais de delivery em Cuiabá.",
+    resumo: "Uma gestão de iFood cuida do cardápio, das fotos, das promoções, das avaliações e do ranking da loja no aplicativo. O preço depende de quantas lojas, se inclui fotos e vídeos e se cuida também do delivery próprio e dos anúncios. Na Yide, os planos começam em R$ 1.000 por mês. Com iFood, delivery próprio, redes e vídeos trabalhando juntos, o Nazca Sushi, em Cuiabá, saiu de R$ 20 mil para mais de R$ 400 mil por mês com a Yide.",
+    servico: "delivery-ifood",
+    atualizadoEm: "2026-12-02",
+    conteudo: `## O que faz uma gestão de iFood
+
+- **Cardápio:** organização das categorias, combos, descrições e preços que aumentam o ticket.
+- **Fotos e vídeos** dos pratos pensados para a tela do celular.
+- **Promoções e campanhas** do próprio iFood, escolhidas pela margem e não só pelo desconto.
+- **Avaliações:** resposta aos clientes e correção do que gera nota baixa.
+- **Ranking:** acompanhamento de tempo de entrega, cancelamentos e conversão da loja.
+- **Relatório** de vendas, ticket médio e recompra.
+
+## Do que depende o preço
+
+- **Número de lojas e marcas** no aplicativo.
+- **Fotos e vídeos** incluídos ou não.
+- **Delivery próprio:** cardápio digital e pedidos pelo WhatsApp para pagar menos taxa.
+- **Anúncios** no Instagram e no Google na hora da fome, com verba à parte.
+- **Frequência** de reuniões e relatórios.
+
+Na Yide, os planos começam em **R$ 1.000 por mês**, com a verba de anúncios paga à parte.
+
+## Gestão ou fazer sozinho?
+
+Fazer sozinho funciona no começo, com cardápio simples e pouca concorrência. A gestão passa a valer a pena quando o restaurante já vende, mas o faturamento parou de crescer, as promoções estão comendo a margem ou o dono não tem tempo de acompanhar ranking, avaliações e campanhas toda semana.
+
+## Como medir se a gestão está funcionando
+
+1. **Faturamento** no iFood e no delivery próprio.
+2. **Ticket médio** por pedido.
+3. **Nota e avaliações** da loja.
+4. **Recompra:** quantos clientes pedem de novo.
+5. **Quanto vem do canal próprio**, sem taxa do aplicativo.
+
+## Cases de delivery em Cuiabá
+
+- **Nazca Sushi:** começou com a Yide faturando R$ 20 mil por mês e hoje fatura **mais de R$ 400 mil por mês**, 20 vezes mais.
+- **Kai Poke:** a Yide acompanhou desde a abertura, e em um ano de delivery passou de **R$ 50 mil por mês**.
+
+## Gestão de iFood em Cuiabá
+
+A Yide é de Cuiabá e faz a gestão de iFood e delivery próprio de restaurantes da cidade e de Várzea Grande, com gravação de fotos e vídeos no local. Restaurantes de outros estados são atendidos online.`,
+    faq: [
+      { pergunta: "Quanto custa uma gestão no iFood?", resposta: "Depende do número de lojas, das fotos e vídeos e se inclui delivery próprio e anúncios. Na Yide, os planos começam em R$ 1.000 por mês, com a verba de anúncios à parte." },
+      { pergunta: "O que faz um gestor de iFood?", resposta: "Cuida do cardápio, das fotos, das promoções, das avaliações e do ranking da loja, e acompanha faturamento, ticket médio e recompra." },
+      { pergunta: "Vale a pena contratar gestão de iFood?", resposta: "Vale quando o restaurante já vende, mas parou de crescer, as promoções estão comendo a margem ou falta tempo para acompanhar a loja toda semana." },
+      { pergunta: "Quem faz gestão de iFood em Cuiabá?", resposta: "A Yide Digital faz gestão de iFood e delivery próprio em Cuiabá. O Nazca Sushi saiu de R$ 20 mil para mais de R$ 400 mil por mês com a Yide." },
+    ],
+  },
 ];
 
 export function guiaPorSlug(slug: string): Guia | null {
