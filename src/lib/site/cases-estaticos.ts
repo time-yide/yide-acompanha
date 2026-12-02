@@ -386,6 +386,43 @@ Se cada vendedor usa o próprio celular, a carteira de clientes é dele, não su
     youtubeId: null,
     duracao: null,
   },
+  {
+    slug: "energia-feminina-store",
+    cliente: "Energia Feminina Store",
+    segmento: "Loja de moda feminina",
+    localidade: "Cuiabá-MT",
+    desafio: "Loja física e online de moda feminina que precisava de clientes novos além de quem já conhecia a marca.",
+    solucao: "Anúncios no Instagram e no Facebook com as peças da loja, atendimento rápido no WhatsApp e acompanhamento próximo da Yide.",
+    resultados: [
+      { valor: "2x", rotulo: "o faturamento dobrou com a Yide" },
+      { valor: "+1 ano", rotulo: "de parceria" },
+      { valor: "Clientes novos", rotulo: "que conheceram a loja pelo anúncio" },
+    ],
+    conteudo_md: `## O ponto de partida
+
+A Energia Feminina Store é uma loja de moda feminina de Cuiabá, com loja física e venda online, looks do 38 ao 46 e envio para todo o Brasil. A loja já tinha clientes fiéis, mas queria crescer com gente que ainda não conhecia a marca.
+
+## O que a Yide fez
+
+- **Anúncios no Instagram e no Facebook** mostrando as peças e os looks da loja.
+- **Atendimento no WhatsApp** rápido, para o interesse virar venda.
+- **Acompanhamento próximo**, com a Yide sempre disponível para ajustar as campanhas.
+
+## O resultado
+
+Com mais de um ano de parceria, **a loja dobrou o faturamento** e continua crescendo. No depoimento, a Letícia, dona da loja, conta que chegam clientes novos que nunca tinham ouvido falar da marca e conheceram a loja pelo anúncio.
+
+## Para quem tem loja de roupa
+
+Moda vende pela imagem. Anúncio com a peça certa, levando direto para o WhatsApp, traz cliente novo todo mês, inclusive de fora da cidade.`,
+    depoimento_texto: "Eles foram essenciais para o crescimento da loja.",
+    depoimento_autor: "Letícia, dona da Energia Feminina Store",
+    cover_image_url: "/cases/energia-feminina.jpg",
+    meta_title: "Case Energia Feminina: loja de moda que dobrou o faturamento | Yide",
+    meta_description: "Como a Energia Feminina Store, loja de moda feminina de Cuiabá, dobrou o faturamento com anúncios, atendimento no WhatsApp e acompanhamento da Yide.",
+    youtubeId: null,
+    duracao: null,
+  },
 ];
 
 export function caseEstaticoPorSlug(slug: string): CaseEstatico | null {

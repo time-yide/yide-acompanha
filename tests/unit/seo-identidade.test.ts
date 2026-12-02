@@ -21,9 +21,9 @@ describe("jsonLdOrganizacao", () => {
     expect(ld.openingHoursSpecification.closes).toBe("23:59");
     expect(ld.openingHoursSpecification.dayOfWeek).toHaveLength(7);
   });
-  it("área atendida: Cuiabá, Várzea Grande, Mato Grosso e Brasil", () => {
+  it("área atendida: praças presenciais, Mato Grosso e Brasil", () => {
     const nomes = jsonLdOrganizacao().areaServed.map((a: { name: string }) => a.name);
-    expect(nomes).toEqual(["Cuiabá", "Várzea Grande", "Mato Grosso", "Brasil"]);
+    expect(nomes).toEqual(["Cuiabá", "Várzea Grande", "Salvador", "Vitória", "Vila Velha", "Mato Grosso", "Brasil"]);
   });
 });
 

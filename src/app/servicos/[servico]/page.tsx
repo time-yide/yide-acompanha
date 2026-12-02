@@ -13,6 +13,7 @@ import { CidadeVisitante } from "@/components/site/CidadeVisitante";
 import { paginasLocaisDoServico } from "@/lib/site/paginas-locais";
 import { cidadePorSlug } from "@/lib/site/cidades";
 import { PRECO_A_PARTIR, perguntaPreco } from "@/lib/site/preco";
+import { GUIAS } from "@/lib/site/guias";
 
 export const dynamic = "force-dynamic";
 
@@ -38,6 +39,7 @@ export default async function ServicoAncora({ params }: { params: Promise<{ serv
   const doBanco = orgId ? await listPaginasPublicadasDoServico(orgId, servico) : [];
   const doCodigo = paginasLocaisDoServico(sv.slug).map((p) => ({ localidadeSlug: p.cidade, localidadeNome: cidadePorSlug(p.cidade)?.nome ?? p.cidade }));
   const paginas = [...doCodigo, ...doBanco.filter((b) => !doCodigo.some((c) => c.localidadeSlug === b.localidadeSlug))];
+  const guias = GUIAS.filter((g) => g.servico === sv.slug);
   const url = `${SITE_URL}/servicos/${sv.slug}`;
   const faq = c ? (c.precoProprio ? c.faq : [...c.faq, perguntaPreco(sv.nome)]) : [];
   const jsonLd = JSON.stringify(
@@ -68,7 +70,7 @@ export default async function ServicoAncora({ params }: { params: Promise<{ serv
             </h1>
             <p className="mt-6 max-w-2xl text-lg leading-relaxed text-white/75">{c?.resposta ?? sv.descricao_base}</p>
             <p className="mt-4 text-sm font-medium text-cyan-300">
-              Atendemos empresas de <CidadeVisitante padrao="Cuiabá, Várzea Grande, todo o Mato Grosso e o Brasil" comCidade="{cidade} e de todo o Mato Grosso" />.
+              Atendemos empresas de <CidadeVisitante padrao="Cuiabá, Mato Grosso, Salvador, Vitória, Vila Velha e todo o Brasil" comCidade="{cidade} e de todo o Mato Grosso" />.
             </p>
             <p className="mt-2 text-sm text-white/60">
               {c?.precoProprio ?? <>Planos a partir de <strong className="font-semibold text-white">{PRECO_A_PARTIR}</strong>. Verba de anúncios à parte.</>}
@@ -128,7 +130,7 @@ export default async function ServicoAncora({ params }: { params: Promise<{ serv
               ))}
             </ul>
             <p className="mt-6 text-neutral-600">
-              A Yide fica em Cuiabá e atende Cuiabá, Várzea Grande, todo o Mato Grosso e empresas de outros estados com reuniões online.
+              A Yide tem sede em Cuiabá e equipe presencial em Cuiabá e Várzea Grande, Salvador e na Grande Vitória (Vitória e Vila Velha). Empresas de todo o Brasil são atendidas com reuniões online.
             </p>
           </section>
         </>
@@ -150,6 +152,23 @@ export default async function ServicoAncora({ params }: { params: Promise<{ serv
               </Reveal>
             ))}
           </div>
+        </section>
+      )}
+
+      {guias.length > 0 && (
+        <section>
+          <h2 className="mb-5 text-2xl font-extrabold tracking-tight [font-family:var(--font-display)]">Guias sobre {sv.nome.toLowerCase()}</h2>
+          <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            {guias.map((g) => (
+              <li key={g.slug}>
+                <Link href={`/guias/${g.slug}`}
+                  className="group flex h-full flex-col rounded-xl border border-neutral-200 bg-white p-5 shadow-sm transition-colors hover:border-teal-300">
+                  <span className="font-semibold text-neutral-900 group-hover:text-teal-700">{g.titulo}</span>
+                  <span className="mt-auto inline-flex items-center gap-1 pt-3 text-sm font-semibold text-teal-700">Ler o guia <ArrowUpRight className="h-4 w-4" aria-hidden /></span>
+                </Link>
+              </li>
+            ))}
+          </ul>
         </section>
       )}
 
