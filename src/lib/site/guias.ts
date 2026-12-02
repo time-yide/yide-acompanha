@@ -1206,6 +1206,55 @@ A Yide é de Cuiabá e faz a gestão de iFood e delivery próprio de restaurante
       { pergunta: "Quem faz gestão de iFood em Cuiabá?", resposta: "A Yide Digital faz gestão de iFood e delivery próprio em Cuiabá. O Nazca Sushi saiu de R$ 20 mil para mais de R$ 400 mil por mês com a Yide." },
     ],
   },
+  {
+    slug: "quanto-custa-uma-loja-virtual",
+    titulo: "Quanto custa uma loja virtual? Preço de criação e custos por mês",
+    metaTitulo: "Quanto custa uma loja virtual? Criação e custos por mês",
+    metaDescricao: "Quanto custa criar uma loja virtual: preço de criação, custos mensais de plataforma, taxas e anúncios, e o que muda o valor. Na Yide, a partir de R$ 1.500.",
+    resumo: "O custo de uma loja virtual tem duas partes: a criação, paga uma vez, e os custos do mês, como plataforma, taxas de pagamento, frete e anúncios. O que mais muda o preço da criação é o tamanho do catálogo, a plataforma e as integrações. Na Yide, a criação de loja virtual começa a partir de R$ 1.500.",
+    servico: "ecommerce",
+    atualizadoEm: "2026-12-02",
+    conteudo: `## Os dois custos de uma loja virtual
+
+| Custo | Quando se paga | O que inclui |
+|---|---|---|
+| Criação | Uma vez | Layout, cadastro dos produtos, pagamento, frete, domínio e configuração |
+| Plataforma | Todo mês | Mensalidade da plataforma da loja, conforme o plano |
+| Taxas | Por venda | Meio de pagamento e, em algumas plataformas, comissão por pedido |
+| Anúncios | Todo mês | Verba no Google e na Meta para levar visitas à loja |
+| Gestão | Todo mês, se contratar | Catálogo, campanhas, recuperação de carrinho e relatórios |
+
+## O que muda o preço da criação
+
+- **Tamanho do catálogo:** 30 produtos dão menos trabalho que 3.000 com variações de cor e tamanho.
+- **Plataforma:** Nuvemshop, Shopify, WooCommerce e outras têm custos e limites diferentes.
+- **Fotos:** usar as fotos que você já tem ou produzir fotos novas.
+- **Integrações:** frete, ERP, estoque, marketplaces e WhatsApp.
+- **Design:** tema pronto adaptado ou layout feito do zero.
+
+## Quanto custa por mês
+
+Além da plataforma e das taxas, a loja só vende se receber visitas. Reserve verba para anúncios de catálogo e remarketing desde o começo. Lojas que dependem só de seguidores costumam vender pouco nos primeiros meses.
+
+## Loja própria ou só marketplace?
+
+Marketplace traz movimento rápido, mas cobra comissão e o cliente é do Mercado Livre ou da Shopee. Loja própria tem margem maior e o cliente é seu. O caminho mais comum é ter os dois, com estoque organizado. Veja também o guia de [e-commerce](/guias/ecommerce).
+
+## Cases da Yide
+
+- **Energia Feminina Store**, moda feminina de Cuiabá: com anúncios, conteúdo e atendimento no WhatsApp, **dobrou o faturamento**.
+- **Casa 925 Joalheria:** começou com a Yide faturando R$ 25 mil por mês e hoje fatura **7 dígitos por ano**, com uma loja nova no shopping.
+
+## Quanto custa na Yide
+
+A criação de loja virtual na Yide começa a partir de **R$ 1.500**. A gestão da loja e dos anúncios é feita em planos mensais, com a verba de anúncios à parte. A Yide é de Cuiabá e cria lojas virtuais para empresas de todo o Brasil, com reuniões por vídeo.`,
+    faq: [
+      { pergunta: "Quanto custa criar uma loja virtual?", resposta: "Depende do catálogo, da plataforma e das integrações. Na Yide, a criação começa a partir de R$ 1.500, e os custos do mês com plataforma, taxas e anúncios são à parte." },
+      { pergunta: "Quanto custa manter uma loja virtual por mês?", resposta: "Mensalidade da plataforma, taxas por venda e verba de anúncios. Se contratar gestão, entra também o plano mensal da agência." },
+      { pergunta: "Qual a melhor plataforma de loja virtual?", resposta: "Depende do tamanho do catálogo e das integrações. Para começar, plataformas como a Nuvemshop resolvem bem; lojas maiores podem precisar de mais recursos." },
+      { pergunta: "Quem cria loja virtual em Cuiabá?", resposta: "A Yide Digital cria e cuida de lojas virtuais em Cuiabá a partir de R$ 1.500, com catálogo, frete, pagamento e anúncios." },
+    ],
+  },
 ];
 
 export function guiaPorSlug(slug: string): Guia | null {
