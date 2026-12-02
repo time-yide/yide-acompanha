@@ -83,7 +83,7 @@ export const CONTEUDO_SERVICOS: ConteudoServico[] = [
   {
     slug: "audiovisual",
     titulo: "Gravação de vídeos e audiovisual em Cuiabá",
-    metaTitulo: "Gravação de Vídeos e Reels em Cuiabá | Yide Digital",
+    metaTitulo: "Videomaker em Cuiabá | Gravação de Vídeos e Reels · Yide Digital",
     metaDescricao: "Produção de vídeos, reels e gravações para Instagram e anúncios em Cuiabá e Várzea Grande, do roteiro à edição.",
     resposta: "A Yide grava e edita vídeos para Instagram, anúncios e site, do roteiro à entrega. A equipe vai até a sua empresa em Cuiabá e Várzea Grande e produz conteúdo pensado para vender, não só para aparecer.",
     entregas: [
