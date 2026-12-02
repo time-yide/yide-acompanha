@@ -925,6 +925,64 @@ A Yide é de Cuiabá e atende empresas de todo o Mato Grosso, de Rondonópolis a
       { pergunta: "A Yide atende empresas do interior de MT?", resposta: "Sim, com atendimento online e visitas programadas para planejamento e gravação." },
     ],
   },
+  {
+    slug: "social-media-em-cuiaba",
+    titulo: "Social media em Cuiabá: o que faz, quanto custa e como escolher",
+    metaTitulo: "Social media em Cuiabá: o que faz, quanto custa e como escolher",
+    metaDescricao: "Gestão de redes sociais em Cuiabá: o que um social media entrega, quanto custa, como escolher uma agência e cases reais de empresas de Cuiabá.",
+    resumo: "Social media é quem planeja, cria e publica o conteúdo do Instagram, do Facebook e do TikTok da empresa, responde o público e mede o que dá resultado. Na Yide, a gestão de redes sociais começa em R$ 1.000 por mês, e o preço muda com a quantidade de posts, a gravação de vídeos e os anúncios. A Yide faz social media em Cuiabá com gravação presencial e cases como a Energia Feminina, que dobrou o faturamento.",
+    servico: "redes-sociais",
+    atualizadoEm: "2026-12-02",
+    conteudo: `## O que faz um social media
+
+- **Planejamento:** calendário do mês com temas, datas e objetivos de venda.
+- **Criação:** posts, carrosséis, stories e reels com a identidade da marca.
+- **Gravação:** vídeos na empresa, com a equipe, os produtos e os clientes.
+- **Publicação** nos melhores horários, com legendas que explicam e chamam para o WhatsApp.
+- **Interação:** responder comentários e direcionar quem pergunta preço.
+- **Relatório:** alcance, seguidores, mensagens e o que mais vendeu no mês.
+
+## Quanto custa social media em Cuiabá
+
+O preço da gestão de redes sociais muda principalmente com:
+
+- **Quantidade de publicações** por semana e de redes cuidadas.
+- **Gravação de vídeos presencial**, com ida à empresa.
+- **Anúncios incluídos** ou não, e o tamanho da verba.
+- **Atendimento e relatórios**, como reuniões mensais e medição de vendas.
+
+Freelancer costuma sair mais barato e funciona para quem só precisa de posts. Agência entrega conteúdo, vídeo, estratégia e anúncios no mesmo lugar. Na Yide, os planos começam em **R$ 1.000 por mês**, com a verba de anúncios à parte.
+
+## Como escolher uma agência de redes sociais
+
+1. **Peça cases com número**, de faturamento ou de mensagens, não só curtidas.
+2. **Veja perfis que ela cuida hoje** e se o conteúdo parece da marca de cada cliente.
+3. **Pergunte quem grava os vídeos.** Reels com pessoas reais da empresa rendem mais que imagem de banco.
+4. **Confirme se ela liga as redes às vendas**, com anúncio para o WhatsApp e acompanhamento das conversas.
+5. **Leia as avaliações no Google** e converse com um cliente atual.
+
+## Erros comuns
+
+- Postar sem constância e sumir por semanas.
+- Só arte de promoção, sem mostrar as pessoas e os bastidores.
+- Medir sucesso por seguidores, e não por mensagens e vendas.
+- Não responder comentário nem direct.
+
+## Cases da Yide em Cuiabá
+
+- **Energia Feminina Store**, moda feminina: com conteúdo, anúncios e atendimento no WhatsApp, **dobrou o faturamento**.
+- **Nazca Sushi**, delivery: saiu de R$ 20 mil para **mais de R$ 400 mil por mês**, com redes sociais, vídeos e iFood trabalhando juntos.
+
+## A Yide em Cuiabá
+
+A Yide é uma agência de marketing digital de Cuiabá. Cuida das redes sociais de empresas da cidade e de Várzea Grande com gravação presencial, e atende o resto do Brasil online.`,
+    faq: [
+      { pergunta: "Quanto custa um social media em Cuiabá?", resposta: "Depende da quantidade de posts, da gravação de vídeos e dos anúncios. Na Yide, os planos começam em R$ 1.000 por mês, com a verba de anúncios à parte." },
+      { pergunta: "O que está incluído na gestão de redes sociais?", resposta: "Planejamento, criação de posts, carrosséis, stories e reels, publicação, resposta aos comentários e relatório mensal. Gravação e anúncios dependem do plano." },
+      { pergunta: "Quantos posts por semana são ideais?", resposta: "Constância vale mais que volume. Três a cinco publicações por semana, com reels e stories todos os dias, já funcionam bem para a maioria das empresas." },
+      { pergunta: "Quem faz gestão de redes sociais em Cuiabá?", resposta: "A Yide Digital faz social media em Cuiabá e Várzea Grande, com gravação presencial, anúncios e atendimento no WhatsApp ligados às redes." },
+    ],
+  },
 ];
 
 export function guiaPorSlug(slug: string): Guia | null {
