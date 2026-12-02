@@ -510,6 +510,30 @@ export const PAGINAS_LOCAIS: PaginaLocal[] = [
     ],
   },
   {
+    servico: "audiovisual",
+    cidade: "cuiaba",
+    titulo: "Videomaker em Cuiabá",
+    metaTitulo: "Videomaker em Cuiabá | Reels e Vídeos para Empresas · Yide",
+    metaDescricao: "Videomaker em Cuiabá e Várzea Grande: roteiro, gravação na sua empresa e edição de reels, stories e vídeos para anúncios. Equipe no Jardim das Américas.",
+    resposta: "A Yide tem videomaker em Cuiabá para gravar reels e vídeos na sua empresa, em Cuiabá e Várzea Grande. Fazemos roteiro, gravação com equipamento profissional e edição de reels, stories e vídeos para anúncios, pensados para trazer clientes pelo WhatsApp.",
+    contexto: [
+      "A Yide fica no Jardim das Américas e a equipe de gravação vai até o seu espaço, seja um restaurante no Goiabeiras, uma loja no Centro, uma clínica no Bosque da Saúde ou uma indústria no Distrito Industrial. Gravar no lugar de verdade, com a equipe e os clientes da empresa, passa mais confiança que imagem de banco.",
+      "Cada diária de gravação sai planejada para o mês: reels para o feed, cortes para stories e versões para anúncio. É o que a Yide faz com clientes como o Nazca Sushi e a Energia Feminina, que usam vídeos com pessoas reais da empresa nas redes e nos anúncios.",
+    ],
+    focos: [
+      "Roteiro com gancho, oferta e chamada para o WhatsApp",
+      "Gravação na sua empresa em Cuiabá e Várzea Grande",
+      "Edição de reels, stories e vídeos para anúncios",
+      "Depoimentos de clientes e vídeos de case",
+    ],
+    faq: [
+      { pergunta: "Quanto custa um videomaker em Cuiabá?", resposta: "Depende da quantidade de diárias e de vídeos por mês. Os planos da Yide começam em R$ 1.000; no diagnóstico gratuito montamos o pacote para o seu negócio." },
+      { pergunta: "Vocês gravam em Várzea Grande?", resposta: "Sim. A equipe presencial grava em Cuiabá e Várzea Grande, e em outras cidades de Mato Grosso com visita programada." },
+      { pergunta: "Quantos reels saem de uma gravação?", resposta: "Uma diária bem planejada costuma render vários vídeos curtos, o suficiente para o conteúdo de semanas." },
+      { pergunta: "Preciso ter roteiro pronto?", resposta: "Não. A Yide escreve o roteiro com você e dirige quem aparece no vídeo durante a gravação." },
+    ],
+  },
+  {
     servico: "seo-google",
     cidade: "cuiaba",
     titulo: "Google Meu Negócio e SEO em Cuiabá",
