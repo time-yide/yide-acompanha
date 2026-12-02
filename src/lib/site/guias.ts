@@ -1039,6 +1039,61 @@ Os sites da Yide começam a partir de **R$ 1.500**. O valor final depende do nú
       { pergunta: "Quem faz criação de sites em Cuiabá?", resposta: "A Yide Digital cria sites e landing pages em Cuiabá a partir de R$ 1.500, rápidos no celular, prontos para o Google e ligados ao WhatsApp." },
     ],
   },
+  {
+    slug: "reels-para-empresas",
+    titulo: "Reels para empresas: como gravar e como contratar um videomaker",
+    metaTitulo: "Reels para empresas: como gravar e contratar um videomaker",
+    metaDescricao: "Reels para empresas: o que gravar, como planejar uma diária, quanto custa contratar um videomaker e como escolher, com dicas da Yide de Cuiabá.",
+    resumo: "Reels são vídeos curtos do Instagram que mostram a empresa para quem ainda não a segue. O que funciona é gravar pessoas reais, com gancho nos primeiros segundos e uma chamada para o WhatsApp. Uma diária bem planejada com um videomaker rende vídeos para semanas. Na Yide, em Cuiabá, os planos com gravação começam em R$ 1.000 por mês.",
+    servico: "audiovisual",
+    atualizadoEm: "2026-12-02",
+    conteudo: `## Por que reels funcionam para empresas
+
+O Instagram mostra reels para quem ainda não segue o perfil. É a forma mais barata de ser descoberto, e os melhores vídeos ainda viram anúncios.
+
+## O que gravar
+
+- **Bastidores:** a cozinha, o estoque, a equipe trabalhando.
+- **Pessoas reais:** o dono, os funcionários, clientes satisfeitos com autorização.
+- **Produto em uso:** a roupa no corpo, o prato saindo, o antes e depois do serviço.
+- **Dúvidas frequentes:** cada pergunta do WhatsApp vira um vídeo curto.
+- **Depoimentos:** um cliente contando o resultado convence mais que qualquer arte.
+
+## A estrutura de um reel que vende
+
+1. **Gancho nos primeiros 3 segundos:** uma frase ou imagem que faça parar de rolar.
+2. **Conteúdo rápido**, com cortes e legenda na tela, porque muita gente assiste sem som.
+3. **Chamada clara** no final: "chama no WhatsApp", "peça pelo link".
+
+## Como planejar uma diária de gravação
+
+- Liste os temas do mês antes de gravar.
+- Escreva roteiros curtos para cada vídeo.
+- Separe roupas, produtos e cenários.
+- Grave vários vídeos no mesmo dia, em blocos por cenário.
+- Peça ao videomaker cortes para stories e versões para anúncio.
+
+## Quanto custa contratar um videomaker
+
+O valor depende de quantas diárias e vídeos por mês, se o roteiro está incluído, da edição e de quantos formatos saem de cada vídeo. Contratar por pacote mensal costuma sair mais em conta que gravações avulsas, porque a diária rende conteúdo para semanas. Na Yide, os planos com gravação começam em **R$ 1.000 por mês**.
+
+## Como escolher um videomaker
+
+- Veja **reels que ele já fez para empresas**, não só eventos e casamentos.
+- Pergunte se ele **escreve roteiro e dirige** quem aparece.
+- Confirme **prazo de entrega** e quantas versões saem de cada vídeo.
+- Prefira quem **mede o resultado** em mensagens e vendas, não só em visualizações.
+
+## Videomaker em Cuiabá
+
+A Yide tem equipe de gravação em Cuiabá e grava na sua empresa em Cuiabá e Várzea Grande, com roteiro, edição e anúncios no mesmo lugar. Também tem videomaker presencial em Vitória, Vila Velha e Salvador.`,
+    faq: [
+      { pergunta: "Quanto custa um videomaker para reels?", resposta: "Depende de quantas diárias e vídeos por mês. Pacotes mensais costumam sair mais em conta. Na Yide, os planos com gravação começam em R$ 1.000 por mês." },
+      { pergunta: "Quantos reels uma empresa deve postar?", resposta: "Constância vale mais que volume. Dois a quatro reels por semana já fazem diferença para a maioria das empresas." },
+      { pergunta: "Posso gravar reels só com o celular?", resposta: "Pode, e para o dia a dia funciona. Para anúncios e vídeos de apresentação, a gravação profissional com roteiro e edição costuma converter melhor." },
+      { pergunta: "Quem grava reels para empresas em Cuiabá?", resposta: "A Yide Digital grava reels e vídeos para empresas em Cuiabá e Várzea Grande, com roteiro, gravação no local e edição para redes e anúncios." },
+    ],
+  },
 ];
 
 export function guiaPorSlug(slug: string): Guia | null {
