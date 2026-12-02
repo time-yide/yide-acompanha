@@ -504,7 +504,7 @@ export const PAGINAS_LOCAIS: PaginaLocal[] = [
       "Tags de anúncio e CRM ligados desde o primeiro dia",
     ],
     faq: [
-      { pergunta: "Quanto custa criar um site em Cuiabá?", resposta: "Depende do tamanho do site e das integrações. Os planos da Yide começam em R$ 1.000; no diagnóstico gratuito passamos o valor fechado para o seu projeto." },
+      { pergunta: "Quanto custa criar um site em Cuiabá?", resposta: "Depende do tamanho do site e das integrações. Os sites da Yide começam em R$ 1.500; no diagnóstico gratuito passamos o valor fechado para o seu projeto." },
       { pergunta: "Em quanto tempo o site fica pronto?", resposta: "Uma landing page fica pronta em poucos dias. Um site institucional costuma levar de duas a quatro semanas, conforme o conteúdo." },
       { pergunta: "O site já sai pronto para aparecer no Google?", resposta: "Sim. Entregamos com a parte técnica de SEO, sitemap e Search Console configurados. Para subir nas buscas mais disputadas, o conteúdo e o Perfil da Empresa no Google também contam." },
     ],
@@ -597,7 +597,7 @@ export const PAGINAS_LOCAIS: PaginaLocal[] = [
       "Tags de anúncio e CRM conectados",
     ],
     faq: [
-      { pergunta: "Quanto custa criar um site em Vitória?", resposta: "Depende do tamanho e das integrações. Os planos da Yide começam em R$ 1.000; no diagnóstico passamos o valor fechado para o seu projeto." },
+      { pergunta: "Quanto custa criar um site em Vitória?", resposta: "Depende do tamanho e das integrações. Os sites da Yide começam em R$ 1.500; no diagnóstico passamos o valor fechado para o seu projeto." },
       { pergunta: "Vocês fazem reunião presencial?", resposta: "Sim. A equipe na Grande Vitória faz a reunião de briefing e a entrega presencialmente, se você preferir." },
       { pergunta: "O site aparece no Google?", resposta: "Ele sai com a parte técnica de SEO, sitemap e Search Console prontos. Para subir em buscas disputadas, conteúdo e Perfil da Empresa no Google também contam." },
     ],
@@ -759,7 +759,7 @@ export const PAGINAS_LOCAIS: PaginaLocal[] = [
       "Tags de anúncio e CRM conectados",
     ],
     faq: [
-      { pergunta: "Quanto custa criar um site em Salvador?", resposta: "Depende do tamanho e das integrações. Os planos da Yide começam em R$ 1.000; no diagnóstico gratuito passamos o valor fechado." },
+      { pergunta: "Quanto custa criar um site em Salvador?", resposta: "Depende do tamanho e das integrações. Os sites da Yide começam em R$ 1.500; no diagnóstico gratuito passamos o valor fechado." },
       { pergunta: "Vocês têm equipe em Salvador?", resposta: "Sim. Temos equipe presencial em Salvador para reuniões e gravações, além do acompanhamento online." },
       { pergunta: "O site já sai pronto para o Google?", resposta: "Sim, com SEO técnico, sitemap e Search Console configurados. Para buscas disputadas, conteúdo e Perfil da Empresa no Google também contam." },
     ],

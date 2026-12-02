@@ -983,6 +983,62 @@ A Yide é uma agência de marketing digital de Cuiabá. Cuida das redes sociais 
       { pergunta: "Quem faz gestão de redes sociais em Cuiabá?", resposta: "A Yide Digital faz social media em Cuiabá e Várzea Grande, com gravação presencial, anúncios e atendimento no WhatsApp ligados às redes." },
     ],
   },
+  {
+    slug: "quanto-custa-um-site-em-cuiaba",
+    titulo: "Quanto custa um site em Cuiabá? Preços e o que muda o valor",
+    metaTitulo: "Quanto custa um site em Cuiabá? Preços e o que muda o valor",
+    metaDescricao: "Quanto custa criar um site em Cuiabá: o que muda o preço, tipos de site, o que vem incluído e como escolher quem faz. Sites da Yide a partir de R$ 1.500.",
+    resumo: "Um site para empresa em Cuiabá pode custar de um plano mensal simples a mais de R$ 10 mil, conforme o número de páginas, os textos, o design e as integrações. Na Yide, os sites começam a partir de R$ 1.500, já rápidos no celular, prontos para o Google e ligados ao WhatsApp.",
+    servico: "criacao-de-sites",
+    atualizadoEm: "2026-12-02",
+    conteudo: `## O que muda o preço de um site
+
+- **Número de páginas:** uma landing page custa menos que um site com várias páginas de serviço.
+- **Textos:** se a empresa manda os textos ou se a agência escreve pensando no Google.
+- **Design:** modelo pronto adaptado ou layout feito do zero.
+- **Integrações:** WhatsApp com rastreamento, formulários, CRM, agenda, catálogo.
+- **Medição:** tags do Google Ads, GA4 e Meta instaladas para saber de onde vem cada cliente.
+
+## Tipos de site
+
+| Tipo | Para quê | Prazo comum |
+|---|---|---|
+| Landing page | Uma oferta ou campanha de anúncio | Poucos dias |
+| Site institucional | Apresentar a empresa e cada serviço | Duas a quatro semanas |
+| Loja virtual | Vender online com carrinho e pagamento | Depende do catálogo |
+
+Para loja virtual, veja o guia de [e-commerce](/guias/ecommerce).
+
+## O que precisa vir incluído
+
+1. **Abrir rápido no celular**, onde acontece a maior parte das buscas em Cuiabá.
+2. **Botão do WhatsApp sempre à vista**, com rastreamento de origem.
+3. **SEO técnico:** títulos, sitemap, Search Console e dados estruturados.
+4. **Dados iguais aos do Google Maps:** nome, endereço e telefone.
+5. **Uma página para cada serviço**, para aparecer em cada busca.
+6. **Domínio e acesso no nome da empresa.**
+
+## Mensalidade ou projeto fechado?
+
+Planos mensais baratos costumam usar modelo pronto e o site fica preso à plataforma. Projeto fechado custa mais no início, mas o site é da empresa. Pergunte sempre quem fica com o domínio e o que acontece se você cancelar.
+
+## Como escolher quem faz
+
+- Peça **sites que a empresa já fez** e abra no celular.
+- Pergunte se o site **sai pronto para o Google** e para medir anúncios.
+- Confira **prazo, quem escreve os textos** e quantas rodadas de ajuste estão incluídas.
+- Leia as **avaliações no Google**.
+
+## Quanto custa na Yide
+
+Os sites da Yide começam a partir de **R$ 1.500**. O valor final depende do número de páginas e das integrações e sai no orçamento pelo WhatsApp. Cada site nasce ligado ao WhatsApp, às tags de anúncio e ao CRM. A Yide é de Cuiabá, com reuniões presenciais na capital e em Várzea Grande, e faz sites para empresas de todo o Brasil online.`,
+    faq: [
+      { pergunta: "Quanto custa um site em Cuiabá?", resposta: "Varia de planos mensais simples a mais de R$ 10 mil, conforme páginas, textos e integrações. Na Yide, os sites começam a partir de R$ 1.500." },
+      { pergunta: "Quanto custa uma landing page?", resposta: "Costuma ser a opção mais barata, por ter uma página só. Na Yide entra na faixa a partir de R$ 1.500, com WhatsApp e tags de anúncio instalados." },
+      { pergunta: "Em quanto tempo um site fica pronto?", resposta: "Uma landing page fica pronta em poucos dias. Um site institucional leva de duas a quatro semanas, conforme o conteúdo." },
+      { pergunta: "Quem faz criação de sites em Cuiabá?", resposta: "A Yide Digital cria sites e landing pages em Cuiabá a partir de R$ 1.500, rápidos no celular, prontos para o Google e ligados ao WhatsApp." },
+    ],
+  },
 ];
 
 export function guiaPorSlug(slug: string): Guia | null {
