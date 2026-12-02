@@ -14,6 +14,7 @@ import { paginasLocaisDoServico } from "@/lib/site/paginas-locais";
 import { cidadePorSlug } from "@/lib/site/cidades";
 import { PRECO_A_PARTIR, perguntaPreco } from "@/lib/site/preco";
 import { GUIAS } from "@/lib/site/guias";
+import { CasesDoServico } from "@/components/site/CasesDoServico";
 
 export const dynamic = "force-dynamic";
 
@@ -135,6 +136,8 @@ export default async function ServicoAncora({ params }: { params: Promise<{ serv
           </section>
         </>
       )}
+
+      <CasesDoServico servico={sv.slug} titulo={`Resultados de clientes em ${sv.nome}`} />
 
       {paginas.length > 0 && (
         <section>

@@ -10,6 +10,7 @@ import { YIDE_NAP } from "@/lib/seo/config";
 import { WHATSAPP_SITE } from "@/lib/site/contato";
 import { FaqAberto } from "./FaqAberto";
 import { CidadeVisitante } from "./CidadeVisitante";
+import { CasesDoServico } from "./CasesDoServico";
 
 interface Props {
   pagina: PaginaLocal;
@@ -117,6 +118,8 @@ export function PaginaCidade({ pagina, cidade, servicoNome, servico, url }: Prop
           </ul>
         </div>
       </section>
+
+      <CasesDoServico servico={pagina.servico} titulo={`Resultados de clientes da Yide em ${servicoNome}`} />
 
       <section className="mx-auto max-w-3xl">
         <h2 className="text-3xl font-extrabold tracking-tight [font-family:var(--font-display)]">Perguntas frequentes</h2>
