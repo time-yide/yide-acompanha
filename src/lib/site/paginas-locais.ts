@@ -534,6 +534,29 @@ export const PAGINAS_LOCAIS: PaginaLocal[] = [
     ],
   },
   {
+    servico: "fotos-e-video-para-eventos",
+    cidade: "cuiaba",
+    titulo: "Fotos e vídeo de eventos corporativos em Cuiabá",
+    metaTitulo: "Fotos e Vídeo de Eventos Corporativos em Cuiabá · Yide",
+    metaDescricao: "Fotógrafo e videomaker para eventos corporativos em Cuiabá e Várzea Grande: inaugurações, convenções, palestras e confraternizações, com stories no mesmo dia.",
+    resposta: "A Yide faz fotos e vídeo de eventos corporativos em Cuiabá e Várzea Grande: inaugurações, lançamentos, convenções, palestras, feiras e confraternizações de empresa. A equipe entrega fotos tratadas, vídeo resumo e stories e reels prontos para postar ainda no dia do evento.",
+    contexto: [
+      "Evento de empresa em Cuiabá acontece em hotel, centro de eventos, auditório, fazenda ou na própria sede. A equipe da Yide sai do Jardim das Américas, chega antes para conhecer o espaço e combina com o cerimonial os momentos que não podem faltar: abertura, falas da diretoria, premiações e a foto oficial.",
+      "A diferença de contratar uma agência é o que acontece depois do evento. Além da galeria de fotos, o material vira post, reels, depoimento de cliente e anúncio, e continua trabalhando pela marca nas semanas seguintes.",
+    ],
+    focos: [
+      "Fotógrafo e videomaker no local, com equipamento profissional",
+      "Stories e reels editados para postar no mesmo dia",
+      "Vídeo resumo (aftermovie) e galeria de fotos online",
+      "Depoimentos de convidados e cortes para anúncios",
+    ],
+    faq: [
+      { pergunta: "Quanto custa fotografar e filmar um evento corporativo em Cuiabá?", resposta: "Depende da duração, do número de profissionais e do que você quer receber: só fotos, fotos e vídeo ou stories ao vivo. A Yide faz o orçamento pelo WhatsApp a partir do roteiro do evento." },
+      { pergunta: "Vocês cobrem eventos em Várzea Grande e no interior?", resposta: "Sim. A equipe cobre Cuiabá e Várzea Grande, e outras cidades de Mato Grosso com o deslocamento combinado no orçamento." },
+      { pergunta: "Em quanto tempo recebo o material?", resposta: "Stories e uma prévia das fotos podem sair no mesmo dia. A galeria completa e o vídeo resumo chegam em poucos dias, com prazo combinado no orçamento." },
+    ],
+  },
+  {
     servico: "seo-google",
     cidade: "cuiaba",
     titulo: "Google Meu Negócio e SEO em Cuiabá",
