@@ -302,10 +302,10 @@ export const PAGINAS_LOCAIS: PaginaLocal[] = [
   {
     servico: "ecommerce",
     cidade: "cuiaba",
-    titulo: "Agência de e-commerce e loja virtual em Cuiabá",
-    metaTitulo: "Agência de E-commerce em Cuiabá | Loja Virtual · Yide Digital",
-    metaDescricao: "Agência de e-commerce em Cuiabá: criação e gestão de loja virtual, catálogo, checkout, anúncios e recuperação de carrinho. Sede no Jardim das Américas.",
-    resposta: "A Yide é uma agência de e-commerce com sede em Cuiabá, no Jardim das Américas. Montamos e cuidamos da loja virtual de empresas da capital, do cadastro dos produtos ao checkout, e trazemos tráfego para ela, para a loja física passar a vender para Mato Grosso e para o resto do Brasil.",
+    titulo: "Agência de e-commerce e criação de loja virtual em Cuiabá",
+    metaTitulo: "Agência de E-commerce e Criação de Loja Virtual em Cuiabá · Yide",
+    metaDescricao: "Criação de loja virtual em Cuiabá a partir de R$ 1.500: catálogo, checkout, frete, anúncios e recuperação de carrinho. Sede no Jardim das Américas.",
+    resposta: "A Yide é uma agência de e-commerce com sede em Cuiabá, no Jardim das Américas. Fazemos a criação de loja virtual para empresas da capital, a partir de R$ 1.500, e cuidamos dela do cadastro dos produtos ao checkout, e trazemos tráfego para ela, para a loja física passar a vender para Mato Grosso e para o resto do Brasil.",
     contexto: [
       "Muita loja de Cuiabá já vende bem no balcão e no WhatsApp, mas depende de quem passa na porta ou chama no direct. A loja virtual abre o catálogo para o interior do estado, onde o cliente muitas vezes não tem a mesma variedade, e para outros estados, onde o frete a partir de Cuiabá é competitivo para muitos segmentos.",
       "Por isso o trabalho começa pelo que já vende na loja física: os produtos campeões viram as primeiras vitrines, com foto e descrição pensadas para a busca. Depois entram anúncios de catálogo e remarketing para quem visitou a loja e não comprou. Temos time de e-commerce e estúdio na sede para produzir as fotos.",
@@ -318,6 +318,7 @@ export const PAGINAS_LOCAIS: PaginaLocal[] = [
     ],
     faq: [
       { pergunta: "Vale a pena ter loja virtual tendo loja física em Cuiabá?", resposta: "Sim, quando o catálogo é bom e o frete fecha a conta. A loja virtual vende para o interior de MT e para outros estados, e também serve de vitrine para quem é da capital e prefere ver antes de ir até a loja." },
+      { pergunta: "Quanto custa criar uma loja virtual em Cuiabá?", resposta: "Na Yide, a criação da loja virtual começa a partir de R$ 1.500. O valor final depende do tamanho do catálogo, da plataforma e das integrações de frete e pagamento." },
       { pergunta: "Quanto custa a gestão de e-commerce?", resposta: "Os planos da Yide começam em R$ 1.000 por mês, e a verba de anúncios é à parte. No diagnóstico gratuito indicamos o formato para o tamanho do seu catálogo." },
       { pergunta: "Dá para vender também no Mercado Livre e na Shopee?", resposta: "Sim. A loja virtual pode andar junto com os marketplaces, com estoque e preços organizados nos dois canais." },
     ],

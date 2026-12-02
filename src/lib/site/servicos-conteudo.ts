@@ -191,7 +191,9 @@ export const CONTEUDO_SERVICOS: ConteudoServico[] = [
       { pergunta: "Vocês cuidam dos anúncios da loja?", resposta: "Sim. Loja e tráfego andam juntos: anúncios de catálogo, Google Shopping e remarketing." },
       { pergunta: "Dá para integrar com marketplaces?", resposta: "Sim. A loja pode trabalhar junto com Mercado Livre, Shopee e Amazon." },
       { pergunta: "Vocês atendem empresas de outros estados?", resposta: "Sim. A loja virtual vende para o Brasil inteiro e atendemos lojistas de qualquer estado, com reuniões por vídeo e acompanhamento pelo sistema da Yide." },
+      { pergunta: "Quanto custa uma loja virtual na Yide?", resposta: "A criação da loja virtual começa a partir de R$ 1.500. A gestão da loja e dos anúncios é feita em planos mensais, com a verba de anúncios à parte." },
     ],
+    precoProprio: "Criação de loja virtual a partir de R$ 1.500. Gestão e anúncios em planos mensais, com a verba à parte.",
   },
   {
     slug: "marketplaces",
