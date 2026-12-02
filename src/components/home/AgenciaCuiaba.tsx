@@ -11,6 +11,31 @@ const CASES_LOCAIS = [
   { cliente: "Kai Poke", valor: "+R$ 50 mil", rotulo: "por mês em 1 ano de delivery" },
 ];
 
+// Links para as páginas de serviço em Cuiabá e nas outras praças: a home é a página mais
+// forte do site e passa autoridade para elas, com o termo buscado no texto do link.
+const SERVICOS_CUIABA = [
+  { href: "/servicos/gestao-de-trafego/cuiaba", texto: "Tráfego pago em Cuiabá" },
+  { href: "/servicos/assessoria-de-marketing/cuiaba", texto: "Agência de publicidade em Cuiabá" },
+  { href: "/servicos/redes-sociais/cuiaba", texto: "Social media em Cuiabá" },
+  { href: "/servicos/criacao-de-sites/cuiaba", texto: "Criação de sites em Cuiabá" },
+  { href: "/servicos/audiovisual", texto: "Videomaker em Cuiabá" },
+  { href: "/servicos/seo-google/cuiaba", texto: "Google Meu Negócio e SEO em Cuiabá" },
+  { href: "/servicos/crm-ia-dados/cuiaba", texto: "CRM com IA para WhatsApp em Cuiabá" },
+  { href: "/servicos/delivery-ifood/cuiaba", texto: "Gestão de iFood em Cuiabá" },
+  { href: "/servicos/ecommerce/cuiaba", texto: "E-commerce em Cuiabá" },
+  { href: "/servicos/marketplaces/cuiaba", texto: "Mercado Livre em Cuiabá" },
+];
+
+const OUTRAS_PRACAS = [
+  { href: "/servicos/gestao-de-trafego/varzea-grande", texto: "Várzea Grande" },
+  { href: "/servicos/gestao-de-trafego/mato-grosso", texto: "Interior de MT" },
+  { href: "/servicos/gestao-de-trafego/rondonopolis", texto: "Rondonópolis" },
+  { href: "/servicos/gestao-de-trafego/sinop", texto: "Sinop" },
+  { href: "/servicos/gestao-de-trafego/vitoria", texto: "Vitória" },
+  { href: "/servicos/gestao-de-trafego/vila-velha", texto: "Vila Velha" },
+  { href: "/servicos/gestao-de-trafego/salvador", texto: "Salvador" },
+];
+
 const ENDERECO_MAPA = `${YIDE_NAP.nome}, ${YIDE_NAP.rua}, ${YIDE_NAP.cidade} - ${YIDE_NAP.uf}`;
 
 /** Seção local da home: reforça "agência de marketing em Cuiabá" com endereço, cases da cidade, mapa e FAQ. */
@@ -26,7 +51,7 @@ export function AgenciaCuiaba() {
             </h2>
             <p className="mt-5 text-lg leading-relaxed text-neutral-600">
               A Yide Digital é uma agência de marketing digital de Cuiabá. Cuidamos de anúncios, conteúdo, site e
-              atendimento no WhatsApp para empresas de Cuiabá, Várzea Grande e todo o Mato Grosso, com reunião
+              atendimento no WhatsApp para empresas de Cuiabá, Várzea Grande e todo o Mato Grosso, além de equipe em Salvador e na Grande Vitória, com reunião
               presencial na nossa sede e relatório com custo por conversa e por venda.
             </p>
             <p className="mt-4 flex items-start gap-2 text-neutral-700">
@@ -60,6 +85,28 @@ export function AgenciaCuiaba() {
             </div>
             <FaqAberto itens={FAQ_LOCAL} />
           </div>
+        </div>
+        <div className="mt-14 border-t border-neutral-200 pt-10">
+          <h3 className="text-xl font-extrabold tracking-tight text-neutral-900 [font-family:var(--font-display)]">Serviços da Yide em Cuiabá</h3>
+          <ul className="mt-5 flex flex-wrap gap-3">
+            {SERVICOS_CUIABA.map((l) => (
+              <li key={l.href}>
+                <Link href={l.href} className="inline-flex items-center gap-1.5 rounded-full border border-neutral-200 bg-[#faf9f7] px-4 py-2 text-sm font-medium text-neutral-800 hover:border-teal-300 hover:text-teal-700">
+                  {l.texto}
+                </Link>
+              </li>
+            ))}
+          </ul>
+          <p className="mt-8 text-sm font-semibold text-neutral-700">Tráfego pago também em:</p>
+          <ul className="mt-3 flex flex-wrap gap-3">
+            {OUTRAS_PRACAS.map((l) => (
+              <li key={l.href}>
+                <Link href={l.href} className="inline-flex items-center gap-1.5 rounded-full border border-neutral-200 bg-white px-4 py-2 text-sm font-medium text-neutral-700 hover:border-teal-300 hover:text-teal-700">
+                  <MapPin className="h-4 w-4 text-teal-600" aria-hidden /> {l.texto}
+                </Link>
+              </li>
+            ))}
+          </ul>
         </div>
       </div>
     </section>

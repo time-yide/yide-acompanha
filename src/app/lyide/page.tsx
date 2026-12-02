@@ -1,11 +1,12 @@
 import type { Metadata } from "next";
-import { ArrowUpRight } from "lucide-react";
+import { ArrowUpRight, Check, X } from "lucide-react";
 import Link from "next/link";
 import { WHATSAPP_SITE } from "@/lib/site/contato";
 import { SITE_URL } from "@/lib/blog/config";
+import { FaqAberto } from "@/components/site/FaqAberto";
 
 export const metadata: Metadata = {
-  title: "Lyide: CRM com IA para vender mais pelo WhatsApp · Yide Digital",
+  title: "Lyide: CRM com IA para WhatsApp | Atendimento e Vendas · Yide",
   description: "Conheça o Lyide, o CRM com inteligência artificial da Yide: todas as conversas num lugar só, IA respondendo em segundos, funil, follow-up automático e de qual anúncio veio cada venda.",
   alternates: { canonical: "/lyide" },
   openGraph: { title: "Lyide: CRM com IA da Yide Digital", type: "website", images: ["/videos/lyide-apresentacao.jpg"] },
@@ -24,7 +25,46 @@ const CASES = [
   { href: "/cases/porto-motos", nome: "Porto Motos", texto: "Todas as lojas no mesmo WhatsApp, cada conversa acompanhada." },
   { href: "/cases/pantanal-auto-parts", nome: "Pantanal Auto Parts", texto: "Tempo de resposta de cada vendedor, de menos de 1 minuto a 44." },
   { href: "/cases/recanto-country", nome: "Recanto Country", texto: "Duas lojas e todos os vendedores atendendo no mesmo lugar." },
-  { href: "/cases/centra-mt", nome: "Centra MT", texto: "Cada botão da bio medido: sabe quanto vende por canal." },
+  { href: "/cases/centra-mt", nome: "Centra MT", texto: "Loja de móveis: em média R$ 19 mil a mais por mês, com cada canal medido no Lyide." },
+];
+
+
+const COMPARATIVO: { item: string; lyide: boolean; chatbot: boolean; solto: boolean }[] = [
+  { item: "Responde em segundos, a qualquer hora", lyide: true, chatbot: true, solto: false },
+  { item: "Entende a pergunta escrita do jeito do cliente", lyide: true, chatbot: false, solto: true },
+  { item: "Passa para um vendedor com o contato já qualificado", lyide: true, chatbot: false, solto: false },
+  { item: "Todos os vendedores no mesmo número", lyide: true, chatbot: false, solto: false },
+  { item: "Funil com a etapa de cada negociação", lyide: true, chatbot: false, solto: false },
+  { item: "Follow-up automático de quem sumiu", lyide: true, chatbot: false, solto: false },
+  { item: "Mostra qual anúncio trouxe cada venda", lyide: true, chatbot: false, solto: false },
+  { item: "Conversas ficam com a empresa quando o vendedor sai", lyide: true, chatbot: false, solto: false },
+];
+
+const PARA_QUEM = [
+  "Lojas com mais de um vendedor no WhatsApp",
+  "Restaurantes e delivery com pedido direto",
+  "Clínicas e consultórios que agendam pelo WhatsApp",
+  "Revendas, concessionárias e o agro, com negociação longa",
+  "Prestadores de serviço que fazem orçamento",
+  "Empresas que anunciam e querem saber o retorno de cada real",
+];
+
+const IMPLANTACAO = [
+  { titulo: "Diagnóstico", texto: "Entendemos como sua equipe atende hoje, quantos vendedores, quais canais e onde a venda se perde." },
+  { titulo: "Conexão e funil", texto: "Conectamos seu WhatsApp, cadastramos a equipe e montamos as etapas do funil do seu jeito." },
+  { titulo: "Treino da IA", texto: "Ensinamos a IA com seus produtos, preços, horários e tom de voz, e definimos quando ela passa para uma pessoa." },
+  { titulo: "Acompanhamento", texto: "Nas primeiras semanas revisamos as conversas, ajustamos a IA e ligamos anúncios e site ao Lyide." },
+];
+
+const FAQ_LYIDE = [
+  { pergunta: "O que é o Lyide?", resposta: "É o CRM com inteligência artificial da Yide Digital. Ele junta o WhatsApp da empresa num lugar só, responde o cliente em segundos com IA, organiza o funil de vendas e mostra de qual anúncio veio cada venda." },
+  { pergunta: "O Lyide é um chatbot?", resposta: "Não é um chatbot de menu. A IA do Lyide entende a mensagem escrita do jeito do cliente, responde com as informações da sua empresa e passa para um vendedor quando a conversa pede. Tudo fica registrado no funil." },
+  { pergunta: "Funciona com o número de WhatsApp que eu já uso?", resposta: "Na maioria dos casos, sim. Na demonstração verificamos o seu número e o melhor jeito de conectar." },
+  { pergunta: "Quanto custa o Lyide?", resposta: "Depende do tamanho da equipe e do volume de conversas. Na demonstração gratuita passamos o valor para o seu caso, com a implantação incluída." },
+  { pergunta: "Em quanto tempo fica pronto?", resposta: "A conexão e o funil ficam prontos em poucos dias. O treino da IA e os ajustes acontecem nas primeiras semanas de uso." },
+  { pergunta: "A IA pode responder algo errado?", resposta: "Ela responde com base no que foi ensinado e pode ser ajustada a qualquer momento. Nas primeiras semanas a Yide revisa as conversas com você." },
+  { pergunta: "Vocês atendem fora de Cuiabá?", resposta: "Sim. A implantação é feita por vídeo para empresas de todo o Brasil, com equipe presencial em Cuiabá, Salvador e na Grande Vitória." },
+  { pergunta: "Qual a diferença entre o Lyide e outros CRMs?", resposta: "O Lyide nasceu dentro de uma agência de marketing: além de organizar o atendimento, ele liga cada conversa ao anúncio que a trouxe. Assim dá para saber quanto custou e quanto voltou cada cliente." },
 ];
 
 export default function LyidePage() {
@@ -39,6 +79,10 @@ export default function LyidePage() {
         description: metadata.description,
         url: `${SITE_URL}/lyide`,
         publisher: { "@type": "Organization", name: "Yide Digital", url: SITE_URL },
+      },
+      {
+        "@type": "FAQPage",
+        mainEntity: FAQ_LYIDE.map((f) => ({ "@type": "Question", name: f.pergunta, acceptedAnswer: { "@type": "Answer", text: f.resposta } })),
       },
       {
         "@type": "VideoObject",
@@ -117,6 +161,67 @@ export default function LyidePage() {
             </li>
           ))}
         </ul>
+      </section>
+
+      <section>
+        <h2 className="text-3xl font-extrabold tracking-tight [font-family:var(--font-display)]">Lyide, chatbot comum ou WhatsApp solto?</h2>
+        <p className="mt-3 max-w-2xl text-neutral-600">O que muda no dia a dia de quem vende pelo WhatsApp.</p>
+        <div className="mt-8 overflow-x-auto rounded-2xl border border-neutral-200 bg-white shadow-sm">
+          <table className="w-full min-w-[560px] text-left text-sm">
+            <thead className="bg-neutral-50 text-neutral-700">
+              <tr>
+                <th className="p-4 font-semibold"> </th>
+                <th className="p-4 font-semibold text-teal-700">Lyide</th>
+                <th className="p-4 font-semibold">Chatbot de menu</th>
+                <th className="p-4 font-semibold">WhatsApp de cada vendedor</th>
+              </tr>
+            </thead>
+            <tbody>
+              {COMPARATIVO.map((c) => (
+                <tr key={c.item} className="border-t border-neutral-100">
+                  <td className="p-4 text-neutral-800">{c.item}</td>
+                  {[c.lyide, c.chatbot, c.solto].map((v, i) => (
+                    <td key={i} className="p-4">
+                      {v ? <Check className="h-5 w-5 text-teal-600" aria-label="sim" /> : <X className="h-5 w-5 text-neutral-300" aria-label="não" />}
+                    </td>
+                  ))}
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section className="rounded-[2rem] bg-white p-8 shadow-sm ring-1 ring-neutral-200 sm:p-12">
+        <h2 className="text-3xl font-extrabold tracking-tight [font-family:var(--font-display)]">Para quem é o Lyide</h2>
+        <ul className="mt-6 flex flex-wrap gap-3">
+          {PARA_QUEM.map((p) => (
+            <li key={p} className="rounded-full bg-teal-50 px-4 py-2 text-sm font-medium text-teal-800">{p}</li>
+          ))}
+        </ul>
+      </section>
+
+      <section>
+        <h2 className="text-3xl font-extrabold tracking-tight [font-family:var(--font-display)]">Como é a implantação</h2>
+        <ol className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          {IMPLANTACAO.map((e, i) => (
+            <li key={e.titulo} className="rounded-2xl border border-neutral-200 bg-white p-6 shadow-sm">
+              <span className="text-sm font-semibold text-teal-600">Etapa {i + 1}</span>
+              <h3 className="mt-2 text-lg font-bold text-neutral-900">{e.titulo}</h3>
+              <p className="mt-2 text-sm leading-relaxed text-neutral-600">{e.texto}</p>
+            </li>
+          ))}
+        </ol>
+        <p className="mt-6 text-neutral-600">
+          Implantação por vídeo para todo o Brasil e presencial em Cuiabá, Salvador e na Grande Vitória.{" "}
+          <Link href="/servicos/crm-ia-dados" className="font-semibold text-teal-700 hover:underline">Ver o serviço de CRM com IA</Link> ·{" "}
+          <Link href="/guias/automacao-whatsapp" className="font-semibold text-teal-700 hover:underline">Guia de automação de WhatsApp</Link>
+        </p>
+      </section>
+
+      <section className="mx-auto max-w-3xl">
+        <h2 className="text-3xl font-extrabold tracking-tight [font-family:var(--font-display)]">Perguntas frequentes sobre o Lyide</h2>
+        <div className="mt-6"><FaqAberto itens={FAQ_LYIDE} /></div>
       </section>
 
       <section className="relative overflow-hidden rounded-[2rem] bg-neutral-950 px-7 py-14 text-center text-white sm:px-14 sm:py-20">
