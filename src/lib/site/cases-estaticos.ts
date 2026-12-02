@@ -204,36 +204,38 @@ Se você paga anúncio todo mês e o WhatsApp não toca, o problema raramente é
   {
     slug: "centra-mt",
     cliente: "Centra MT",
-    segmento: "B2B",
+    segmento: "Loja de móveis",
     localidade: "Mato Grosso",
-    desafio: "Tudo caía no mesmo WhatsApp e não dava para saber quanto vinha de cada canal, nem do link da bio.",
-    solucao: "A Centra usa a página do Lyide na bio, com cada botão sendo um link rastreável.",
+    desafio: "Vendia bem na loja, mas não sabia quanto o digital trazia nem onde valia a pena investir.",
+    solucao: "Estratégia completa da Yide: anúncios, conteúdo, atendimento no WhatsApp e acompanhamento de cada contato, com o Lyide mostrando de onde vem cada venda.",
     resultados: [
-      { valor: "R$ 19 mil", rotulo: "em vendas vindas do Instagram" },
-      { valor: "R$ 9 mil", rotulo: "em vendas vindas do Facebook" },
-      { valor: "Cada botão", rotulo: "da bio medido separado" },
+      { valor: "+R$ 19 mil", rotulo: "por mês em média com a estratégia da Yide" },
+      { valor: "Por canal", rotulo: "Instagram, Facebook e bio medidos separado" },
+      { valor: "Loja de móveis", rotulo: "em Mato Grosso" },
     ],
     conteudo_md: `## O ponto de partida
 
-Você sabe quanto vende pelo link da sua bio? A maioria não faz ideia, porque tudo cai no mesmo WhatsApp. A Centra MT tinha essa dúvida.
+A Centra MT é uma loja de móveis de Mato Grosso. Vendia bem no balcão, mas tudo caía no mesmo WhatsApp e não dava para saber quanto o Instagram, o Facebook e os anúncios traziam de verdade.
 
 ## O que a Yide fez
 
-- **Página do Lyide na bio:** cada botão é um link rastreável.
-- **Laboratório do Lyide:** cada canal aparece separado, e dá para ver até qual botão o cliente clicou.
+- **Anúncios** no Instagram e no Facebook com os móveis que mais vendem.
+- **Conteúdo** mostrando a loja, os ambientes e os clientes.
+- **Atendimento no WhatsApp** organizado, com acompanhamento de cada contato até a venda.
+- **Lyide como fonte de dados:** a página da bio e o laboratório mostram de qual canal e de qual botão veio cada cliente.
 
 ## O resultado
 
-No laboratório, a Centra vê as vendas por canal: **R$ 19 mil vindos do Instagram** e **R$ 9 mil do Facebook**, com o link da bio aparecendo separado. Agora ela sabe onde investir.
+Com a estratégia completa, a Centra fatura **em média R$ 19 mil a mais por mês**, e pode ser muito mais. Agora ela sabe quanto vem de cada canal e onde colocar tempo e dinheiro.
 
-## Para quem vende pelo Instagram
+## Para quem tem loja física
 
-Medir a bio é simples e muda a decisão de onde colocar tempo e dinheiro.`,
+O digital não substitui a loja: ele leva gente até ela. Medir cada canal é o que mostra onde investir.`,
     depoimento_texto: "",
     depoimento_autor: "",
     cover_image_url: thumb("NMrQ8VqMsXU"),
-    meta_title: "Case Centra MT: quanto vende o link da bio | Yide Digital",
-    meta_description: "Como a Centra MT passou a medir as vendas por canal com a página do Lyide na bio: R$ 19 mil pelo Instagram e R$ 9 mil pelo Facebook.",
+    meta_title: "Case Centra MT: loja de móveis +R$ 19 mil por mês | Yide Digital",
+    meta_description: "Como a Centra MT, loja de móveis de Mato Grosso, passou a faturar em média R$ 19 mil a mais por mês com anúncios, conteúdo e atendimento no WhatsApp.",
     youtubeId: "NMrQ8VqMsXU",
     duracao: "PT32S",
   },

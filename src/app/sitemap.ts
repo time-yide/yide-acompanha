@@ -3,6 +3,7 @@ import { listPostsPublicados } from "@/lib/blog/queries";
 import { getOrgPadrao, listServicosComPaginas, listPaginasPublicadasDoServico } from "@/lib/seo/queries";
 import { listCasesPublicados } from "@/lib/seo/case-queries";
 import { CASES_ESTATICOS } from "@/lib/site/cases-estaticos";
+import { GUIAS } from "@/lib/site/guias";
 import { SITE_URL } from "@/lib/blog/config";
 import { postIndexavel } from "@/lib/blog/fora-do-indice";
 import { PAGINAS_LOCAIS } from "@/lib/site/paginas-locais";
@@ -43,6 +44,8 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: `${SITE_URL}/politica-de-privacidade`, changeFrequency: "yearly", priority: 0.2 },
     { url: `${SITE_URL}/cases`, changeFrequency: "monthly", priority: 0.7 },
     { url: `${SITE_URL}/lyide`, changeFrequency: "monthly", priority: 0.7 },
+    { url: `${SITE_URL}/guias`, changeFrequency: "monthly", priority: 0.7 },
+    ...GUIAS.map((g) => ({ url: `${SITE_URL}/guias/${g.slug}`, lastModified: g.atualizadoEm, changeFrequency: "monthly" as const, priority: 0.7 })),
     { url: `${SITE_URL}/blog`, changeFrequency: "daily", priority: 1 },
     ...slugsServico.map((slug) => ({ url: `${SITE_URL}/servicos/${slug}`, changeFrequency: "monthly" as const, priority: 0.7 })),
     ...paginasCidade.map((path) => ({ url: `${SITE_URL}/servicos/${path}`, changeFrequency: "monthly" as const, priority: 0.7 })),

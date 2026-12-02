@@ -43,6 +43,6 @@ describe("páginas serviço × cidade", () => {
   });
   it("busca por serviço e cidade", () => {
     expect(paginaLocal("gestao-de-trafego", "cuiaba")?.titulo).toBe("Gestão de tráfego pago em Cuiabá");
-    expect(paginaLocal("gestao-de-trafego", "sinop")).toBeNull();
+    expect(paginaLocal("gestao-de-trafego", "sorriso")).toBeNull();
   });
 });
