@@ -444,6 +444,487 @@ Vale para testar nichos com pouco capital e aprender e-commerce na prática. Par
       { pergunta: "Dropshipping ainda funciona?", resposta: "Funciona para quem escolhe bem o produto, controla o custo de anúncio e cuida do prazo e do atendimento. Sem isso, o anúncio consome a margem." },
     ],
   },
+  {
+    slug: "google-ads",
+    titulo: "Google Ads para pequenas empresas: guia para anunciar no Google",
+    metaTitulo: "Google Ads: guia para pequenas empresas anunciarem no Google",
+    metaDescricao: "Como anunciar no Google Ads: tipos de campanha, palavras-chave, quanto investir, como medir conversas e os erros que fazem pequenas empresas perderem dinheiro.",
+    resumo: "O Google Ads coloca a sua empresa no topo do Google e do Maps quando alguém pesquisa o que você vende. Para pequenas empresas, o melhor começo é uma campanha de Pesquisa com poucas palavras-chave bem escolhidas, limite por região, verba diária pequena e medição de conversas no WhatsApp.",
+    servico: "gestao-de-trafego",
+    atualizadoEm: "2026-12-02",
+    conteudo: `## Como o Google Ads funciona
+
+Você escolhe as buscas em que quer aparecer, define quanto aceita pagar por clique e o Google mostra o anúncio para quem pesquisa. Você só paga quando a pessoa clica. Quem ganha a posição não é só quem paga mais: anúncio relevante e página boa pagam menos pelo mesmo lugar.
+
+## Tipos de campanha
+
+- **Pesquisa:** anúncio de texto no topo do Google. O melhor começo para serviços e negócios locais.
+- **Performance Max:** o Google distribui o anúncio em pesquisa, YouTube, Maps e outros. Funciona melhor quando a conta já tem histórico.
+- **Shopping:** produtos com foto e preço, para lojas virtuais.
+- **Vídeo (YouTube):** bom para marca e remarketing.
+
+## Palavras-chave: o coração da campanha
+
+Escolha termos que mostram intenção de compra, como "conserto de ar-condicionado em Cuiabá" ou "orçamento de móveis planejados". Evite termos soltos e genéricos no começo. Use **palavras-chave negativas** para cortar buscas que não interessam, como "grátis", "vagas" e "curso".
+
+## Quanto investir
+
+Para negócios locais, é comum começar com **R$ 20 a R$ 50 por dia**. Limite a região ao raio que você atende. Nas primeiras semanas o objetivo é aprender quais buscas trazem conversa.
+
+## Como medir
+
+Configure a conversão de clique no WhatsApp e de formulário, e ligue os contatos a um CRM. O número que manda é **quanto custa cada conversa e cada venda**.
+
+## Erros mais comuns
+
+- Deixar o Google escolher palavras amplas demais.
+- Anunciar para o Brasil todo sendo um negócio local.
+- Mandar o clique para uma página lenta ou sem WhatsApp.
+- Não olhar o relatório de termos de pesquisa toda semana.`,
+    faq: [
+      { pergunta: "Quanto custa anunciar no Google?", resposta: "Você define a verba. Para negócios locais, é comum começar com R$ 20 a R$ 50 por dia. O custo por clique varia pela concorrência do termo." },
+      { pergunta: "Qual campanha do Google Ads usar primeiro?", resposta: "Para serviços e negócios locais, a campanha de Pesquisa. Para loja virtual, Shopping. Performance Max funciona melhor com histórico." },
+      { pergunta: "Google Ads funciona para empresa pequena?", resposta: "Sim, desde que a campanha seja limitada à região, com palavras-chave de intenção e medição de conversas." },
+    ],
+  },
+  {
+    slug: "meta-ads",
+    titulo: "Meta Ads: guia para anunciar no Instagram e no Facebook",
+    metaTitulo: "Meta Ads: guia para anunciar no Instagram e no Facebook",
+    metaDescricao: "Como anunciar no Instagram e no Facebook pelo Meta Ads: objetivo de campanha, públicos, criativos, anúncio para o WhatsApp, verba e como medir vendas.",
+    resumo: "O Meta Ads é a plataforma de anúncios do Instagram, do Facebook e do WhatsApp. Para pequenas empresas, o caminho que mais dá resultado é a campanha com objetivo de mensagens, levando direto para o WhatsApp, com bons vídeos, público por região e acompanhamento do custo por conversa.",
+    servico: "gestao-de-trafego",
+    atualizadoEm: "2026-12-02",
+    conteudo: `## Impulsionar ou Gerenciador de Anúncios?
+
+O botão impulsionar é rápido, mas limitado. Pelo **Gerenciador de Anúncios** você escolhe o objetivo, o público, os posicionamentos e mede o resultado. Para vender, use o Gerenciador.
+
+## Escolha o objetivo certo
+
+- **Mensagens (WhatsApp):** o melhor para a maioria dos negócios locais e de serviço.
+- **Vendas:** para loja virtual com pixel instalado.
+- **Leads:** formulário dentro do Instagram, bom para orçamentos.
+- **Reconhecimento:** para marca, não para venda imediata.
+
+## Público
+
+Hoje a Meta encontra bem o público sozinha quando o criativo é bom. Comece pela **região** que você atende e pela idade, e deixe o público aberto ou com poucos interesses. Use **remarketing** para quem já interagiu com o perfil ou visitou o site.
+
+## O criativo é o que mais pesa
+
+Vídeo curto, nos primeiros segundos mostrando o problema ou a oferta, com gente de verdade e chamada para o WhatsApp. Teste três ou quatro criativos por conjunto e troque os que cansam. Na prática da Yide, um bom depoimento de cliente costuma vender mais que arte bonita.
+
+## Quanto investir
+
+Para negócios locais, comece com **R$ 20 a R$ 50 por dia** e espere de 5 a 7 dias antes de tirar conclusões. Aumente aos poucos o que traz conversa barata.
+
+## Como medir
+
+Acompanhe **custo por conversa iniciada** e quantas conversas viram venda. Anúncio que traz conversa barata e nenhuma venda tem problema no atendimento ou na oferta.`,
+    faq: [
+      { pergunta: "Quanto custa anunciar no Instagram?", resposta: "Você define a verba diária. Para negócios locais, R$ 20 a R$ 50 por dia já permitem testar e trazer conversas." },
+      { pergunta: "Qual o melhor objetivo de campanha no Meta Ads?", resposta: "Para a maioria das empresas que vendem pelo WhatsApp, o objetivo de mensagens." },
+      { pergunta: "Por que meus anúncios não vendem?", resposta: "Os motivos mais comuns são criativo fraco, oferta pouco clara, público errado ou demora para responder no WhatsApp." },
+    ],
+  },
+  {
+    slug: "funil-de-vendas",
+    titulo: "Funil de vendas: o que é e como montar o da sua empresa",
+    metaTitulo: "Funil de vendas: o que é e como montar o da sua empresa",
+    metaDescricao: "O que é funil de vendas, as etapas, como montar um funil simples no WhatsApp e no CRM e quais números acompanhar para vender mais.",
+    resumo: "Funil de vendas é o caminho que o cliente percorre do primeiro contato até a compra, dividido em etapas como contato, orçamento, negociação e fechamento. Montar o funil mostra onde os clientes estão parando e onde agir para vender mais sem precisar de mais anúncio.",
+    servico: "crm-ia-dados",
+    atualizadoEm: "2026-12-02",
+    conteudo: `## O que é o funil de vendas
+
+Imagine todas as pessoas que chamaram a sua empresa no mês. Parte pede orçamento, parte negocia e só uma parte compra. Desenhado, isso parece um funil: largo em cima e estreito embaixo.
+
+## Etapas de um funil simples
+
+1. **Novo contato:** chegou pelo anúncio, Instagram, Google ou indicação.
+2. **Atendimento:** a empresa respondeu e entendeu o que a pessoa precisa.
+3. **Orçamento enviado.**
+4. **Negociação:** dúvidas, desconto, condições.
+5. **Fechado** ou **perdido**, com o motivo.
+
+Comece com poucas etapas. Funil complicado demais ninguém atualiza.
+
+## Os números que importam
+
+- **Quantos contatos** chegaram por canal.
+- **Taxa de passagem** de cada etapa para a próxima.
+- **Tempo de resposta** no primeiro contato.
+- **Motivos de perda:** preço, prazo, sumiu.
+
+Se muita gente para no orçamento, o problema pode ser preço ou falta de follow-up. Se para no atendimento, a resposta está demorando.
+
+## Funil no WhatsApp e no CRM
+
+No Brasil o funil acontece no WhatsApp. Um CRM conectado ao WhatsApp coloca cada conversa numa etapa e lembra a equipe de dar retorno. Com IA, o primeiro atendimento acontece na hora, a qualquer horário.
+
+## Como melhorar o funil
+
+- Responder em minutos, não em horas.
+- Follow-up no dia seguinte para quem pediu orçamento.
+- Reunião semanal olhando os números do funil.
+- Ajustar oferta e anúncio a partir dos motivos de perda.`,
+    faq: [
+      { pergunta: "Quais são as etapas do funil de vendas?", resposta: "Um funil simples tem novo contato, atendimento, orçamento, negociação e fechado ou perdido." },
+      { pergunta: "Preciso de CRM para ter funil de vendas?", resposta: "Dá para começar numa planilha, mas um CRM ligado ao WhatsApp faz o funil se atualizar e não deixa contato sem resposta." },
+      { pergunta: "Como aumentar a conversão do funil?", resposta: "Responder rápido, fazer follow-up de quem pediu orçamento e corrigir o motivo de perda mais comum." },
+    ],
+  },
+  {
+    slug: "kommo-crm",
+    titulo: "Kommo CRM: o que é, como funciona e como usar no WhatsApp",
+    metaTitulo: "Kommo CRM: o que é, como funciona e como usar no WhatsApp",
+    metaDescricao: "Guia do Kommo CRM: o que é, como conectar o WhatsApp, montar o funil, automatizar mensagens e o que avaliar antes de escolher um CRM para vendas.",
+    resumo: "O Kommo, antigo amoCRM, é um CRM focado em vendas por mensagem, que junta WhatsApp, Instagram e outros canais num funil visual. Funciona bem para equipes que vendem por conversa, desde que o funil seja simples e a equipe seja treinada para atualizar cada contato.",
+    servico: "crm-ia-dados",
+    atualizadoEm: "2026-12-02",
+    conteudo: `## O que é o Kommo
+
+O Kommo é um CRM de vendas pensado para conversas. Em vez de só registrar dados, ele traz as mensagens do WhatsApp, do Instagram e de outros canais para dentro do sistema e organiza cada contato numa etapa do funil.
+
+## Como funciona na prática
+
+1. **Conecta os canais:** WhatsApp, Instagram, formulários do site.
+2. **Cada conversa vira um card** no funil.
+3. **A equipe move os cards** conforme a negociação avança.
+4. **Automações** mandam mensagens, criam tarefas e lembram o vendedor.
+
+## Como montar o funil no Kommo
+
+Comece com as etapas: novo contato, em atendimento, orçamento enviado, negociação e fechado ou perdido. Defina quem atende cada canal e crie uma tarefa automática de follow-up para quem recebeu orçamento e não respondeu.
+
+## Cuidados
+
+- **Funil enxuto:** muitas etapas e campos obrigatórios fazem a equipe abandonar.
+- **Custo por usuário:** some todos os vendedores antes de decidir.
+- **Implantação e treinamento:** sem isso, o CRM vira mais uma tela aberta.
+- **Origem dos contatos:** configure para saber qual anúncio trouxe cada cliente.
+
+## Kommo ou outro CRM?
+
+O melhor CRM é o que a equipe usa todo dia. A Yide implanta CRMs como o Kommo e também tem o **Lyide**, CRM com IA que responde no WhatsApp em segundos e mostra a origem de cada venda. No diagnóstico indicamos o que faz mais sentido para o seu volume e a sua equipe.`,
+    faq: [
+      { pergunta: "O Kommo é o mesmo que amoCRM?", resposta: "Sim. O amoCRM mudou de nome para Kommo." },
+      { pergunta: "O Kommo conecta com WhatsApp?", resposta: "Sim. Ele integra o WhatsApp e outros canais de mensagem num funil de vendas." },
+      { pergunta: "Vale a pena usar o Kommo em empresa pequena?", resposta: "Vale quando a venda acontece por conversa e há mais de uma pessoa atendendo. O mais importante é implantar com um funil simples." },
+    ],
+  },
+  {
+    slug: "nuvemshop",
+    titulo: "Nuvemshop: vale a pena e como vender mais na sua loja",
+    metaTitulo: "Nuvemshop: vale a pena e como vender mais na sua loja",
+    metaDescricao: "Guia da Nuvemshop: para quem vale a pena, como montar a loja, integrar pagamento e frete, e como trazer tráfego para vender mais.",
+    resumo: "A Nuvemshop é uma das plataformas de loja virtual mais usadas por pequenas e médias empresas no Brasil. Vale a pena para quem quer uma loja própria fácil de administrar, com pagamento e frete integrados. O que faz vender não é a plataforma, e sim o catálogo bem feito e o tráfego constante.",
+    servico: "ecommerce",
+    atualizadoEm: "2026-12-02",
+    conteudo: `## Para quem a Nuvemshop vale a pena
+
+- Lojas que estão começando no online e querem algo simples.
+- Lojas físicas que querem vender para fora da cidade.
+- Marcas que precisam de visual próprio e controle do preço.
+
+Compare sempre os planos atuais, as taxas por venda e as integrações que você precisa.
+
+## Como montar a loja
+
+1. **Tema limpo** e rápido no celular.
+2. **Produtos campeões primeiro**, com fotos boas e descrição completa.
+3. **Pagamento** com Pix e cartão parcelado.
+4. **Frete** com opções claras e, se tiver loja física, retirada no local.
+5. **Políticas** de troca e prazo bem visíveis.
+
+## Como trazer vendas
+
+A loja sozinha não vende. Ligue:
+
+- **Anúncios de catálogo** no Instagram e no Facebook.
+- **Google Shopping** para quem procura o produto.
+- **Remarketing** para quem visitou e não comprou.
+- **Recuperação de carrinho** por e-mail e WhatsApp.
+
+## Números para acompanhar
+
+Visitas, taxa de conversão, ticket médio, custo por venda e margem depois de frete, taxas e impostos.
+
+## Nuvemshop e marketplaces
+
+Dá para vender na loja própria e também no Mercado Livre e na Shopee, com estoque organizado. A loja dá margem e contato do cliente; o marketplace dá volume.`,
+    faq: [
+      { pergunta: "A Nuvemshop é boa para começar?", resposta: "É uma das opções mais usadas por quem está começando no Brasil, pela facilidade e pelas integrações de pagamento e frete." },
+      { pergunta: "Como vender mais na Nuvemshop?", resposta: "Catálogo bem apresentado, frete claro, anúncios de catálogo, remarketing e recuperação de carrinho." },
+      { pergunta: "A Yide trabalha com Nuvemshop?", resposta: "Sim. A Yide monta, ajusta e traz tráfego para lojas na Nuvemshop e em outras plataformas." },
+    ],
+  },
+  {
+    slug: "automacao-whatsapp",
+    titulo: "Automação de WhatsApp com IA: como atender e vender 24 horas",
+    metaTitulo: "Automação de WhatsApp com IA: atender e vender 24 horas",
+    metaDescricao: "Como funciona a automação de WhatsApp e o chatbot com IA, o que dá para automatizar, cuidados com o número e como não perder o tom humano no atendimento.",
+    resumo: "Automação de WhatsApp é usar ferramentas para responder, qualificar e acompanhar clientes sem depender de alguém online o tempo todo. Com IA, o atendimento entende a pergunta e responde com as informações da empresa, a qualquer hora, passando para um vendedor quando a conversa pede.",
+    servico: "crm-ia-dados",
+    atualizadoEm: "2026-12-02",
+    conteudo: `## O que dá para automatizar
+
+- **Primeira resposta** em segundos, inclusive à noite e no fim de semana.
+- **Perguntas frequentes:** preço, horário, endereço, formas de pagamento.
+- **Qualificação:** entender o que o cliente quer antes de passar ao vendedor.
+- **Follow-up:** lembrar quem pediu orçamento e sumiu.
+- **Pós-venda:** pedir avaliação e chamar o cliente de volta.
+
+## Chatbot de menu ou IA?
+
+O chatbot de menu ("digite 1 para...") é barato, mas irrita e trava quando a pergunta foge do roteiro. A **IA** entende a mensagem escrita do jeito que o cliente escreve e responde com o conteúdo da sua empresa. O ideal é IA com regras claras de quando passar para uma pessoa.
+
+## Cuidados importantes
+
+- **Use a API oficial ou ferramentas aprovadas** pelo WhatsApp, para não ter o número bloqueado.
+- **Não dispare mensagem em massa** para quem não pediu.
+- **Treine a IA com informação correta**: preços, prazos e políticas.
+- **Revise as conversas** nas primeiras semanas.
+
+## Onde a automação mais traz venda
+
+Em empresas que anunciam e recebem muitas conversas, a demora na resposta é o que mais perde venda. Responder em segundos aumenta a chance de fechar antes do concorrente.
+
+## Automação ligada ao CRM
+
+A automação rende mais quando está dentro de um CRM: cada conversa entra no funil, com a origem do anúncio, e o vendedor recebe o contato já qualificado. É o que faz o Lyide, o CRM com IA da Yide.`,
+    faq: [
+      { pergunta: "Automação de WhatsApp pode bloquear o número?", resposta: "Pode, se usar ferramentas não oficiais ou disparar mensagens em massa. Com a API oficial e mensagens para quem chamou, o risco é baixo." },
+      { pergunta: "Chatbot com IA substitui o atendente?", resposta: "Não. Ele faz o primeiro atendimento e responde o básico; o atendente cuida da negociação e dos casos especiais." },
+      { pergunta: "Quanto custa automatizar o WhatsApp?", resposta: "Depende do volume de conversas e das integrações. No diagnóstico gratuito a Yide indica o formato para o seu caso." },
+    ],
+  },
+  {
+    slug: "como-aparecer-no-chatgpt",
+    titulo: "Como aparecer no ChatGPT e nas respostas de IA (GEO)",
+    metaTitulo: "Como aparecer no ChatGPT e nas respostas de IA (GEO)",
+    metaDescricao: "O que é GEO, como o ChatGPT, o Gemini e o Perplexity escolhem as empresas que recomendam e o que fazer para a sua empresa ser citada.",
+    resumo: "GEO, de Generative Engine Optimization, é preparar a empresa para ser citada pelas IAs como ChatGPT, Gemini e Perplexity. As IAs recomendam empresas que têm informação clara, consistente e confiável em vários lugares: site com respostas diretas, Perfil da Empresa no Google, avaliações, diretórios e menções em sites de terceiros.",
+    servico: "seo-google",
+    atualizadoEm: "2026-12-02",
+    conteudo: `## Como as IAs escolhem quem recomendar
+
+Quando alguém pergunta "qual a melhor agência de marketing em Cuiabá?", a IA pesquisa na web e cruza fontes. Ela tende a citar empresas que:
+
+- Aparecem em **vários lugares** com os mesmos dados.
+- Têm **site com respostas claras** às perguntas do cliente.
+- Têm **avaliações** e **menções de terceiros**.
+- Mostram **provas concretas**: cases, números reais, autores identificados.
+
+## O que fazer no seu site
+
+- Páginas que respondem diretamente o que o cliente pergunta: preço, prazo, como funciona, onde atende.
+- **Perguntas frequentes** com respostas curtas.
+- **Cases com números reais** e nome do cliente, quando autorizado.
+- Dados estruturados (schema) de empresa, serviços e FAQ.
+- Um arquivo **llms.txt** resumindo a empresa para as IAs.
+
+## O que fazer fora do site
+
+- **Perfil da Empresa no Google** completo e com avaliações frequentes.
+- **Mesmo nome, endereço e telefone** em diretórios, redes sociais e CNPJ.
+- **Menções** em notícias, listas, parceiros e associações.
+- **LinkedIn e YouTube** com conteúdo da empresa.
+
+## SEO e GEO andam juntos
+
+As IAs usam a busca para encontrar fontes. Quem está bem no Google e no Bing tem mais chance de ser lido e citado. Por isso GEO não substitui o SEO: é o próximo passo dele.
+
+## Erros que afastam as IAs
+
+- Endereço ou telefone diferente em cada lugar.
+- Site sem texto, só com imagens.
+- Promessas sem prova.
+- Nenhuma avaliação ou menção externa.`,
+    faq: [
+      { pergunta: "O que é GEO?", resposta: "É a otimização para aparecer nas respostas de IA, como ChatGPT, Gemini e Perplexity. Complementa o SEO, que é a otimização para o Google." },
+      { pergunta: "Dá para pagar para aparecer no ChatGPT?", resposta: "Não existe anúncio pago nas respostas orgânicas do ChatGPT. O caminho é ter informação clara e consistente em vários lugares confiáveis." },
+      { pergunta: "Em quanto tempo a empresa começa a ser citada?", resposta: "Depende de quanto conteúdo e menções a empresa já tem. Em geral, leva alguns meses de consistência." },
+    ],
+  },
+  {
+    slug: "marketing-para-restaurantes",
+    titulo: "Marketing para restaurantes e delivery: como vender mais",
+    metaTitulo: "Marketing para restaurantes e delivery: como vender mais",
+    metaDescricao: "Marketing para restaurantes: conteúdo que dá fome, anúncios na hora da fome, iFood bem cuidado e pedidos diretos no WhatsApp, com cases reais de Cuiabá.",
+    resumo: "Marketing para restaurante funciona quando junta quatro coisas: conteúdo que dá fome, anúncios no horário em que as pessoas decidem o que comer, iFood bem cuidado e um canal próprio de pedidos no WhatsApp. Foi o que levou o Nazca Sushi de cerca de R$ 20 mil para mais de R$ 400 mil por mês.",
+    servico: "delivery-ifood",
+    atualizadoEm: "2026-12-02",
+    conteudo: `## 1. Conteúdo que dá fome
+
+Prato de perto, saindo da cozinha, com som e movimento. Bastidores, equipe e clientes comendo. Vídeo curto vende mais que arte com preço.
+
+## 2. Anúncio na hora da fome
+
+Anúncio de restaurante rende mais perto do almoço e do jantar, no raio de entrega. Oferta clara e botão para o WhatsApp ou para o cardápio.
+
+## 3. iFood bem cuidado
+
+Fotos boas, cardápio enxuto, tempo de entrega cumprido e nada de cancelamento por falta de item. A nota decide a posição no app.
+
+## 4. Pedido direto no WhatsApp
+
+O iFood traz cliente novo; o WhatsApp traz o cliente de volta sem comissão. Cardápio digital, atendimento rápido e um motivo para pedir direto.
+
+## 5. Datas e cardápio sazonal
+
+Dia dos Namorados, Dia das Mães, fim de ano e datas locais movem pedidos. Planeje o conteúdo e a verba com antecedência.
+
+## Cases da Yide
+
+- **Nazca Sushi (Cuiabá):** de cerca de R$ 20 mil para mais de R$ 400 mil por mês.
+- **Kai Poke (Cuiabá):** mais de R$ 50 mil por mês em um ano de delivery, começando do zero.
+- **Encantamo (Primavera do Leste):** depoimento sobre o trabalho da Yide no restaurante.
+
+## Por onde começar
+
+Olhe primeiro a nota e o tempo de entrega no iFood, depois as fotos, e só então aumente o anúncio. Anunciar um delivery com nota baixa é pagar para o cliente ter uma experiência ruim.`,
+    faq: [
+      { pergunta: "Qual o melhor marketing para restaurante?", resposta: "Conteúdo em vídeo que dá fome, anúncio no horário das refeições, iFood bem cuidado e pedidos diretos no WhatsApp." },
+      { pergunta: "Quanto investir em anúncio para restaurante?", resposta: "Para delivery local, é comum começar com R$ 20 a R$ 50 por dia, concentrado perto dos horários de pico." },
+      { pergunta: "Como tirar o restaurante da dependência do iFood?", resposta: "Usando o iFood como vitrine e trazendo o cliente que já conhece a casa para pedir direto pelo WhatsApp." },
+    ],
+  },
+  {
+    slug: "marketing-para-clinicas-de-estetica",
+    titulo: "Marketing para clínicas de estética: como atrair pacientes",
+    metaTitulo: "Marketing para clínicas de estética: como atrair pacientes",
+    metaDescricao: "Marketing para clínicas de estética: conteúdo que gera confiança, anúncios para agendamento no WhatsApp, Google Maps, avaliações e regras de publicidade.",
+    resumo: "Marketing para clínica de estética vende confiança: profissional que aparece, ambiente real, explicação clara dos procedimentos e avaliações de pacientes. Com isso, anúncios para o WhatsApp e um Perfil da Empresa no Google bem cuidado trazem agendamentos de forma constante.",
+    servico: "redes-sociais",
+    atualizadoEm: "2026-12-02",
+    conteudo: `## Confiança antes da oferta
+
+O paciente pesquisa muito antes de agendar. Mostre quem faz o procedimento, a estrutura, os cuidados de higiene e explique o que esperar. Conteúdo educativo gera mais agendamento que promoção.
+
+## Anúncios para agendamento
+
+Campanhas de mensagens no Instagram, levando para o WhatsApp, funcionam bem para avaliação inicial e procedimentos de entrada. O atendimento precisa ser rápido e saber explicar valores e formas de pagamento.
+
+## Google Maps e avaliações
+
+Quem procura "clínica de estética perto de mim" decide pelo mapa e pelas avaliações. Perfil completo, fotos reais e pedido de avaliação depois do atendimento fazem diferença.
+
+## Cuidados com a publicidade
+
+Clínicas e profissionais de saúde e estética seguem regras dos conselhos de classe sobre publicidade, como o uso de antes e depois e promessas de resultado. Confira as regras do seu conselho antes de publicar.
+
+## Recorrência
+
+Procedimentos de manutenção são a base da receita. Use o CRM para lembrar o paciente do retorno e para campanhas de reativação.`,
+    faq: [
+      { pergunta: "Como divulgar uma clínica de estética?", resposta: "Conteúdo que mostra a profissional e explica os procedimentos, anúncios para o WhatsApp, Google Maps bem cuidado e avaliações de pacientes." },
+      { pergunta: "Posso postar antes e depois?", resposta: "Depende das regras do conselho da sua profissão. Confira antes de publicar." },
+      { pergunta: "Quanto investir em anúncio para clínica?", resposta: "É comum começar com R$ 20 a R$ 50 por dia e ajustar pelo custo de cada agendamento." },
+    ],
+  },
+  {
+    slug: "marketing-para-lojas-de-roupa",
+    titulo: "Marketing para loja de roupas: como vender mais pelo Instagram",
+    metaTitulo: "Marketing para loja de roupas: vender mais pelo Instagram",
+    metaDescricao: "Marketing para loja de roupas: vitrine no Instagram, provador em vídeo, anúncios com catálogo, WhatsApp e loja virtual, com o case da Energia Feminina.",
+    resumo: "Loja de roupa vende pela imagem e pela confiança. O que funciona é transformar o Instagram em vitrine, com peças no corpo, provador em vídeo e clientes reais, e usar anúncios que levam direto para o WhatsApp, onde a vendedora fecha a venda. Foi assim que a Energia Feminina, em Cuiabá, dobrou o faturamento.",
+    servico: "redes-sociais",
+    atualizadoEm: "2026-12-02",
+    conteudo: `## Instagram como vitrine
+
+- Peças no corpo, de verdade, em vários tamanhos.
+- **Provador em vídeo** e combinações de looks.
+- Chegada de novidades com data marcada.
+- Clientes usando as peças, com autorização.
+
+## Anúncios que vendem moda
+
+Anúncio com a peça certa e chamada para o WhatsApp traz cliente novo todo mês. Anúncios de catálogo mostram as peças que a pessoa viu, para quem visitou a loja virtual.
+
+## WhatsApp como provador
+
+A venda de moda acontece na conversa: tamanho, cor, foto extra, frete. Resposta rápida e vendedora preparada fazem o anúncio virar venda.
+
+## Loja virtual e envio para o Brasil
+
+Com loja virtual e envio, a loja física passa a vender para quem nunca vai passar na porta.
+
+## Case: Energia Feminina Store
+
+Loja de moda feminina de Cuiabá, com looks do 38 ao 46. Com anúncios, atendimento no WhatsApp e acompanhamento da Yide, **dobrou o faturamento** em mais de um ano de parceria, com clientes novos que conheceram a loja pelo anúncio.`,
+    faq: [
+      { pergunta: "Como divulgar uma loja de roupas no Instagram?", resposta: "Peças no corpo, provador em vídeo, novidades com frequência e anúncios que levam para o WhatsApp." },
+      { pergunta: "Vale a pena anunciar loja de roupa?", resposta: "Vale, quando o anúncio mostra a peça e o atendimento no WhatsApp é rápido para fechar a venda." },
+      { pergunta: "Loja de roupa precisa de loja virtual?", resposta: "Ajuda a vender para outras cidades e a medir o que vende. Muitas lojas começam pelo WhatsApp e depois abrem a loja virtual." },
+    ],
+  },
+  {
+    slug: "marketing-para-lojas-de-moveis",
+    titulo: "Marketing para loja de móveis: como atrair clientes e vender mais",
+    metaTitulo: "Marketing para loja de móveis: atrair clientes e vender mais",
+    metaDescricao: "Marketing para loja de móveis: ambientes em vídeo, anúncios para quem está mobiliando, orçamento no WhatsApp e medição por canal, com o case Centra MT.",
+    resumo: "Loja de móveis vende quando o cliente se imagina com o móvel em casa. O marketing que funciona mostra ambientes montados, tira dúvidas de medida, prazo e entrega, e leva para um orçamento rápido no WhatsApp. Medir cada canal mostra onde investir, como fez a Centra MT.",
+    servico: "gestao-de-trafego",
+    atualizadoEm: "2026-12-02",
+    conteudo: `## Mostre ambientes, não só produtos
+
+Sala montada, quarto completo, antes e depois de um cliente. Vídeo percorrendo a loja ajuda quem está longe a decidir visitar.
+
+## Anúncios para quem está mobiliando
+
+Mudança, casamento, apartamento novo: o público está procurando. Anúncios no Instagram e no Facebook com os móveis campeões e chamada para orçamento no WhatsApp trazem contatos qualificados. No Google, campanhas para buscas como "loja de móveis em" sua cidade.
+
+## Orçamento rápido no WhatsApp
+
+Medida, cor, prazo de entrega e montagem são as dúvidas mais comuns. Ter respostas prontas e um vendedor ágil faz diferença em compra de valor alto.
+
+## Medir cada canal
+
+Saber quanto vem do Instagram, do Facebook e de cada link da bio mostra onde colocar dinheiro e tempo.
+
+## Case: Centra MT
+
+Loja de móveis de Mato Grosso. Com a estratégia completa da Yide, entre anúncios, conteúdo, atendimento no WhatsApp e acompanhamento de cada contato, fatura **em média R$ 19 mil a mais por mês**.`,
+    faq: [
+      { pergunta: "Como divulgar uma loja de móveis?", resposta: "Vídeos de ambientes montados, anúncios para quem está mobiliando e orçamento rápido no WhatsApp." },
+      { pergunta: "Anúncio funciona para móveis de alto valor?", resposta: "Funciona, com atendimento consultivo e follow-up, porque a decisão costuma levar alguns dias." },
+      { pergunta: "Vale vender móveis online?", resposta: "Vale para peças com entrega simples e como vitrine para levar o cliente até a loja." },
+    ],
+  },
+  {
+    slug: "marketing-para-agronegocio",
+    titulo: "Marketing para o agronegócio: como vender mais no campo",
+    metaTitulo: "Marketing para o agronegócio: como vender mais no campo",
+    metaDescricao: "Marketing para revendas agrícolas e empresas do agro: calendário da safra, Google para quem procura fornecedor, WhatsApp e CRM para negociações longas.",
+    resumo: "No agronegócio a venda segue a safra e a confiança. O marketing que funciona planeja as campanhas pelo calendário de plantio e colheita, usa o Google para pegar quem procura fornecedor, o Instagram para mostrar autoridade e um CRM no WhatsApp para não perder negociações que levam semanas.",
+    servico: "gestao-de-trafego",
+    atualizadoEm: "2026-12-02",
+    conteudo: `## Calendário da safra
+
+Revendas, concessionárias e prestadores de serviço sentem o ciclo de plantio e colheita de soja, milho e algodão. Planeje verba e mensagem para as janelas de compra, em vez de anunciar igual o ano todo.
+
+## Google para quem procura fornecedor
+
+Produtor e comprador pesquisam peças, máquinas, insumos e serviços. Campanhas de Pesquisa por região pegam essa demanda na hora certa.
+
+## Instagram para autoridade
+
+Mostre entregas, clientes, dias de campo, a equipe técnica e resultados no campo. No interior, a confiança vem de conhecer quem está por trás da empresa.
+
+## WhatsApp e CRM para negociações longas
+
+Venda de máquina ou contrato de safra leva semanas. Um CRM no WhatsApp registra cada conversa, lembra o vendedor do follow-up e mostra o funil da equipe, inclusive para quem atende em campo pelo celular.
+
+## Onde a Yide atua
+
+A Yide é de Cuiabá e atende empresas de todo o Mato Grosso, de Rondonópolis a Sinop, Sorriso e Lucas do Rio Verde, com reuniões online e visitas programadas.`,
+    faq: [
+      { pergunta: "Marketing digital funciona no agronegócio?", resposta: "Funciona, principalmente com Google para quem procura fornecedor, conteúdo de autoridade e CRM para organizar negociações longas." },
+      { pergunta: "Quando anunciar para o agro?", resposta: "Nas janelas de compra de cada cultura e região, acompanhando o calendário de plantio e colheita." },
+      { pergunta: "A Yide atende empresas do interior de MT?", resposta: "Sim, com atendimento online e visitas programadas para planejamento e gravação." },
+    ],
+  },
 ];
 
 export function guiaPorSlug(slug: string): Guia | null {

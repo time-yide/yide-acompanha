@@ -44,6 +44,9 @@ export const SEED_LOCALIDADES: SeedLocalidade[] = [
 
 export const YIDE_PERFIS = [
   "https://www.instagram.com/yide.digital/",
+  "https://www.linkedin.com/company/yide-digital/",
+  "https://www.youtube.com/@yidedigital",
+  "https://www.facebook.com/profile.php?id=61589711766699",
   // Perfil da Empresa no Google (YIDE DIGITAL)
   "https://maps.google.com/?cid=14243144777750195365",
 ];

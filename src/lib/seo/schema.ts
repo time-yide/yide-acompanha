@@ -3,6 +3,9 @@ import { SEED_SERVICOS, YIDE_NAP, YIDE_PERFIS } from "./config";
 const AREA_ATENDIDA = [
   { "@type": "City", name: "Cuiabá" },
   { "@type": "City", name: "Várzea Grande" },
+  { "@type": "City", name: "Salvador" },
+  { "@type": "City", name: "Vitória" },
+  { "@type": "City", name: "Vila Velha" },
   { "@type": "State", name: "Mato Grosso" },
   { "@type": "Country", name: "Brasil" },
 ];

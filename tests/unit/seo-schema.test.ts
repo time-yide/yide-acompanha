@@ -41,7 +41,7 @@ describe("jsonLdServicoNacional", () => {
   it("serviço aponta para a organização e atende Brasil e Cuiabá", () => {
     const s = g["@graph"].find((n: { "@type": string }) => n["@type"] === "Service");
     expect(s.provider["@id"]).toBe("https://yidedigital.com.br/#organizacao");
-    expect(s.areaServed.map((a: { name: string }) => a.name)).toEqual(["Cuiabá", "Várzea Grande", "Mato Grosso", "Brasil"]);
+    expect(s.areaServed.map((a: { name: string }) => a.name)).toEqual(["Cuiabá", "Várzea Grande", "Salvador", "Vitória", "Vila Velha", "Mato Grosso", "Brasil"]);
   });
   it("breadcrumb: Início > Serviços > serviço", () => {
     const b = g["@graph"].find((n: { "@type": string }) => n["@type"] === "BreadcrumbList");

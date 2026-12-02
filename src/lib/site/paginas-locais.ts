@@ -740,6 +740,76 @@ export const PAGINAS_LOCAIS: PaginaLocal[] = [
       { pergunta: "Quem aprova os posts?", resposta: "Você aprova tudo pelo sistema da Yide antes de publicar." },
     ],
   },
+  // ---------------------------------------------------------------- Salvador: mais serviços
+  {
+    servico: "criacao-de-sites",
+    cidade: "salvador",
+    titulo: "Criação de sites em Salvador",
+    metaTitulo: "Criação de Sites em Salvador | Sites e Landing Pages · Yide",
+    metaDescricao: "Criação de sites e landing pages em Salvador: rápidos no celular, prontos para o Google e ligados ao WhatsApp e ao CRM. Equipe presencial na cidade.",
+    resposta: "A Yide cria sites e landing pages para empresas de Salvador, rápidos no celular, prontos para aparecer no Google e com o WhatsApp sempre à vista. Temos equipe presencial em Salvador e cada página já nasce ligada às tags de anúncio e ao CRM.",
+    contexto: [
+      "Salvador é grande e espalhada, e quem procura um serviço quer saber logo se a empresa atende o seu bairro. Por isso o site mostra com clareza onde a empresa fica, que regiões atende e como chamar, seja na Pituba, no Itaigara, na Barra ou na Paralela.",
+      "Para turismo e gastronomia, o site também precisa funcionar para quem está chegando na cidade e pesquisa pelo celular. Página rápida, fotos reais e botão de WhatsApp fazem a diferença entre a reserva e o clique no concorrente.",
+    ],
+    focos: [
+      "Site institucional e landing pages de campanha",
+      "Abertura rápida no celular e WhatsApp à vista",
+      "SEO local por bairro e região de Salvador",
+      "Tags de anúncio e CRM conectados",
+    ],
+    faq: [
+      { pergunta: "Quanto custa criar um site em Salvador?", resposta: "Depende do tamanho e das integrações. Os planos da Yide começam em R$ 1.000; no diagnóstico gratuito passamos o valor fechado." },
+      { pergunta: "Vocês têm equipe em Salvador?", resposta: "Sim. Temos equipe presencial em Salvador para reuniões e gravações, além do acompanhamento online." },
+      { pergunta: "O site já sai pronto para o Google?", resposta: "Sim, com SEO técnico, sitemap e Search Console configurados. Para buscas disputadas, conteúdo e Perfil da Empresa no Google também contam." },
+    ],
+  },
+  {
+    servico: "audiovisual",
+    cidade: "salvador",
+    titulo: "Videomaker em Salvador",
+    metaTitulo: "Videomaker em Salvador | Gravação de Vídeos e Reels · Yide",
+    metaDescricao: "Videomaker em Salvador: roteiro, gravação na sua empresa e edição de reels e vídeos para anúncios, com equipe presencial na cidade.",
+    resposta: "A Yide tem videomaker em Salvador para gravar na sua empresa. Fazemos roteiro, gravação e edição de reels, stories e vídeos para anúncios, pensados para gerar conversas no WhatsApp e vendas.",
+    contexto: [
+      "Salvador tem cenário e luz que valorizam o vídeo, mas o que vende é mostrar o negócio de verdade: a equipe, o espaço, o produto e os clientes. A gravação acontece no seu lugar e cada sessão já rende o conteúdo do mês.",
+      "Para turismo, bares e restaurantes, planejamos gravações antes da alta temporada e do Carnaval, para os vídeos estarem prontos quando a procura sobe.",
+    ],
+    focos: [
+      "Roteiro com gancho, oferta e chamada para o WhatsApp",
+      "Gravação na sua empresa em Salvador",
+      "Edição de reels, stories e vídeos para anúncios",
+      "Calendário de gravações por temporada",
+    ],
+    faq: [
+      { pergunta: "Quanto custa um videomaker em Salvador?", resposta: "Depende da quantidade de gravações e vídeos por mês. Os planos da Yide começam em R$ 1.000; no diagnóstico montamos o pacote." },
+      { pergunta: "Vocês gravam eventos também?", resposta: "Sim. A Yide também faz fotos e vídeos de eventos de empresa, com entrega rápida para as redes." },
+      { pergunta: "Preciso aparecer nos vídeos?", resposta: "Ajuda, mas não é obrigatório. A equipe dirige quem aparece e também grava produto, espaço e clientes." },
+    ],
+  },
+  {
+    servico: "seo-google",
+    cidade: "salvador",
+    titulo: "Google Meu Negócio e SEO em Salvador",
+    metaTitulo: "Google Meu Negócio e SEO em Salvador | Apareça no Maps · Yide",
+    metaDescricao: "Otimização do Google Meu Negócio e SEO em Salvador: apareça no Maps, ganhe avaliações e seja citado pelas IAs. Equipe presencial na cidade.",
+    resposta: "A Yide otimiza o Google Meu Negócio, hoje Perfil da Empresa no Google, e o site de empresas de Salvador para aparecerem no Maps e nas primeiras buscas da cidade, cuidando também das avaliações e do conteúdo que as IAs usam para recomendar empresas.",
+    contexto: [
+      "Em uma cidade do tamanho de Salvador, o Google mostra no mapa as empresas mais próximas de quem pesquisa. Perfil completo, categoria certa, fotos reais e avaliações recentes colocam a empresa no bloco de três resultados do bairro.",
+      "Para negócios ligados ao turismo, o perfil também precisa estar pronto para quem vem de fora: horário atualizado em feriados, fotos do ambiente e respostas às avaliações em tom cuidadoso.",
+    ],
+    focos: [
+      "Perfil da Empresa no Google completo e verificado",
+      "Rotina de avaliações e respostas",
+      "Site com páginas por serviço e bairro",
+      "Presença em diretórios e conteúdo para as IAs",
+    ],
+    faq: [
+      { pergunta: "Como aparecer no Google Maps em Salvador?", resposta: "Perfil verificado no endereço certo, categoria correta, avaliações frequentes e respondidas, fotos atualizadas e site com os mesmos dados." },
+      { pergunta: "Em quanto tempo aparece resultado?", resposta: "Ajustes no perfil aparecem em algumas semanas. Buscas disputadas levam de três a seis meses de constância." },
+      { pergunta: "Vocês atendem Lauro de Freitas?", resposta: "Sim. A equipe atende Salvador e a região metropolitana." },
+    ],
+  },
 ];
 
 export function paginaLocal(servico: string, cidade: string): PaginaLocal | null {
