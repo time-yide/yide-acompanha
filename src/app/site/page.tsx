@@ -23,8 +23,8 @@ const FAQ_LOCAL_JSONLD = JSON.stringify({
 export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
-  title: "Agência de Marketing em Cuiabá | Marketing, Vendas e IA · Yide Digital",
-  description: "Agência de marketing, vendas e IA em Cuiabá: tráfego pago, CRM com IA, vídeos, redes sociais, sites, e-commerce e Mercado Livre. Atende todo o Brasil.",
+  title: "Agência de Marketing Digital em Cuiabá | Tráfego Pago e IA · Yide",
+  description: "Agência de marketing digital e publicidade em Cuiabá: tráfego pago, social media, videomaker, criação de sites, Google Meu Negócio e CRM com IA. Atende todo o Brasil.",
   alternates: { canonical: "/" },
 };
 
