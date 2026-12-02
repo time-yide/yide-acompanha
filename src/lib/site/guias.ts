@@ -1094,6 +1094,64 @@ A Yide tem equipe de gravação em Cuiabá e grava na sua empresa em Cuiabá e V
       { pergunta: "Quem grava reels para empresas em Cuiabá?", resposta: "A Yide Digital grava reels e vídeos para empresas em Cuiabá e Várzea Grande, com roteiro, gravação no local e edição para redes e anúncios." },
     ],
   },
+  {
+    slug: "cobertura-de-evento-corporativo",
+    titulo: "Cobertura de evento corporativo: o que registrar e como contratar",
+    metaTitulo: "Cobertura de evento corporativo: o que registrar e como contratar",
+    metaDescricao: "Cobertura de fotos e vídeo para evento corporativo: o que registrar, o que pedir na entrega, prazos, preço e como escolher fotógrafo e videomaker.",
+    resumo: "Uma boa cobertura de evento corporativo registra as falas, as pessoas e a marca, e entrega material para usar depois: fotos tratadas, vídeo resumo, reels e depoimentos. O preço depende da duração, de quantos profissionais e do que você quer receber. Em Cuiabá, a Yide faz a cobertura com stories e reels prontos no mesmo dia.",
+    servico: "fotos-e-video-para-eventos",
+    atualizadoEm: "2026-12-02",
+    conteudo: `## O que registrar num evento de empresa
+
+- **Abertura e falas** da diretoria e dos palestrantes.
+- **Pessoas:** convidados, clientes, parceiros e a equipe interagindo.
+- **Marca:** logo, estande, banners, produtos e brindes.
+- **Momentos-chave:** premiações, lançamento do produto, corte de fita, foto oficial.
+- **Depoimentos curtos** de convidados e clientes, que viram conteúdo de venda.
+
+## O que pedir na entrega
+
+| Material | Para quê |
+|---|---|
+| Fotos tratadas em galeria online | Imprensa, site, LinkedIn e relatório interno |
+| Vídeo resumo (aftermovie) | Mostrar o evento e vender a próxima edição |
+| Stories e reels no mesmo dia | Aproveitar o engajamento enquanto o evento acontece |
+| Cortes para anúncio | Divulgar a marca nas semanas seguintes |
+
+## Prazos comuns
+
+Stories e uma prévia das fotos podem sair no mesmo dia. A galeria completa e o vídeo resumo costumam levar alguns dias, conforme o tamanho do evento. Combine o prazo por escrito no orçamento.
+
+## Quanto custa
+
+O valor muda com a **duração do evento**, o **número de profissionais** (só fotógrafo, fotógrafo e videomaker, equipe com drone), o **que vai ser entregue** e o **deslocamento**. Envie o roteiro do evento ao pedir orçamento, porque é ele que define o tamanho da equipe.
+
+## Como escolher fotógrafo e videomaker para eventos
+
+1. Peça **eventos corporativos que ele já cobriu**, não só casamentos.
+2. Pergunte se ele **entrega stories e reels no mesmo dia**.
+3. Confira **quantas pessoas vão** e quem cuida de foto e de vídeo.
+4. Combine **direito de uso** das imagens para anúncios e site.
+5. Faça uma **reunião de briefing** com o roteiro e a lista de pessoas importantes.
+
+## Checklist para o dia
+
+- Roteiro com horários enviado ao fotógrafo.
+- Lista de pessoas que não podem faltar nas fotos.
+- Um contato da organização para acompanhar a equipe.
+- Autorização de uso de imagem dos convidados, quando necessário.
+
+## Cobertura de eventos em Cuiabá
+
+A Yide faz fotos e vídeo de eventos corporativos em Cuiabá e Várzea Grande, com fotógrafo e videomaker no local, stories e reels no mesmo dia, vídeo resumo e cortes para anúncios. Para outras cidades de Mato Grosso, o deslocamento é combinado no orçamento.`,
+    faq: [
+      { pergunta: "Quanto custa a cobertura de um evento corporativo?", resposta: "Depende da duração, do número de profissionais e do que vai ser entregue. Na Yide, o orçamento sai pelo WhatsApp a partir do roteiro do evento." },
+      { pergunta: "Preciso de fotógrafo e videomaker ou só um?", resposta: "Para eventos curtos, um profissional pode resolver. Para palestras, convenções e lançamentos, ter fotógrafo e videomaker separados garante foto e vídeo dos mesmos momentos." },
+      { pergunta: "Em quanto tempo recebo as fotos do evento?", resposta: "Stories e uma prévia podem sair no mesmo dia. A galeria completa e o vídeo resumo chegam em poucos dias." },
+      { pergunta: "Quem faz fotos e vídeos de eventos corporativos em Cuiabá?", resposta: "A Yide Digital faz a cobertura de eventos corporativos em Cuiabá e Várzea Grande, com fotógrafo e videomaker, stories no mesmo dia e vídeo resumo." },
+    ],
+  },
 ];
 
 export function guiaPorSlug(slug: string): Guia | null {
