@@ -120,7 +120,11 @@ export async function destinatarioResumo(): Promise<Destinatario | null> {
   return p?.telefone ? { nome: p.nome, telefone: p.telefone } : null;
 }
 
-export type ResultadoEnvio = { enviado: boolean; via: "api_oficial" | "reserva" | null; erro?: string };
+export type ResultadoEnvio = {
+  enviado: boolean;
+  via: "api_oficial" | "api_oficial_texto" | "reserva" | null;
+  erro?: string;
+};
 
 /**
  * Manda pelo número da API Oficial (Lyide, modelo aprovado). Se falhar (modelo
@@ -133,8 +137,15 @@ export async function enviarResumo(
   variaveis: string[],
   textoReserva: string,
 ): Promise<ResultadoEnvio> {
-  const viaLyide = await enviarModeloLyide({ to: dest.telefone, templateName: modelo, variables: variaveis });
-  if (viaLyide.ok) return { enviado: true, via: "api_oficial" };
+  // Texto completo vai junto: se a Yasmin falou com o número nas últimas 24h,
+  // o Lyide manda ele (sem modelo); senão manda o modelo.
+  const viaLyide = await enviarModeloLyide({
+    to: dest.telefone,
+    templateName: modelo,
+    variables: variaveis,
+    texto: textoReserva,
+  });
+  if (viaLyide.ok) return { enviado: true, via: viaLyide.via === "texto" ? "api_oficial_texto" : "api_oficial" };
   console.warn(`[resumo-gestao] ${modelo}: API Oficial falhou, usando reserva:`, viaLyide.erro);
   const r = await sendWhatsAppMessage(dest.telefone, textoReserva);
   return r.success
