@@ -6,7 +6,7 @@ import { sendResumoDiarioGestao } from "@/lib/resumo-diario-gestao/send";
 export const dynamic = "force-dynamic";
 export const maxDuration = 120;
 
-/** Resumo diário do time no WhatsApp da gestão (ADM). Roda às 08h de Cuiabá. */
+/** Resumo do INÍCIO do dia no WhatsApp da Yasmin. Roda às 08h de Cuiabá. */
 export async function GET(req: Request) {
   const expected = process.env.CRON_SECRET;
   const auth = req.headers.get("authorization");

@@ -101,54 +101,51 @@ export async function montarDadosResumoGestao(): Promise<ResumoGestaoDados> {
   };
 }
 
-export async function sendResumoDiarioGestao(): Promise<{ sent: number; skipped: number; viaReserva: number; destinatarios: number }> {
-  const sb = createServiceRoleClient() as SB;
+type Destinatario = { nome: string | null; telefone: string };
+
+/** Destinatário dos resumos: só a Yasmin (env RESUMO_GESTAO_TELEFONE ou perfil). */
+export async function destinatarioResumo(): Promise<Destinatario | null> {
   const telefoneEnv = process.env.RESUMO_GESTAO_TELEFONE?.trim();
-  let lista: Array<{ nome: string | null; telefone: string | null }>;
-  if (telefoneEnv) {
-    lista = [{ nome: DESTINATARIO_NOME, telefone: telefoneEnv }];
-  } else {
-    const { data } = await sb
-      .from("profiles")
-      .select("nome, telefone")
-      .eq("role", "adm")
-      .eq("ativo", true)
-      .ilike("nome", `${DESTINATARIO_NOME}%`)
-      .not("telefone", "is", null)
-      .limit(1);
-    lista = (data ?? []) as Array<{ nome: string | null; telefone: string | null }>;
-  }
-  if (lista.length === 0) return { sent: 0, skipped: 0, viaReserva: 0, destinatarios: 0 };
+  if (telefoneEnv) return { nome: DESTINATARIO_NOME, telefone: telefoneEnv };
+  const sb = createServiceRoleClient() as SB;
+  const { data } = await sb
+    .from("profiles")
+    .select("nome, telefone")
+    .eq("role", "adm")
+    .eq("ativo", true)
+    .ilike("nome", `${DESTINATARIO_NOME}%`)
+    .not("telefone", "is", null)
+    .limit(1);
+  const p = (data ?? [])[0] as { nome: string | null; telefone: string | null } | undefined;
+  return p?.telefone ? { nome: p.nome, telefone: p.telefone } : null;
+}
 
+export type ResultadoEnvio = { enviado: boolean; via: "api_oficial" | "reserva" | null; erro?: string };
+
+/**
+ * Manda pelo número da API Oficial (Lyide, modelo aprovado). Se falhar (modelo
+ * ainda não aprovado / Lyide fora), manda o texto completo pela Evolution pra
+ * não ficar sem o resumo.
+ */
+export async function enviarResumo(
+  dest: Destinatario,
+  modelo: string,
+  variaveis: string[],
+  textoReserva: string,
+): Promise<ResultadoEnvio> {
+  const viaLyide = await enviarModeloLyide({ to: dest.telefone, templateName: modelo, variables: variaveis });
+  if (viaLyide.ok) return { enviado: true, via: "api_oficial" };
+  console.warn(`[resumo-gestao] ${modelo}: API Oficial falhou, usando reserva:`, viaLyide.erro);
+  const r = await sendWhatsAppMessage(dest.telefone, textoReserva);
+  return r.success
+    ? { enviado: true, via: "reserva", erro: viaLyide.erro }
+    : { enviado: false, via: null, erro: `${viaLyide.erro} / ${r.error ?? "reserva falhou"}` };
+}
+
+export async function sendResumoDiarioGestao(): Promise<ResultadoEnvio | { enviado: false; motivo: string }> {
+  const dest = await destinatarioResumo();
+  if (!dest) return { enviado: false, motivo: "sem destinatário (telefone)" };
   const dados = await montarDadosResumoGestao();
-
-  let sent = 0;
-  let skipped = 0;
-  let viaReserva = 0;
-  for (const g of lista) {
-    if (!g.telefone) {
-      skipped++;
-      continue;
-    }
-    const primeiroNome = g.nome?.split(" ")[0] ?? "";
-    // 1º: número da API da agência no Lyide (modelo aprovado na Meta).
-    const viaLyide = await enviarModeloLyide({
-      to: g.telefone,
-      templateName: MODELO_RESUMO_GESTAO,
-      variables: variaveisModeloResumo(primeiroNome, dados),
-    });
-    if (viaLyide.ok) {
-      sent++;
-      continue;
-    }
-    // Reserva: se o modelo ainda não foi aprovado / Lyide fora, manda o texto
-    // completo pelo WhatsApp padrão do sistema (Evolution), pra não ficar sem.
-    console.warn("[resumo-diario-gestao] Lyide falhou, usando Evolution:", viaLyide.erro);
-    const r = await sendWhatsAppMessage(g.telefone, formatResumoGestao(primeiroNome, dados));
-    if (r.success) {
-      sent++;
-      viaReserva++;
-    } else skipped++;
-  }
-  return { sent, skipped, viaReserva, destinatarios: lista.length };
+  const nome = dest.nome?.split(" ")[0] ?? "";
+  return enviarResumo(dest, MODELO_RESUMO_GESTAO, variaveisModeloResumo(nome, dados), formatResumoGestao(nome, dados));
 }
