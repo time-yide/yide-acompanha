@@ -48,7 +48,7 @@ describe("formatResumoGestao", () => {
 
   it("corta listas longas", () => {
     const muitos = Array.from({ length: 11 }, (_, i) => ({ nome: `P${i}`, qtd: 1 }));
-    const txt = formatResumoGestao("Y", { ...vazio, tarefasAtrasadas: muitos });
+    const txt = formatResumoGestao("Y", { ...vazio, captacoesAtrasadas: muitos });
     expect(txt).toContain("- e mais 3 pessoa(s)");
   });
 });
@@ -84,5 +84,61 @@ describe("variaveisModeloResumo", () => {
 
   it("dia vazio", () => {
     expect(variaveisModeloResumo("Y", vazio)).toEqual(["Y", "04/12/2026", "nenhuma", "0", "0", "0", "0", "0"]);
+  });
+});
+
+describe("formatResumoGestao: detalhe", () => {
+  it("lista as tarefas atrasadas de cada pessoa, com cliente e vencimento", () => {
+    const txt = formatResumoGestao("Yasmin", {
+      ...vazio,
+      tarefasAtrasadas: [
+        { nome: "Icaro Pinheiro", qtd: 1, itens: [{ titulo: "Editar reels", cliente: null, venceu: "01/12" }] },
+        {
+          nome: "Julia Piacentini",
+          qtd: 2,
+          itens: [
+            { titulo: "Roteiro dezembro", cliente: "Recanto Country", venceu: "28/11" },
+            { titulo: "Capa destaques", cliente: "Pet Market", venceu: "02/12" },
+          ],
+        },
+      ],
+    });
+    expect(txt).toContain("Tarefas atrasadas (3)");
+    expect(txt).toContain("Julia Piacentini (2):");
+    expect(txt).toContain("- Roteiro dezembro | Recanto Country | venceu 28/11");
+    expect(txt).toContain("- Editar reels | venceu 01/12");
+    expect(txt.indexOf("Julia Piacentini (2)")).toBeLessThan(txt.indexOf("Icaro Pinheiro (1)"));
+  });
+
+  it("corta tarefas longas por pessoa", () => {
+    const itens = Array.from({ length: 11 }, (_, i) => ({ titulo: `T${i}`, cliente: null, venceu: "01/12" }));
+    const txt = formatResumoGestao("Y", { ...vazio, tarefasAtrasadas: [{ nome: "Julia", qtd: 11, itens }] });
+    expect(txt).toContain("- T7 | venceu 01/12");
+    expect(txt).not.toContain("- T8 |");
+    expect(txt).toContain("- e mais 3");
+  });
+
+  it("lista quais gravações estão sem videomaker", () => {
+    const txt = formatResumoGestao("Y", {
+      ...vazio,
+      semVideomaker: 2,
+      semVideomakerLista: [
+        { quando: "05/12 09:00", titulo: "KUMON | GRAVAÇÃO" },
+        { quando: "08/12 14:00", titulo: "CCR | CRONO" },
+      ],
+    });
+    expect(txt).toContain("Sem videomaker (2)* - esperando delegação:");
+    expect(txt).toContain("- 05/12 09:00 | KUMON | GRAVAÇÃO");
+  });
+
+  it("sem emoji no texto", () => {
+    const txt = formatResumoGestao("Y", {
+      ...vazio,
+      gravacoesHoje: [{ hora: "08:30", titulo: "CCR", videomaker: "Locatelli" }],
+      semVideomaker: 1,
+      semVideomakerLista: [{ quando: "05/12 09:00", titulo: "X" }],
+      tarefasAtrasadas: [{ nome: "Julia", qtd: 1, itens: [{ titulo: "T", cliente: null, venceu: "01/12" }] }],
+    });
+    expect(txt).not.toMatch(/\p{Extended_Pictographic}/u);
   });
 });

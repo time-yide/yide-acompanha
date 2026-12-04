@@ -10,6 +10,8 @@ export interface ResumoGestaoDados {
   gravacoesHoje: Array<{ hora: string; titulo: string; videomaker: string | null }>;
   /** Gravações de hoje ou futuras ainda sem videomaker designado. */
   semVideomaker: number;
+  /** Quais são (quando: "dd/mm HH:mm"), pra saber o que delegar ou apagar. */
+  semVideomakerLista?: Array<{ quando: string; titulo: string }>;
   /** Captações atrasadas (gravou e não subiu no prazo), por pessoa. */
   captacoesAtrasadas: Array<{ nome: string; qtd: number }>;
   /** Captações entregues esperando alguém delegar pra um editor. */
@@ -17,8 +19,36 @@ export interface ResumoGestaoDados {
   /** Vídeos com editor há muitos dias, por editor. */
   edicaoParada: Array<{ nome: string; qtd: number }>;
   edicaoParadaDias: number;
-  /** Tarefas vencidas e não concluídas, por pessoa. */
-  tarefasAtrasadas: Array<{ nome: string; qtd: number }>;
+  /** Tarefas vencidas e não concluídas, por pessoa (itens = quais são). */
+  tarefasAtrasadas: Array<{ nome: string; qtd: number; itens?: TarefaAtrasada[] }>;
+}
+
+export interface TarefaAtrasada {
+  titulo: string;
+  cliente: string | null;
+  /** Vencimento dd/mm. */
+  venceu: string;
+}
+
+/** Quantas tarefas mostrar por pessoa antes do "e mais". */
+const MAX_TAREFAS_POR_PESSOA = 8;
+const MAX_SEM_VIDEOMAKER = 10;
+
+function blocoTarefas(itens: ResumoGestaoDados["tarefasAtrasadas"]): string[] {
+  const ordenado = [...itens].sort((a, b) => b.qtd - a.qtd || a.nome.localeCompare(b.nome));
+  const l: string[] = [];
+  for (const p of ordenado) {
+    if (!p.itens?.length) {
+      l.push(`- ${p.nome}: ${p.qtd}`);
+      continue;
+    }
+    l.push(``, `${p.nome} (${p.qtd}):`);
+    for (const t of p.itens.slice(0, MAX_TAREFAS_POR_PESSOA)) {
+      l.push(`- ${t.titulo}${t.cliente ? ` | ${t.cliente}` : ""} | venceu ${t.venceu}`);
+    }
+    if (p.qtd > MAX_TAREFAS_POR_PESSOA) l.push(`- e mais ${p.qtd - MAX_TAREFAS_POR_PESSOA}`);
+  }
+  return l;
 }
 
 const MAX_LINHAS = 8;
@@ -68,7 +98,10 @@ export function formatResumoGestao(primeiroNome: string, d: ResumoGestaoDados): 
   const atencao: string[] = [];
 
   if (d.semVideomaker > 0) {
-    atencao.push(`*Sem videomaker:* ${d.semVideomaker} gravação(ões) esperando delegação`);
+    atencao.push(`*Sem videomaker (${d.semVideomaker})* - esperando delegação:`);
+    const lista = d.semVideomakerLista ?? [];
+    for (const g of lista.slice(0, MAX_SEM_VIDEOMAKER)) atencao.push(`- ${g.quando} | ${g.titulo}`);
+    if (lista.length > MAX_SEM_VIDEOMAKER) atencao.push(`- e mais ${lista.length - MAX_SEM_VIDEOMAKER}`);
   }
   if (d.captacoesAtrasadas.length > 0) {
     atencao.push(`*Captações atrasadas (${soma(d.captacoesAtrasadas)})* - gravou e não subiu:`);
@@ -87,7 +120,7 @@ export function formatResumoGestao(primeiroNome: string, d: ResumoGestaoDados): 
   }
   if (d.tarefasAtrasadas.length > 0) {
     atencao.push(`*Tarefas atrasadas (${soma(d.tarefasAtrasadas)}):*`);
-    atencao.push(...listaPorPessoa(d.tarefasAtrasadas));
+    atencao.push(...blocoTarefas(d.tarefasAtrasadas));
   }
 
   if (atencao.length > 0) {
