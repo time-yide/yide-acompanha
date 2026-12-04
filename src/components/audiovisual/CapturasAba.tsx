@@ -37,7 +37,7 @@ export function CapturasAba({
         <AudiovisualToastFlash />
       </Suspense>
 
-      {isVideomaker && pendentes.length > 0 && (
+      {pendentes.length > 0 && (
         <Card className="space-y-2 p-4">
           <h2 className="flex items-center gap-2 text-sm font-semibold">
             <Clock className="h-4 w-4" />

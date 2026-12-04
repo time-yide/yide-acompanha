@@ -69,6 +69,12 @@ export default async function AudiovisualPage({
   // audiovisual_chefe inserir; aqui só liberamos o formulário na UI. A captura
   // cai normalmente na fila do audiovisual (o coord pode delegar depois).
   const canUpload = isVideomaker || user.role === "audiovisual_chefe" || user.role === "socio";
+  // Assistente (audiovisual_chefe) às vezes grava: vê as gravações em que foi
+  // DESIGNADO como videomaker pra subir a captação, com o mesmo aviso de atraso.
+  const gravaComoAssistente = user.role === "audiovisual_chefe";
+  const minhasGravacoesPendentes = isVideomaker || gravaComoAssistente
+    ? listPendenteParaVideomaker(user.id, { onlyAssigned: gravaComoAssistente })
+    : Promise.resolve([]);
   const isAssessor = user.role === "assessor";
   const canDelegate = ROLES_QUE_DELEGAM.includes(user.role);
   const canDelete = ROLES_QUE_EXCLUEM.includes(user.role);
@@ -79,9 +85,7 @@ export default async function AudiovisualPage({
   const canDelegateVideomaker = canRoleDelegateVideomaker(user.role);
 
   // Banner de captação atrasada - sempre visível pro videomaker, em qualquer aba.
-  const overdueForBanner = isVideomaker
-    ? (await listPendenteParaVideomaker(user.id)).filter((p) => p.isOverdue)
-    : [];
+  const overdueForBanner = (await minhasGravacoesPendentes).filter((p) => p.isOverdue);
 
   // Multi-tenant: client_ids da unidade ativa pra filtrar listas que tocam clients
   const unitClientIdsForFilter = await getClientIdsForActiveUnit();
@@ -152,7 +156,7 @@ export default async function AudiovisualPage({
       // Entrega de captação: inclui clientes em onboarding — captação de cliente
       // novo é comum e não pode travar a entrega. Churn fica de fora.
       supabase.from("clients").select("id, nome").in("status", ["ativo", "em_onboarding"]).is("deleted_at", null).order("nome"),
-      isVideomaker ? listPendenteParaVideomaker(user.id) : Promise.resolve([]),
+      minhasGravacoesPendentes,
       editoresPromise,
       meusClientesPromise,
     ]);
