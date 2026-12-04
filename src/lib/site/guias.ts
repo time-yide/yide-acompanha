@@ -1255,6 +1255,62 @@ A criação de loja virtual na Yide começa a partir de **R$ 1.500**. A gestão 
       { pergunta: "Quem cria loja virtual em Cuiabá?", resposta: "A Yide Digital cria e cuida de lojas virtuais em Cuiabá a partir de R$ 1.500, com catálogo, frete, pagamento e anúncios." },
     ],
   },
+  {
+    slug: "quanto-custa-gestao-de-mercado-livre",
+    titulo: "Quanto custa uma gestão de Mercado Livre? O que inclui e quando vale",
+    metaTitulo: "Quanto custa uma gestão de Mercado Livre? O que inclui",
+    metaDescricao: "Quanto custa gestão de Mercado Livre: o que inclui, do que depende o preço, Mercado Ads e quando vale a pena. Na Yide, a partir de R$ 2.000 por mês.",
+    resumo: "Uma gestão de Mercado Livre cuida do cadastro e dos títulos dos anúncios, do preço com as tarifas do canal, da reputação, das perguntas e do Mercado Ads. O preço depende do número de produtos e de canais (Mercado Livre, Shopee, Amazon). Na Yide, a gestão de marketplaces começa a partir de R$ 2.000 por mês, com a verba de Mercado Ads à parte.",
+    servico: "marketplaces",
+    atualizadoEm: "2026-12-04",
+    conteudo: `## O que faz uma gestão de Mercado Livre
+
+- **Anúncios:** título com as palavras que o comprador busca, fotos, ficha técnica completa e variações.
+- **Preço com margem:** cálculo com tarifa de venda, frete, imposto e custo do produto, para não vender no prejuízo.
+- **Reputação:** prazo de envio, cancelamentos, reclamações e respostas rápidas às perguntas.
+- **Mercado Ads:** campanhas patrocinadas nos produtos com margem para crescer.
+- **Logística:** organização de estoque e avaliação do Full quando faz sentido.
+- **Relatório:** vendas, margem por produto, reputação e retorno do Mercado Ads.
+
+## Do que depende o preço
+
+- **Número de produtos** e de variações (cor, tamanho).
+- **Número de canais:** só Mercado Livre ou também Shopee e Amazon.
+- **Cadastro inicial:** subir um catálogo novo dá mais trabalho que ajustar o que já existe.
+- **Mercado Ads:** a verba é paga direto ao Mercado Livre, à parte da gestão.
+- **Integrações** com ERP e controle de estoque.
+
+Na Yide, a gestão de marketplaces começa a partir de **R$ 2.000 por mês**.
+
+## Gestão ou fazer sozinho?
+
+Fazer sozinho funciona com poucos produtos e pouca concorrência. A gestão passa a valer a pena quando o catálogo cresce, a reputação começa a cair, o Mercado Ads gasta sem retorno claro ou a margem some no meio das tarifas.
+
+## Como saber se a gestão está funcionando
+
+1. **Vendas e faturamento** por canal.
+2. **Margem por produto**, depois de tarifa, frete, imposto e anúncio.
+3. **Reputação** (cor da medalha e indicadores).
+4. **Retorno do Mercado Ads:** quanto vendeu para cada real investido.
+5. **Taxa de conversão** dos anúncios principais.
+
+## Erros comuns
+
+- Copiar o preço da loja física sem colocar as tarifas na conta.
+- Título sem as palavras que o comprador digita.
+- Ficha técnica incompleta, que tira o anúncio dos filtros.
+- Mercado Ads ligado em todos os produtos, inclusive os sem margem.
+
+## Gestão de Mercado Livre em Cuiabá
+
+A Yide é de Cuiabá e cuida de contas no Mercado Livre, na Shopee e na Amazon para empresas de Mato Grosso e de todo o Brasil, com reuniões presenciais na capital e online para as outras cidades. Veja também o guia [como vender no Mercado Livre](/guias/como-vender-no-mercado-livre).`,
+    faq: [
+      { pergunta: "Quanto custa uma gestão de Mercado Livre?", resposta: "Depende do número de produtos e de canais. Na Yide, a gestão de marketplaces começa a partir de R$ 2.000 por mês, com a verba de Mercado Ads à parte." },
+      { pergunta: "O que está incluído na gestão de Mercado Livre?", resposta: "Anúncios, preço com margem, reputação, perguntas, Mercado Ads, logística e relatório mensal de vendas e margem." },
+      { pergunta: "Vale a pena contratar gestão de Mercado Livre?", resposta: "Vale quando o catálogo cresce, a reputação cai ou a margem some nas tarifas. Com poucos produtos dá para começar sozinho." },
+      { pergunta: "Quem faz gestão de Mercado Livre em Cuiabá?", resposta: "A Yide Digital faz gestão de Mercado Livre, Shopee e Amazon em Cuiabá, a partir de R$ 2.000 por mês, com atendimento presencial na capital." },
+    ],
+  },
 ];
 
 export function guiaPorSlug(slug: string): Guia | null {

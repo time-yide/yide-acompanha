@@ -220,7 +220,9 @@ export const CONTEUDO_SERVICOS: ConteudoServico[] = [
       { pergunta: "Vale a pena vender no Mercado Livre?", resposta: "Para a maioria dos produtos, sim: é onde está grande parte da busca de compra online no Brasil. O ponto é ter margem depois das taxas e do frete." },
       { pergunta: "O que é Mercado Ads?", resposta: "São os anúncios pagos dentro do Mercado Livre, que colocam seus produtos no topo da busca. Bem usados, aceleram vendas e reputação." },
       { pergunta: "Vocês atendem empresas de fora de Mato Grosso?", resposta: "Sim. Marketplace é nacional e atendemos empresas de todo o Brasil." },
+      { pergunta: "Quanto custa a gestão de Mercado Livre na Yide?", resposta: "A gestão de marketplaces da Yide começa a partir de R$ 2.000 por mês. O valor final depende do número de produtos e de canais (Mercado Livre, Shopee, Amazon), e a verba de Mercado Ads é paga à parte." },
     ],
+    precoProprio: "Gestão de marketplaces a partir de R$ 2.000 por mês. Verba de Mercado Ads à parte.",
   },
   {
     slug: "assessoria-de-marketing",
