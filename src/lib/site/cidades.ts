@@ -42,11 +42,11 @@ export const CIDADES: Cidade[] = [
     nome: "Salvador",
     tipo: "cidade",
     uf: "BA",
-    resumo: "Capital da Bahia e uma das praças atendidas pela Yide fora de Mato Grosso.",
+    resumo: "Capital da Bahia e uma das três praças com equipe presencial da Yide.",
     populacao: "cerca de 2,4 milhões de habitantes (Censo 2022)",
     regioes: ["Pituba", "Itaigara", "Caminho das Árvores", "Barra", "Rio Vermelho", "Graça", "Imbuí", "Stiep", "Paralela", "Comércio"],
     segmentos: ["Turismo e hotelaria", "Bares e restaurantes", "Clínicas e saúde", "Varejo", "Prestadores de serviço", "Educação"],
-    atendimento: "Atendimento online com reuniões por vídeo e acompanhamento 24 horas pelo sistema da Yide; gravações locais combinadas no diagnóstico.",
+    atendimento: "Equipe presencial em Salvador para reuniões e gravações na sua empresa, com acompanhamento 24 horas pelo sistema da Yide.",
   },
   {
     slug: "vitoria",
