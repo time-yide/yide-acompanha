@@ -42,7 +42,7 @@ describe("páginas serviço × cidade", () => {
     expect(JSON.stringify(PAGINAS_LOCAIS)).not.toMatch(/[—–]/);
   });
   it("busca por serviço e cidade", () => {
-    expect(paginaLocal("gestao-de-trafego", "cuiaba")?.titulo).toBe("Gestão de tráfego pago em Cuiabá");
+    expect(paginaLocal("gestao-de-trafego", "cuiaba")?.titulo).toBe("Agência de tráfego pago em Cuiabá");
     expect(paginaLocal("gestao-de-trafego", "sorriso")).toBeNull();
   });
 });

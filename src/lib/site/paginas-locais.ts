@@ -21,8 +21,8 @@ export const PAGINAS_LOCAIS: PaginaLocal[] = [
   {
     servico: "gestao-de-trafego",
     cidade: "cuiaba",
-    titulo: "Gestão de tráfego pago em Cuiabá",
-    metaTitulo: "Tráfego Pago em Cuiabá | Gestor de Tráfego · Yide Digital",
+    titulo: "Agência de tráfego pago em Cuiabá",
+    metaTitulo: "Agência de Tráfego Pago em Cuiabá | Gestor de Tráfego · Yide",
     metaDescricao: "Agência de tráfego pago em Cuiabá: anúncios no Google, Instagram e Facebook que trazem conversas no WhatsApp. Sede no Jardim das Américas.",
     resposta: "A Yide é uma agência de tráfego pago com sede em Cuiabá, no Jardim das Américas. Criamos e acompanhamos anúncios no Google, no Instagram e no Facebook para empresas da capital, com foco em conversas no WhatsApp e no custo de cada cliente, não em curtidas.",
     contexto: [
@@ -44,8 +44,8 @@ export const PAGINAS_LOCAIS: PaginaLocal[] = [
   {
     servico: "gestao-de-trafego",
     cidade: "varzea-grande",
-    titulo: "Gestão de tráfego pago em Várzea Grande",
-    metaTitulo: "Tráfego Pago em Várzea Grande | Anúncios Google e Meta · Yide",
+    titulo: "Agência de tráfego pago em Várzea Grande",
+    metaTitulo: "Agência de Tráfego Pago em Várzea Grande | Google e Meta · Yide",
     metaDescricao: "Anúncios no Google, Instagram e Facebook para empresas de Várzea Grande que querem mais clientes no WhatsApp. Atendimento presencial, a Yide fica ao lado.",
     resposta: "A Yide faz a gestão de tráfego pago para empresas de Várzea Grande, com anúncios no Google, no Instagram e no Facebook. Ficamos a poucos minutos, do outro lado da ponte, e montamos campanhas para quem vende no bairro e para quem atende toda a região metropolitana.",
     contexto: [
@@ -67,8 +67,8 @@ export const PAGINAS_LOCAIS: PaginaLocal[] = [
   {
     servico: "gestao-de-trafego",
     cidade: "salvador",
-    titulo: "Gestão de tráfego pago em Salvador",
-    metaTitulo: "Gestão de Tráfego Pago em Salvador | Google e Meta Ads · Yide",
+    titulo: "Agência de tráfego pago em Salvador",
+    metaTitulo: "Agência de Tráfego Pago em Salvador | Google e Meta Ads · Yide",
     metaDescricao: "Gestão de anúncios no Google, Instagram e Facebook para empresas de Salvador, com foco em conversas no WhatsApp e custo por cliente.",
     resposta: "A Yide cuida dos anúncios de empresas de Salvador no Google, no Instagram e no Facebook, com acompanhamento online e relatório de quanto custa cada conversa e cada venda. O foco é trazer cliente pelo WhatsApp, não só visualização.",
     contexto: [
@@ -90,8 +90,8 @@ export const PAGINAS_LOCAIS: PaginaLocal[] = [
   {
     servico: "gestao-de-trafego",
     cidade: "mato-grosso",
-    titulo: "Gestão de tráfego pago em Mato Grosso",
-    metaTitulo: "Gestão de Tráfego Pago em Mato Grosso | Agência Yide",
+    titulo: "Agência de tráfego pago em Mato Grosso",
+    metaTitulo: "Agência de Tráfego Pago em Mato Grosso | Google e Meta · Yide",
     metaDescricao: "Anúncios no Google e na Meta para empresas de todo o Mato Grosso: Rondonópolis, Sinop, Sorriso, Lucas, Tangará e mais. Agência com sede em Cuiabá.",
     resposta: "A Yide é uma agência de Cuiabá que faz gestão de tráfego pago para empresas de todo o Mato Grosso, de Rondonópolis a Sinop. Montamos campanhas no Google e na Meta pensadas para cidades do interior, onde o público é menor e cada cliente vale mais.",
     contexto: [
@@ -375,8 +375,8 @@ export const PAGINAS_LOCAIS: PaginaLocal[] = [
   {
     servico: "gestao-de-trafego",
     cidade: "vitoria",
-    titulo: "Gestão de tráfego pago em Vitória",
-    metaTitulo: "Tráfego Pago em Vitória (ES) | Google e Meta Ads · Yide",
+    titulo: "Agência de tráfego pago em Vitória",
+    metaTitulo: "Agência de Tráfego Pago em Vitória (ES) | Google e Meta · Yide",
     metaDescricao: "Gestão de tráfego pago em Vitória: anúncios no Google, Instagram e Facebook que trazem conversas no WhatsApp. Equipe presencial na Grande Vitória.",
     resposta: "A Yide faz a gestão de tráfego pago para empresas de Vitória, com anúncios no Google, no Instagram e no Facebook. Temos equipe presencial na Grande Vitória e medimos quanto custa cada conversa no WhatsApp e cada venda, não só cliques e curtidas.",
     contexto: [
@@ -398,8 +398,8 @@ export const PAGINAS_LOCAIS: PaginaLocal[] = [
   {
     servico: "gestao-de-trafego",
     cidade: "vila-velha",
-    titulo: "Gestão de tráfego pago em Vila Velha",
-    metaTitulo: "Tráfego Pago em Vila Velha (ES) | Anúncios Google e Meta · Yide",
+    titulo: "Agência de tráfego pago em Vila Velha",
+    metaTitulo: "Agência de Tráfego Pago em Vila Velha (ES) | Google e Meta · Yide",
     metaDescricao: "Anúncios no Google, Instagram e Facebook para empresas de Vila Velha que querem mais clientes no WhatsApp. Equipe presencial na Grande Vitória.",
     resposta: "A Yide cuida dos anúncios de empresas de Vila Velha no Google, no Instagram e no Facebook, com equipe presencial na Grande Vitória. Montamos campanhas para quem vende no bairro e para quem atende toda a região, com relatório de custo por conversa e por venda.",
     contexto: [
@@ -698,6 +698,30 @@ export const PAGINAS_LOCAIS: PaginaLocal[] = [
       { pergunta: "Empresa do interior consegue vender pela internet?", resposta: "Consegue. Com anúncios por raio, WhatsApp organizado e conteúdo que mostra a empresa, o interior vende para a cidade, para a região e para fora do estado." },
     ],
   },
+  // ---------------------------------------------------------------- Salvador: agência de marketing
+  {
+    servico: "assessoria-de-marketing",
+    cidade: "salvador",
+    titulo: "Agência de marketing digital em Salvador",
+    metaTitulo: "Agência de Marketing Digital em Salvador (BA) | Tráfego · Yide",
+    metaDescricao: "Agência de marketing digital em Salvador com equipe presencial: anúncios, redes sociais, vídeos, site e WhatsApp com IA, com metas de venda todo mês.",
+    resposta: "A Yide é uma agência de marketing digital com equipe presencial em Salvador. Um time só cuida de planejamento, anúncios no Google e no Instagram, redes sociais, vídeos gravados na sua empresa, site e atendimento no WhatsApp com IA, com metas de conversas e vendas acompanhadas todo mês.",
+    contexto: [
+      "Salvador é a maior cidade do Nordeste em população, com uma disputa forte no digital: clínicas na Pituba e no Itaigara, restaurantes no Rio Vermelho e na Barra, turismo, hotelaria e prestadores de serviço em toda a cidade. O que faz diferença é medir: cada ação precisa mostrar quantas conversas trouxe e quantas viraram venda.",
+      "A equipe presencial da Yide em Salvador faz reuniões e grava na sua empresa, e o acompanhamento diário acontece pelo sistema da Yide, com o Lyide organizando o WhatsApp e mostrando de qual anúncio veio cada cliente.",
+    ],
+    focos: [
+      "Planejamento com metas de conversas e vendas",
+      "Anúncios no Google e no Instagram por bairro e por raio",
+      "Redes sociais e vídeos gravados na sua empresa",
+      "WhatsApp com IA (Lyide) e relatório mensal",
+    ],
+    faq: [
+      { pergunta: "Quanto custa uma agência de marketing em Salvador?", resposta: "Os planos da Yide começam em R$ 1.000 por mês, e a verba de anúncios é paga à parte, direto ao Google e à Meta. No diagnóstico gratuito indicamos o plano para o seu momento." },
+      { pergunta: "A Yide tem equipe em Salvador?", resposta: "Sim. A Yide tem equipe presencial em Salvador para reuniões e gravações, além do acompanhamento online." },
+      { pergunta: "Vocês atendem Lauro de Freitas e Camaçari?", resposta: "Sim. A equipe atende Salvador e a região metropolitana, e os anúncios podem cobrir as cidades vizinhas." },
+    ],
+  },
   // ---------------------------------------------------------------- Grande Vitória: agência de marketing
   {
     servico: "assessoria-de-marketing",
@@ -864,8 +888,8 @@ export const PAGINAS_LOCAIS: PaginaLocal[] = [
   {
     servico: "gestao-de-trafego",
     cidade: "rondonopolis",
-    titulo: "Gestão de tráfego pago em Rondonópolis",
-    metaTitulo: "Tráfego Pago em Rondonópolis | Google e Meta Ads · Yide",
+    titulo: "Agência de tráfego pago em Rondonópolis",
+    metaTitulo: "Agência de Tráfego Pago em Rondonópolis | Google e Meta · Yide",
     metaDescricao: "Gestão de tráfego pago em Rondonópolis: anúncios no Google, Instagram e Facebook para empresas do sul de Mato Grosso, com foco em vendas.",
     resposta: "A Yide faz a gestão de tráfego pago para empresas de Rondonópolis, com anúncios no Google, no Instagram e no Facebook. Somos de Cuiabá, atendemos por vídeo e fazemos visitas programadas, com foco em conversas no WhatsApp e custo por cliente.",
     contexto: [
@@ -887,8 +911,8 @@ export const PAGINAS_LOCAIS: PaginaLocal[] = [
   {
     servico: "gestao-de-trafego",
     cidade: "sinop",
-    titulo: "Gestão de tráfego pago em Sinop",
-    metaTitulo: "Tráfego Pago em Sinop | Google e Meta Ads · Yide Digital",
+    titulo: "Agência de tráfego pago em Sinop",
+    metaTitulo: "Agência de Tráfego Pago em Sinop | Google e Meta Ads · Yide",
     metaDescricao: "Gestão de tráfego pago em Sinop e no norte de Mato Grosso: anúncios no Google, Instagram e Facebook com foco em conversas e vendas.",
     resposta: "A Yide faz a gestão de tráfego pago para empresas de Sinop e do norte de Mato Grosso, com anúncios no Google, no Instagram e no Facebook. Atendemos por vídeo, com visitas programadas, e medimos quanto custa cada conversa e cada venda.",
     contexto: [

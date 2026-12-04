@@ -14,7 +14,7 @@ const CASES_LOCAIS = [
 // Links para as páginas de serviço em Cuiabá e nas outras praças: a home é a página mais
 // forte do site e passa autoridade para elas, com o termo buscado no texto do link.
 const SERVICOS_CUIABA = [
-  { href: "/servicos/gestao-de-trafego/cuiaba", texto: "Tráfego pago em Cuiabá" },
+  { href: "/servicos/gestao-de-trafego/cuiaba", texto: "Agência de tráfego pago em Cuiabá" },
   { href: "/servicos/assessoria-de-marketing/cuiaba", texto: "Agência de publicidade em Cuiabá" },
   { href: "/servicos/redes-sociais/cuiaba", texto: "Social media em Cuiabá" },
   { href: "/servicos/criacao-de-sites/cuiaba", texto: "Criação de sites em Cuiabá" },
