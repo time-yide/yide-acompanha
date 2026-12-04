@@ -11,7 +11,9 @@ export async function enviarModeloLyide(params: {
   templateName: string;
   variables: string[];
   language?: string;
-}): Promise<{ ok: true } | { ok: false; erro: string }> {
+  /** Texto completo: o Lyide manda ele no lugar do modelo se a janela de 24h estiver aberta. */
+  texto?: string;
+}): Promise<{ ok: true; via: "texto" | "modelo" } | { ok: false; erro: string }> {
   const url = process.env.LYIDE_API_URL?.trim().replace(/\/+$/, "");
   const secret = process.env.LYIDE_API_SECRET?.trim();
   if (!url || !secret) return { ok: false, erro: "Lyide não configurado" };
@@ -28,7 +30,8 @@ export async function enviarModeloLyide(params: {
       console.error(`[lyide/enviar-modelo] ${r.status}`, body.slice(0, 300));
       return { ok: false, erro: `HTTP ${r.status}` };
     }
-    return { ok: true };
+    const j = (await r.json().catch(() => ({}))) as { via?: string };
+    return { ok: true, via: j.via === "texto" ? "texto" : "modelo" };
   } catch (e) {
     const msg = e instanceof Error ? e.message : String(e);
     console.error("[lyide/enviar-modelo] falhou:", msg);
