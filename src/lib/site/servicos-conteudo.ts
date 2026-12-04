@@ -78,7 +78,9 @@ export const CONTEUDO_SERVICOS: ConteudoServico[] = [
       { pergunta: "Funciona com os anúncios que já rodam?", resposta: "Sim. O Lyide registra de qual anúncio veio cada conversa e pode devolver as vendas para o Google Ads e a Meta otimizarem as campanhas." },
       { pergunta: "Atende empresas de outras cidades?", resposta: "Sim. O Lyide é online e atende empresas de todo o Brasil." },
       { pergunta: "Vocês atendem empresas de outros estados?", resposta: "Sim. O Lyide é um sistema on-line e a implantação é feita por vídeo, para empresas de qualquer estado." },
+      { pergunta: "Quanto custa o Lyide?", resposta: "O Lyide começa a partir de R$ 350 por mês, mais a implantação, que inclui a conexão do WhatsApp, o funil e o treino da IA com as informações da sua empresa." },
     ],
+    precoProprio: "Lyide a partir de R$ 350 por mês, mais a implantação.",
   },
   {
     slug: "audiovisual",

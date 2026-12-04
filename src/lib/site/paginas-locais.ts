@@ -130,6 +130,7 @@ export const PAGINAS_LOCAIS: PaginaLocal[] = [
       "Relatório de vendas por anúncio e por vendedor",
     ],
     faq: [
+      { pergunta: "Quanto custa um CRM com IA no WhatsApp em Cuiabá?", resposta: "Na Yide, o Lyide começa a partir de R$ 350 por mês, mais a implantação com a conexão do WhatsApp, o funil e o treino da IA." },
       { pergunta: "O Lyide é de Cuiabá?", resposta: "Sim. O Lyide é desenvolvido pela Yide, que tem sede em Cuiabá, e o suporte é feito pela mesma equipe." },
       { pergunta: "A implantação é presencial?", resposta: "Em Cuiabá, sim. Configuramos o WhatsApp, o funil e treinamos sua equipe no local." },
       { pergunta: "A IA responde fora do horário comercial?", resposta: "Sim. Ela responde 24 horas, tira as dúvidas comuns e deixa o lead pronto para o vendedor no dia seguinte." },

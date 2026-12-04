@@ -1311,6 +1311,102 @@ A Yide é de Cuiabá e cuida de contas no Mercado Livre, na Shopee e na Amazon p
       { pergunta: "Quem faz gestão de Mercado Livre em Cuiabá?", resposta: "A Yide Digital faz gestão de Mercado Livre, Shopee e Amazon em Cuiabá, a partir de R$ 2.000 por mês, com atendimento presencial na capital." },
     ],
   },
+  {
+    slug: "agente-de-ia-no-whatsapp",
+    titulo: "Agente de IA no WhatsApp: o que é, como funciona e quanto custa",
+    metaTitulo: "Agente de IA no WhatsApp: o que é, como funciona e quanto custa",
+    metaDescricao: "Agente de IA, chatbot ou CRM: a diferença, o que a IA faz no atendimento do WhatsApp, quanto custa e como implantar. Lyide da Yide a partir de R$ 350 por mês.",
+    resumo: "Um agente de IA no WhatsApp responde o cliente em segundos, entende a mensagem do jeito que ela foi escrita, tira dúvidas com as informações da empresa e passa a conversa para um vendedor na hora certa. Diferente do chatbot de menu, ele conversa. Com um CRM junto, cada conversa vira um card no funil. O Lyide, da Yide, faz isso a partir de R$ 350 por mês, mais a implantação.",
+    servico: "crm-ia-dados",
+    atualizadoEm: "2026-12-04",
+    conteudo: `## Chatbot, agente de IA e CRM: qual a diferença
+
+| | O que faz | Limite |
+|---|---|---|
+| Chatbot de menu | Responde com opções numeradas ("digite 1 para...") | Trava quando o cliente escreve do jeito dele |
+| Agente de IA | Entende texto livre e responde com as informações da empresa | Precisa ser treinado e revisado no começo |
+| CRM com IA | Agente de IA + funil de vendas + histórico de cada cliente | Exige que a equipe use o sistema no dia a dia |
+
+## O que um agente de IA faz no atendimento
+
+- **Responde em segundos**, inclusive à noite e no fim de semana.
+- **Tira dúvidas comuns:** preço, horário, endereço, prazo, formas de pagamento.
+- **Qualifica o contato:** pergunta o que a pessoa precisa e de onde ela é.
+- **Passa para o vendedor** quando a conversa pede, com o histórico completo.
+- **Faz follow-up** com quem parou de responder.
+
+## Automação de atendimento sem perder o lado humano
+
+A IA cuida do primeiro contato e das perguntas repetidas. O vendedor entra para negociar e fechar. Assim nenhum cliente fica esperando, e a equipe gasta tempo com quem está pronto para comprar.
+
+## Quanto custa
+
+O custo tem duas partes: a **mensalidade** do sistema, que muda com o número de usuários e o volume de conversas, e a **implantação**, que inclui a conexão do WhatsApp, o funil e o treino da IA. Na Yide, o Lyide começa a partir de **R$ 350 por mês**, mais a implantação.
+
+## Como implantar sem dor de cabeça
+
+1. **Liste as perguntas mais comuns** dos clientes e as respostas certas.
+2. **Defina quando a IA passa para uma pessoa:** negociação, reclamação, pedido grande.
+3. **Conecte o número que a empresa já usa.**
+4. **Revise as conversas nas primeiras semanas** e ajuste o que a IA respondeu.
+5. **Ligue os anúncios ao CRM** para saber de qual campanha veio cada venda.
+
+## Agente de IA no WhatsApp em Cuiabá
+
+A Yide é de Cuiabá e criou o Lyide, um CRM com agente de IA para empresas que vendem pelo WhatsApp. A implantação é presencial em Cuiabá e Várzea Grande e por vídeo para o resto do Brasil. Veja a [página do Lyide](/lyide).`,
+    faq: [
+      { pergunta: "Qual a diferença entre chatbot e agente de IA?", resposta: "O chatbot responde com menus de opções. O agente de IA entende a mensagem escrita do jeito do cliente e responde com as informações da empresa." },
+      { pergunta: "Quanto custa um agente de IA no WhatsApp?", resposta: "Depende de usuários e volume de conversas. Na Yide, o Lyide começa a partir de R$ 350 por mês, mais a implantação." },
+      { pergunta: "A IA substitui o vendedor?", resposta: "Não. Ela faz o primeiro atendimento e tira dúvidas. O vendedor entra para negociar e fechar, com o histórico da conversa." },
+      { pergunta: "Quem implanta agente de IA no WhatsApp em Cuiabá?", resposta: "A Yide Digital implanta o Lyide, CRM com agente de IA para WhatsApp, em Cuiabá e Várzea Grande, a partir de R$ 350 por mês mais a implantação." },
+    ],
+  },
+  {
+    slug: "quanto-custa-crm-com-ia",
+    titulo: "Quanto custa um CRM com IA para WhatsApp? Preço e como escolher",
+    metaTitulo: "Quanto custa um CRM com IA para WhatsApp? Preço e como escolher",
+    metaDescricao: "Quanto custa um CRM com IA para WhatsApp: mensalidade, implantação, o que precisa ter e cases reais de empresas que organizaram o atendimento com o Lyide.",
+    resumo: "Um CRM com IA para WhatsApp custa uma mensalidade, que muda com o número de usuários e de conversas, mais a implantação. O que mais importa na escolha é a IA responder bem, o funil ser simples para a equipe usar e o sistema mostrar de qual anúncio veio cada venda. Na Yide, o Lyide começa a partir de R$ 350 por mês, mais a implantação.",
+    servico: "crm-ia-dados",
+    atualizadoEm: "2026-12-04",
+    conteudo: `## O que entra no preço
+
+| Parte | O que inclui |
+|---|---|
+| Mensalidade | Usuários, conversas, IA e relatórios |
+| Implantação | Conexão do WhatsApp, funil de vendas, treino da IA e treinamento da equipe |
+| Opcional | Integração com anúncios, loja virtual ou sistema de gestão |
+
+Na Yide, o Lyide começa a partir de **R$ 350 por mês**, mais a implantação.
+
+## O que um bom CRM com IA precisa ter
+
+1. **IA que entende texto livre**, não só menu de opções.
+2. **Funil simples**, que a equipe usa sem treinamento longo.
+3. **Vários vendedores no mesmo número**, com histórico de cada cliente.
+4. **Origem de cada contato:** de qual anúncio, post ou link ele veio.
+5. **Relatórios** de tempo de resposta, conversas e vendas por vendedor.
+
+## Cases de quem usa o Lyide
+
+- **Pantanal Autopeças:** o tempo de resposta de cada vendedor ficou visível. O mais rápido responde em **menos de 1 minuto**, e a média do outro, **44 minutos**, apareceu para ser corrigida.
+- **Porto Motos:** **todas as lojas** atendem no Lyide, com **1 card por cliente**, e nada se perde.
+- **Recanto Country:** **2 lojas** atendendo no mesmo lugar e **0 clientes perdidos** quando um vendedor sai.
+
+## Quando vale a pena
+
+Vale quando a empresa vende pelo WhatsApp e já perde cliente por demora, por conversa esquecida ou por não saber qual anúncio funciona. Com um vendedor só e pouco volume, o WhatsApp Business ainda resolve.
+
+## CRM com IA em Cuiabá
+
+A Yide criou o Lyide em Cuiabá e faz a implantação presencial na capital e em Várzea Grande, e por vídeo para todo o Brasil. Veja também o guia [agente de IA no WhatsApp](/guias/agente-de-ia-no-whatsapp) e a [página do Lyide](/lyide).`,
+    faq: [
+      { pergunta: "Quanto custa um CRM com IA para WhatsApp?", resposta: "Uma mensalidade, que depende de usuários e conversas, mais a implantação. Na Yide, o Lyide começa a partir de R$ 350 por mês, mais a implantação." },
+      { pergunta: "O que está incluído na implantação?", resposta: "Conexão do WhatsApp, montagem do funil, treino da IA com as informações da empresa e treinamento da equipe." },
+      { pergunta: "Preciso trocar meu número de WhatsApp?", resposta: "Não. O Lyide funciona com o número que a empresa já usa." },
+      { pergunta: "Quem implanta CRM com IA no WhatsApp em Cuiabá?", resposta: "A Yide Digital, com o Lyide, CRM com IA criado em Cuiabá. A partir de R$ 350 por mês mais a implantação, com atendimento presencial na capital." },
+    ],
+  },
 ];
 
 export function guiaPorSlug(slug: string): Guia | null {
