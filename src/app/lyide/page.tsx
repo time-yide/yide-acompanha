@@ -60,7 +60,7 @@ const FAQ_LYIDE = [
   { pergunta: "O que é o Lyide?", resposta: "É o CRM com inteligência artificial da Yide Digital. Ele junta o WhatsApp da empresa num lugar só, responde o cliente em segundos com IA, organiza o funil de vendas e mostra de qual anúncio veio cada venda." },
   { pergunta: "O Lyide é um chatbot?", resposta: "Não é um chatbot de menu. A IA do Lyide entende a mensagem escrita do jeito do cliente, responde com as informações da sua empresa e passa para um vendedor quando a conversa pede. Tudo fica registrado no funil." },
   { pergunta: "Funciona com o número de WhatsApp que eu já uso?", resposta: "Na maioria dos casos, sim. Na demonstração verificamos o seu número e o melhor jeito de conectar." },
-  { pergunta: "Quanto custa o Lyide?", resposta: "Depende do tamanho da equipe e do volume de conversas. Na demonstração gratuita passamos o valor para o seu caso, com a implantação incluída." },
+  { pergunta: "Quanto custa o Lyide?", resposta: "O Lyide começa a partir de R$ 350 por mês, mais a implantação. O valor final depende do tamanho da equipe e do volume de conversas, e sai na demonstração gratuita." },
   { pergunta: "Em quanto tempo fica pronto?", resposta: "A conexão e o funil ficam prontos em poucos dias. O treino da IA e os ajustes acontecem nas primeiras semanas de uso." },
   { pergunta: "A IA pode responder algo errado?", resposta: "Ela responde com base no que foi ensinado e pode ser ajustada a qualquer momento. Nas primeiras semanas a Yide revisa as conversas com você." },
   { pergunta: "Vocês atendem fora de Cuiabá?", resposta: "Sim. A implantação é feita por vídeo para empresas de todo o Brasil, com equipe presencial em Cuiabá, Salvador e na Grande Vitória." },
