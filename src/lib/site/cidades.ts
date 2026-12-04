@@ -93,6 +93,17 @@ export const CIDADES: Cidade[] = [
     atendimento: "Atendimento online com reuniões por vídeo e visitas programadas para planejamento e gravação.",
   },
   {
+    slug: "primavera-do-leste",
+    nome: "Primavera do Leste",
+    tipo: "cidade",
+    uf: "MT",
+    resumo: "Cidade do leste de Mato Grosso, na BR-070, entre as maiores produtoras de soja e algodão do estado.",
+    populacao: "cerca de 85 mil habitantes (Censo 2022)",
+    regioes: ["Centro", "Região da BR-070"],
+    segmentos: ["Revendas agrícolas e de máquinas", "Restaurantes e gastronomia", "Comércio regional", "Clínicas e saúde", "Construção civil", "Educação"],
+    atendimento: "Atendimento online com reuniões por vídeo e visitas programadas para planejamento e gravação. A Yide já atende cliente na cidade.",
+  },
+  {
     slug: "mato-grosso",
     nome: "Mato Grosso",
     tipo: "estado",

@@ -605,6 +605,99 @@ export const PAGINAS_LOCAIS: PaginaLocal[] = [
       { pergunta: "Precisa de contrato longo?", resposta: "O formato é combinado no diagnóstico. O importante é ter tempo para testar, aprender e escalar o que funciona, o que costuma levar alguns meses." },
     ],
   },
+  // ---------------------------------------------------------------- Interior de MT: agência de marketing
+  {
+    servico: "assessoria-de-marketing",
+    cidade: "sinop",
+    titulo: "Agência de marketing em Sinop",
+    metaTitulo: "Agência de Marketing em Sinop (MT) | Tráfego, Redes e IA · Yide",
+    metaDescricao: "Agência de marketing digital para empresas de Sinop e do norte de MT: anúncios, redes sociais, vídeos, site e WhatsApp com IA, com metas de venda.",
+    resposta: "A Yide é uma agência de marketing digital de Mato Grosso que atende empresas de Sinop e do norte do estado. Um time só cuida de planejamento, anúncios no Google e no Instagram, redes sociais, vídeos, site e atendimento no WhatsApp com IA, com metas de conversas e vendas acompanhadas todo mês.",
+    contexto: [
+      "Sinop cresce puxada pelo agronegócio e virou o centro de compras do norte de Mato Grosso, atendendo cidades como Sorriso, Lucas do Rio Verde e Colíder. Para quem vende ali, o marketing precisa alcançar a cidade e a região ao redor, com anúncios por raio e mensagem que fale com o produtor, o comerciante e a família que vem fazer compras.",
+      "O atendimento é online, com reuniões por vídeo e relatório mensal, e as gravações e o planejamento acontecem em visitas programadas. A estratégia nasce dos números da sua empresa, não de receita pronta de capital.",
+    ],
+    focos: [
+      "Anúncios no Google e no Instagram para Sinop e região",
+      "Redes sociais e vídeos com gravação em visitas programadas",
+      "WhatsApp com IA (Lyide) para responder em segundos",
+      "Relatório mensal com conversas e vendas",
+    ],
+    faq: [
+      { pergunta: "Quanto custa uma agência de marketing em Sinop?", resposta: "Os planos da Yide começam em R$ 1.000 por mês, e a verba de anúncios é paga à parte, direto ao Google e à Meta. No diagnóstico gratuito indicamos o plano para o seu momento." },
+      { pergunta: "A Yide atende presencialmente em Sinop?", resposta: "O acompanhamento é online, com reuniões por vídeo, e as gravações e o planejamento acontecem em visitas programadas a Sinop." },
+      { pergunta: "Vocês atendem Sorriso e Lucas do Rio Verde também?", resposta: "Sim. Os anúncios podem cobrir Sinop e as cidades ao redor, e atendemos empresas de todo o norte de Mato Grosso." },
+    ],
+  },
+  {
+    servico: "assessoria-de-marketing",
+    cidade: "rondonopolis",
+    titulo: "Agência de marketing em Rondonópolis",
+    metaTitulo: "Agência de Marketing em Rondonópolis (MT) | Tráfego e IA · Yide",
+    metaDescricao: "Agência de marketing digital para empresas de Rondonópolis e do sul de MT: anúncios, redes sociais, vídeos, site e WhatsApp com IA, com metas de venda.",
+    resposta: "A Yide é uma agência de marketing digital de Mato Grosso que atende empresas de Rondonópolis e do sul do estado. Um time só cuida de planejamento, anúncios no Google e no Instagram, redes sociais, vídeos, site e atendimento no WhatsApp com IA, com metas de conversas e vendas acompanhadas todo mês.",
+    contexto: [
+      "Rondonópolis é o polo do sul de Mato Grosso, entroncamento de rodovias e ferrovia, com revendas agrícolas, transportadoras, concessionárias e um comércio que atende toda a região. O marketing que funciona ali mostra a empresa de verdade, com a equipe e os clientes, e leva o contato direto para o WhatsApp.",
+      "O atendimento é online, com reuniões por vídeo e relatório mensal, e as gravações e o planejamento acontecem em visitas programadas. A Yide também já atende empresas na região de Primavera do Leste, a pouco mais de 100 km.",
+    ],
+    focos: [
+      "Anúncios no Google e no Instagram para Rondonópolis e região",
+      "Redes sociais e vídeos com gravação em visitas programadas",
+      "WhatsApp com IA (Lyide) para não perder nenhum contato",
+      "Relatório mensal com conversas e vendas",
+    ],
+    faq: [
+      { pergunta: "Quanto custa uma agência de marketing em Rondonópolis?", resposta: "Os planos da Yide começam em R$ 1.000 por mês, e a verba de anúncios é paga à parte, direto ao Google e à Meta. No diagnóstico gratuito indicamos o plano para o seu momento." },
+      { pergunta: "A Yide atende presencialmente em Rondonópolis?", resposta: "O acompanhamento é online, com reuniões por vídeo, e as gravações e o planejamento acontecem em visitas programadas a Rondonópolis." },
+      { pergunta: "Funciona para revendas agrícolas e transportadoras?", resposta: "Sim. Para negócios com venda longa, usamos Google para quem procura fornecedor, conteúdo de autoridade e CRM para acompanhar cada negociação." },
+    ],
+  },
+  {
+    servico: "assessoria-de-marketing",
+    cidade: "primavera-do-leste",
+    titulo: "Agência de marketing em Primavera do Leste",
+    metaTitulo: "Agência de Marketing em Primavera do Leste (MT) · Yide Digital",
+    metaDescricao: "Agência de marketing digital em Primavera do Leste: anúncios, redes sociais, vídeos e WhatsApp com IA. Veja o que a Encantamo Gastronomia falou da Yide.",
+    resposta: "A Yide é uma agência de marketing digital de Mato Grosso que já atende empresas de Primavera do Leste, como a Encantamo Gastronomia. Cuidamos de anúncios no Google e no Instagram, redes sociais, vídeos, site e atendimento no WhatsApp com IA, com metas de conversas e vendas acompanhadas todo mês.",
+    contexto: [
+      "A Encantamo é um restaurante de gastronomia e vinhos em Primavera do Leste. Contratou a Yide para cuidar das redes sociais e do tráfego pago, com criativos e vídeos de qualidade para levar mais clientes ao restaurante. Nas palavras da Adriana, da Encantamo: \"Não é todo mundo que está comprometido em fazer a empresa crescer como o pessoal da Yide.\"",
+      "Primavera do Leste é uma das maiores produtoras de soja e algodão de Mato Grosso, com um comércio e uma gastronomia que crescem junto. O atendimento é online, com reuniões por vídeo, e as gravações acontecem em visitas programadas à cidade.",
+    ],
+    focos: [
+      "Anúncios no Google e no Instagram para Primavera e região",
+      "Redes sociais e vídeos gravados na sua empresa",
+      "WhatsApp com IA (Lyide) para responder em segundos",
+      "Relatório mensal com conversas e vendas",
+    ],
+    faq: [
+      { pergunta: "Quanto custa uma agência de marketing em Primavera do Leste?", resposta: "Os planos da Yide começam em R$ 1.000 por mês, e a verba de anúncios é paga à parte, direto ao Google e à Meta. No diagnóstico gratuito indicamos o plano para o seu momento." },
+      { pergunta: "A Yide já tem clientes em Primavera do Leste?", resposta: "Sim. A Encantamo Gastronomia é cliente da Yide nas redes sociais e no tráfego pago, e gravou um depoimento sobre a parceria." },
+      { pergunta: "Vocês atendem Campo Verde e Paranatinga também?", resposta: "Sim. Os anúncios podem cobrir Primavera e as cidades da região, com atendimento online e visitas programadas." },
+    ],
+  },
+  {
+    servico: "assessoria-de-marketing",
+    cidade: "mato-grosso",
+    titulo: "Agência de marketing para o interior de Mato Grosso",
+    metaTitulo: "Agência de Marketing no Interior de MT | Sinop e Região · Yide",
+    metaDescricao: "Agência de marketing digital para empresas do interior de Mato Grosso: Sinop, Sorriso, Rondonópolis, Primavera do Leste, Tangará e região, com metas de venda.",
+    resposta: "A Yide é uma agência de marketing digital de Cuiabá que atende empresas do interior de Mato Grosso, como Sinop, Sorriso, Lucas do Rio Verde, Rondonópolis, Primavera do Leste, Tangará da Serra e Barra do Garças. Um time só cuida de anúncios, redes sociais, vídeos, site e WhatsApp com IA, com reuniões online e visitas programadas.",
+    contexto: [
+      "No interior, a venda depende de confiança e da safra. O marketing que funciona mostra a empresa de verdade, alcança a cidade e a região ao redor com anúncios por raio e organiza as negociações no WhatsApp para nenhum contato se perder. A Yide já atende empresas fora da capital, como a Encantamo Gastronomia, em Primavera do Leste.",
+      "O acompanhamento é online, com reuniões por vídeo e relatório mensal. Planejamento e gravações acontecem em visitas programadas, e a equipe em Cuiabá fica a poucas horas das principais cidades do estado.",
+    ],
+    focos: [
+      "Anúncios por cidade e por raio no Google e no Instagram",
+      "Conteúdo e vídeos gravados em visitas programadas",
+      "CRM com IA no WhatsApp para negociações longas",
+      "Calendário de campanhas que acompanha a safra",
+    ],
+    faq: [
+      { pergunta: "Quanto custa uma agência de marketing em Mato Grosso?", resposta: "Os planos da Yide começam em R$ 1.000 por mês, e a verba de anúncios é paga à parte, direto ao Google e à Meta. No diagnóstico gratuito indicamos o plano para o seu momento." },
+      { pergunta: "Quais cidades do interior a Yide atende?", resposta: "Todo o estado, com atenção a Sinop, Sorriso, Lucas do Rio Verde, Rondonópolis, Primavera do Leste, Tangará da Serra, Barra do Garças e Cáceres." },
+      { pergunta: "Empresa do interior consegue vender pela internet?", resposta: "Consegue. Com anúncios por raio, WhatsApp organizado e conteúdo que mostra a empresa, o interior vende para a cidade, para a região e para fora do estado." },
+    ],
+  },
   // ---------------------------------------------------------------- Fase 2: mais praças
   {
     servico: "audiovisual",
