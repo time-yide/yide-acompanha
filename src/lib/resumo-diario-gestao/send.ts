@@ -14,8 +14,12 @@ import { formatResumoGestao, MODELO_RESUMO_GESTAO, variaveisModeloResumo, type R
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 type SB = any;
 
-/** Quem recebe: cargo ADM (ativo, com telefone cadastrado no perfil). */
-const ROLES_DESTINATARIOS = ["adm"];
+/**
+ * Quem recebe: SÓ a Yasmin (decisão dela). Por padrão, o perfil ADM ativo cujo
+ * nome começa com "Yasmin", usando o telefone do perfil. Pra trocar o número
+ * sem mexer no código: env RESUMO_GESTAO_TELEFONE (aí ignora o perfil).
+ */
+const DESTINATARIO_NOME = "Yasmin";
 /** Vídeo com editor há mais que isso (desde a captação) = "parado". */
 const DIAS_EDICAO_PARADA = 5;
 const TASK_STATUS_FINAIS = '("concluida","aprovada","postada","agendado")';
@@ -99,14 +103,21 @@ export async function montarDadosResumoGestao(): Promise<ResumoGestaoDados> {
 
 export async function sendResumoDiarioGestao(): Promise<{ sent: number; skipped: number; viaReserva: number; destinatarios: number }> {
   const sb = createServiceRoleClient() as SB;
-  const { data: gestores } = await sb
-    .from("profiles")
-    .select("id, nome, telefone")
-    .in("role", ROLES_DESTINATARIOS)
-    .eq("ativo", true)
-    .not("telefone", "is", null);
-
-  const lista = (gestores ?? []) as Array<{ id: string; nome: string | null; telefone: string | null }>;
+  const telefoneEnv = process.env.RESUMO_GESTAO_TELEFONE?.trim();
+  let lista: Array<{ nome: string | null; telefone: string | null }>;
+  if (telefoneEnv) {
+    lista = [{ nome: DESTINATARIO_NOME, telefone: telefoneEnv }];
+  } else {
+    const { data } = await sb
+      .from("profiles")
+      .select("nome, telefone")
+      .eq("role", "adm")
+      .eq("ativo", true)
+      .ilike("nome", `${DESTINATARIO_NOME}%`)
+      .not("telefone", "is", null)
+      .limit(1);
+    lista = (data ?? []) as Array<{ nome: string | null; telefone: string | null }>;
+  }
   if (lista.length === 0) return { sent: 0, skipped: 0, viaReserva: 0, destinatarios: 0 };
 
   const dados = await montarDadosResumoGestao();
