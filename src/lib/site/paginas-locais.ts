@@ -698,6 +698,53 @@ export const PAGINAS_LOCAIS: PaginaLocal[] = [
       { pergunta: "Empresa do interior consegue vender pela internet?", resposta: "Consegue. Com anúncios por raio, WhatsApp organizado e conteúdo que mostra a empresa, o interior vende para a cidade, para a região e para fora do estado." },
     ],
   },
+  // ---------------------------------------------------------------- Grande Vitória: agência de marketing
+  {
+    servico: "assessoria-de-marketing",
+    cidade: "vitoria",
+    titulo: "Agência de marketing digital em Vitória",
+    metaTitulo: "Agência de Marketing Digital em Vitória (ES) | Tráfego · Yide",
+    metaDescricao: "Agência de marketing digital em Vitória-ES com equipe presencial: anúncios, redes sociais, vídeos, site e WhatsApp com IA, com metas de venda todo mês.",
+    resposta: "A Yide é uma agência de marketing digital com equipe presencial na Grande Vitória. Um time só cuida de planejamento, anúncios no Google e no Instagram, redes sociais, vídeos gravados na sua empresa, site e atendimento no WhatsApp com IA, com metas de conversas e vendas acompanhadas todo mês.",
+    contexto: [
+      "Em Vitória, a concorrência no digital é alta: clínicas na Praia do Canto, restaurantes em Jardim da Penha, imobiliárias na Enseada do Suá e escritórios no Centro disputam o mesmo cliente no Instagram e no Google. O que faz diferença é medir: cada ação precisa mostrar quantas conversas trouxe e quantas viraram venda.",
+      "A equipe presencial da Yide na Grande Vitória faz reuniões e grava na sua empresa, e o acompanhamento diário acontece pelo sistema da Yide, com o Lyide organizando o WhatsApp e mostrando de qual anúncio veio cada cliente.",
+    ],
+    focos: [
+      "Planejamento com metas de conversas e vendas",
+      "Anúncios no Google e no Instagram para Vitória e região",
+      "Redes sociais e vídeos gravados na sua empresa",
+      "WhatsApp com IA (Lyide) e relatório mensal",
+    ],
+    faq: [
+      { pergunta: "Quanto custa uma agência de marketing em Vitória?", resposta: "Os planos da Yide começam em R$ 1.000 por mês, e a verba de anúncios é paga à parte, direto ao Google e à Meta. No diagnóstico gratuito indicamos o plano para o seu momento." },
+      { pergunta: "A Yide tem equipe em Vitória?", resposta: "Sim. A Yide tem equipe presencial na Grande Vitória para reuniões e gravações, além do acompanhamento online." },
+      { pergunta: "Vocês atendem Vila Velha, Serra e Cariacica?", resposta: "Sim. A equipe atende toda a Grande Vitória, e os anúncios podem cobrir as cidades vizinhas." },
+    ],
+  },
+  {
+    servico: "assessoria-de-marketing",
+    cidade: "vila-velha",
+    titulo: "Agência de marketing digital em Vila Velha",
+    metaTitulo: "Agência de Marketing Digital em Vila Velha (ES) | Tráfego · Yide",
+    metaDescricao: "Agência de marketing digital em Vila Velha-ES com equipe presencial: anúncios, redes sociais, vídeos, site e WhatsApp com IA, com metas de venda.",
+    resposta: "A Yide é uma agência de marketing digital com equipe presencial em Vila Velha e na Grande Vitória. Cuidamos de anúncios no Google e no Instagram, redes sociais, vídeos gravados na sua empresa, site e atendimento no WhatsApp com IA, com metas de conversas e vendas acompanhadas todo mês.",
+    contexto: [
+      "Vila Velha é a cidade mais populosa do Espírito Santo, com comércio forte da Praia da Costa à Glória, moda e confecção, clínicas e muitos bares e restaurantes. Para quem vende ali, o marketing precisa falar com o bairro e com a Grande Vitória ao mesmo tempo, com anúncios por raio e conteúdo que mostra a empresa de verdade.",
+      "A equipe presencial grava na sua empresa e faz as reuniões, e o acompanhamento diário acontece pelo sistema da Yide, com o Lyide organizando o WhatsApp e mostrando de qual anúncio veio cada cliente.",
+    ],
+    focos: [
+      "Planejamento com metas de conversas e vendas",
+      "Anúncios por bairro e por raio na Grande Vitória",
+      "Redes sociais e vídeos gravados na sua empresa",
+      "WhatsApp com IA (Lyide) e relatório mensal",
+    ],
+    faq: [
+      { pergunta: "Quanto custa uma agência de marketing em Vila Velha?", resposta: "Os planos da Yide começam em R$ 1.000 por mês, e a verba de anúncios é paga à parte, direto ao Google e à Meta. No diagnóstico gratuito indicamos o plano para o seu momento." },
+      { pergunta: "A Yide atende presencialmente em Vila Velha?", resposta: "Sim. A equipe presencial da Yide na Grande Vitória faz reuniões e gravações em Vila Velha." },
+      { pergunta: "Vocês fazem tráfego pago e social media juntos?", resposta: "Sim. Anúncios, redes sociais, vídeos e atendimento ficam no mesmo time, com um relatório só de conversas e vendas." },
+    ],
+  },
   // ---------------------------------------------------------------- Fase 2: mais praças
   {
     servico: "audiovisual",
