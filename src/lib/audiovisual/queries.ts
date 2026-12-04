@@ -82,29 +82,41 @@ function getDeadline(eventInicioIso: string): Date {
  * razoável (lock visual; pequena defasagem ok). Mutações em
  * audiovisual_capturas devem revalidar AUDIOVISUAL_PENDENTE_TAG.
  */
-export async function listPendenteParaVideomaker(userId: string): Promise<PendenteEvento[]> {
+export async function listPendenteParaVideomaker(
+  userId: string,
+  opts: { onlyAssigned?: boolean } = {},
+): Promise<PendenteEvento[]> {
   const cached = unstable_cache(
-    async (uid: string) => _listPendenteParaVideomakerImpl(uid),
+    async (uid: string, onlyAssigned: boolean) => _listPendenteParaVideomakerImpl(uid, onlyAssigned),
     // v3: shape ganhou edicao_urgente* (pré-preenche a captação)
     ["audiovisual-pendente-videomaker-v3"],
     { revalidate: 30, tags: [AUDIOVISUAL_PENDENTE_TAG] },
   );
-  return cached(userId);
+  return cached(userId, opts.onlyAssigned ?? false);
 }
 
-async function _listPendenteParaVideomakerImpl(userId: string): Promise<PendenteEvento[]> {
+/**
+ * `onlyAssigned`: pra quem NÃO é videomaker de cargo mas às vezes grava (ex.:
+ * Assistente). Conta só as gravações em que a pessoa é a videomaker designada
+ * (`videomaker_assigned_id`), e não as que ela só acompanhou como participante —
+ * senão o Assistente que vai junto numa gravação seria cobrado/travado por ela.
+ */
+async function _listPendenteParaVideomakerImpl(userId: string, onlyAssigned = false): Promise<PendenteEvento[]> {
   const supabase = createServiceRoleClient();
   const now = new Date();
 
   // Eventos passados onde é participante (sub_calendar='videomakers', exclui cancelados)
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
   const sb = supabase as any;
-  const { data: events, error } = await sb
+  let evQ = sb
     .from("calendar_events")
     .select("id, titulo, inicio, client_id, cliente:clients(id, nome)")
     .eq("sub_calendar", "videomakers")
-    .neq("videomaker_status", "cancelled")
-    .contains("participantes_ids", [userId])
+    .neq("videomaker_status", "cancelled");
+  evQ = onlyAssigned
+    ? evQ.eq("videomaker_assigned_id", userId)
+    : evQ.contains("participantes_ids", [userId]);
+  const { data: events, error } = await evQ
     .lt("inicio", now.toISOString())
     .order("inicio", { ascending: false })
     .limit(60);
@@ -182,7 +194,7 @@ async function _listEventosSemCapturaImpl(options: { videomakerId?: string }): P
   const sb = supabase as any;
   let q = sb
     .from("calendar_events")
-    .select("id, titulo, inicio, client_id, participantes_ids, cliente:clients(id, nome)")
+    .select("id, titulo, inicio, client_id, participantes_ids, videomaker_assigned_id, cliente:clients(id, nome)")
     .eq("sub_calendar", "videomakers")
     .neq("videomaker_status", "cancelled")
     .lt("inicio", now.toISOString())
@@ -213,15 +225,20 @@ async function _listEventosSemCapturaImpl(options: { videomakerId?: string }): P
   for (const e of events as Array<{ participantes_ids: string[] | null }>) {
     for (const pid of e.participantes_ids ?? []) profileIds.add(pid);
   }
-  let profilesMap = new Map<string, string>();
+  // profilesMap = videomakers de cargo; allNames = qualquer ativo (pra quem não
+  // é videomaker mas foi DESIGNADO pra gravar, ex.: Assistente que grava).
+  const profilesMap = new Map<string, string>();
+  const allNames = new Map<string, string>();
   if (profileIds.size > 0) {
     const { data: profiles } = await supabase
       .from("profiles")
-      .select("id, nome")
+      .select("id, nome, role")
       .in("id", Array.from(profileIds))
-      .in("role", ["videomaker", "fast_midia"])
       .eq("ativo", true);
-    profilesMap = new Map(((profiles ?? []) as Array<{ id: string; nome: string }>).map((p) => [p.id, p.nome]));
+    for (const p of (profiles ?? []) as Array<{ id: string; nome: string; role: string }>) {
+      allNames.set(p.id, p.nome);
+      if (p.role === "videomaker" || p.role === "fast_midia") profilesMap.set(p.id, p.nome);
+    }
   }
 
   const rows: EventoSemCapturaRow[] = [];
@@ -231,6 +248,7 @@ async function _listEventosSemCapturaImpl(options: { videomakerId?: string }): P
     inicio: string;
     client_id: string | null;
     participantes_ids: string[] | null;
+    videomaker_assigned_id: string | null;
     cliente: { id: string; nome: string } | null;
   }>) {
     if (captured.has(e.id)) continue;
@@ -244,7 +262,10 @@ async function _listEventosSemCapturaImpl(options: { videomakerId?: string }): P
       if (options.videomakerId && pid !== options.videomakerId) continue;
       // Skip pids que não são de videomakers ativos (poderiam vir de coord/assessor
       // tagueados no evento). profilesMap só contém videomakers ativos.
-      if (!profilesMap.has(pid)) continue;
+      // Exceção: quem foi DESIGNADO como videomaker do evento entra mesmo sem
+      // ser videomaker de cargo (Assistente que grava às vezes).
+      const designado = pid === e.videomaker_assigned_id && allNames.has(pid);
+      if (!profilesMap.has(pid) && !designado) continue;
       rows.push({
         event_id: e.id,
         titulo: e.titulo,
@@ -252,7 +273,7 @@ async function _listEventosSemCapturaImpl(options: { videomakerId?: string }): P
         client_id: e.client_id,
         client_nome: e.cliente?.nome ?? null,
         videomaker_id: pid,
-        videomaker_nome: profilesMap.get(pid) ?? null,
+        videomaker_nome: profilesMap.get(pid) ?? allNames.get(pid) ?? null,
         isOverdue: now > getDeadline(e.inicio),
         ...urgencia.get(e.id),
       });

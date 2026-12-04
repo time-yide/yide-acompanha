@@ -12,7 +12,8 @@ interface Props {
 }
 
 export function CollapsibleCapturaForm({ clientes, pendentes }: Props) {
-  const [open, setOpen] = useState(false);
+  // Já abre aberto se a pessoa tem gravação dela pra subir (ex.: Assistente que gravou).
+  const [open, setOpen] = useState(pendentes.length > 0);
 
   if (!open) {
     return (

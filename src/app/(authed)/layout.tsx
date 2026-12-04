@@ -55,9 +55,14 @@ async function resolveBadges(user: CurrentUser): Promise<SidebarBadges> {
  */
 async function LockGatesStreamed({ user }: { user: CurrentUser }) {
   const isVideomaker = user.role === "videomaker";
+  // Assistente (audiovisual_chefe) às vezes grava: também é travado se não
+  // subir a captação — mas só das gravações em que foi DESIGNADO videomaker.
+  const gravaComoAssistente = user.role === "audiovisual_chefe";
   const [lockState, audiovisualPendentes, pesquisaLock] = await Promise.all([
     checkSatisfactionLock(user.id, user.role),
-    isVideomaker ? listPendenteParaVideomaker(user.id) : Promise.resolve([]),
+    isVideomaker || gravaComoAssistente
+      ? listPendenteParaVideomaker(user.id, { onlyAssigned: gravaComoAssistente })
+      : Promise.resolve([]),
     checkPesquisaLock(user.id).catch(() => ({ blocked: false as const, pesquisa: null, perguntas: [] })),
   ]);
   const audiovisualOverdue = audiovisualPendentes.filter((p) => p.isOverdue);
