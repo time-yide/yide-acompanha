@@ -89,7 +89,9 @@ export async function montarDadosResumoGestao(): Promise<ResumoGestaoDados> {
       titulo: g.titulo,
       videomaker: g.videomaker_assigned_id ? nomes.get(g.videomaker_assigned_id) ?? null : null,
     })),
-    semVideomaker: pendDeleg.length,
+    // Só de hoje em diante: gravação que já passou sem videomaker não é mais
+    // ação pra delegar (era lixo antigo inflando o número).
+    semVideomaker: pendDeleg.filter((p) => p.inicio >= fromIso).length,
     captacoesAtrasadas: contarPorNome(semCaptura.filter((r) => r.isOverdue).map((r) => r.videomaker_nome)),
     aguardandoEditor: { qtd: semDelegacao.length, maisAntigaDias: maisAntiga },
     edicaoParada: contarPorNome(
