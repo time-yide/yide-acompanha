@@ -8,7 +8,8 @@ import {
   listCapturasEmEdicao,
 } from "@/lib/audiovisual/queries";
 import { listPendingDelegations } from "@/lib/audiovisual/coord-queries";
-import { formatResumoGestao, type ResumoGestaoDados } from "./format";
+import { enviarModeloLyide } from "@/lib/lyide/enviar-modelo";
+import { formatResumoGestao, MODELO_RESUMO_GESTAO, variaveisModeloResumo, type ResumoGestaoDados } from "./format";
 
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 type SB = any;
@@ -96,7 +97,7 @@ export async function montarDadosResumoGestao(): Promise<ResumoGestaoDados> {
   };
 }
 
-export async function sendResumoDiarioGestao(): Promise<{ sent: number; skipped: number; destinatarios: number }> {
+export async function sendResumoDiarioGestao(): Promise<{ sent: number; skipped: number; viaReserva: number; destinatarios: number }> {
   const sb = createServiceRoleClient() as SB;
   const { data: gestores } = await sb
     .from("profiles")
@@ -106,21 +107,37 @@ export async function sendResumoDiarioGestao(): Promise<{ sent: number; skipped:
     .not("telefone", "is", null);
 
   const lista = (gestores ?? []) as Array<{ id: string; nome: string | null; telefone: string | null }>;
-  if (lista.length === 0) return { sent: 0, skipped: 0, destinatarios: 0 };
+  if (lista.length === 0) return { sent: 0, skipped: 0, viaReserva: 0, destinatarios: 0 };
 
   const dados = await montarDadosResumoGestao();
 
   let sent = 0;
   let skipped = 0;
+  let viaReserva = 0;
   for (const g of lista) {
     if (!g.telefone) {
       skipped++;
       continue;
     }
-    const texto = formatResumoGestao(g.nome?.split(" ")[0] ?? "", dados);
-    const r = await sendWhatsAppMessage(g.telefone, texto);
-    if (r.success) sent++;
-    else skipped++;
+    const primeiroNome = g.nome?.split(" ")[0] ?? "";
+    // 1º: número da API da agência no Lyide (modelo aprovado na Meta).
+    const viaLyide = await enviarModeloLyide({
+      to: g.telefone,
+      templateName: MODELO_RESUMO_GESTAO,
+      variables: variaveisModeloResumo(primeiroNome, dados),
+    });
+    if (viaLyide.ok) {
+      sent++;
+      continue;
+    }
+    // Reserva: se o modelo ainda não foi aprovado / Lyide fora, manda o texto
+    // completo pelo WhatsApp padrão do sistema (Evolution), pra não ficar sem.
+    console.warn("[resumo-diario-gestao] Lyide falhou, usando Evolution:", viaLyide.erro);
+    const r = await sendWhatsAppMessage(g.telefone, formatResumoGestao(primeiroNome, dados));
+    if (r.success) {
+      sent++;
+      viaReserva++;
+    } else skipped++;
   }
-  return { sent, skipped, destinatarios: lista.length };
+  return { sent, skipped, viaReserva, destinatarios: lista.length };
 }

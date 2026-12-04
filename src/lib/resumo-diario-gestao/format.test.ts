@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { formatResumoGestao, temAlgoNoResumo, type ResumoGestaoDados } from "./format";
+import { formatResumoGestao, temAlgoNoResumo, variaveisModeloResumo, type ResumoGestaoDados } from "./format";
 
 const vazio: ResumoGestaoDados = {
   hojeBR: "04/12/2026",
@@ -50,5 +50,39 @@ describe("formatResumoGestao", () => {
     const muitos = Array.from({ length: 11 }, (_, i) => ({ nome: `P${i}`, qtd: 1 }));
     const txt = formatResumoGestao("Y", { ...vazio, tarefasAtrasadas: muitos });
     expect(txt).toContain("… e mais 3 pessoa(s)");
+  });
+});
+
+describe("variaveisModeloResumo", () => {
+  it("gera 8 variáveis de uma linha, com nomes resumidos", () => {
+    const v = variaveisModeloResumo("Yasmin", {
+      ...vazio,
+      gravacoesHoje: [
+        { hora: "08:30", titulo: "A", videomaker: "Icaro Pinheiro" },
+        { hora: "09:00", titulo: "B", videomaker: "Icaro Pinheiro" },
+        { hora: "10:00", titulo: "C", videomaker: null },
+      ],
+      semVideomaker: 2,
+      captacoesAtrasadas: [
+        { nome: "Ryan Arantes", qtd: 3 },
+        { nome: "Icaro", qtd: 1 },
+        { nome: "Locatelli", qtd: 1 },
+        { nome: "Julia", qtd: 1 },
+      ],
+      aguardandoEditor: { qtd: 4, maisAntigaDias: 2 },
+    });
+    expect(v).toHaveLength(8);
+    expect(v[0]).toBe("Yasmin");
+    expect(v[2]).toBe("3 (Icaro 2)");
+    expect(v[3]).toBe("2 (1 hoje)");
+    expect(v[4]).toBe("6 (Ryan 3, Icaro 1, Julia 1 +1)");
+    expect(v[5]).toBe("4 (mais antiga há 2d)");
+    expect(v[6]).toBe("0");
+    expect(v[7]).toBe("0");
+    for (const s of v) expect(s).not.toMatch(/\n/);
+  });
+
+  it("dia vazio", () => {
+    expect(variaveisModeloResumo("Y", vazio)).toEqual(["Y", "04/12/2026", "nenhuma", "0", "0", "0", "0", "0"]);
   });
 });

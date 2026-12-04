@@ -99,3 +99,63 @@ export function formatResumoGestao(primeiroNome: string, d: ResumoGestaoDados): 
   l.push(`Detalhes no sistema: Audiovisual e Tarefas.`);
   return l.join("\n");
 }
+
+/** Nome do modelo na Meta (criar na conexão "WhatsApp Yasmin Api", categoria Utilidade, pt_BR). */
+export const MODELO_RESUMO_GESTAO = "resumo_diario_time";
+
+function resumoPessoas(itens: Array<{ nome: string; qtd: number }>, max = 3): string {
+  const total = soma(itens);
+  if (total === 0) return "0";
+  const ordenado = [...itens].sort((a, b) => b.qtd - a.qtd || a.nome.localeCompare(b.nome));
+  const partes = ordenado.slice(0, max).map((i) => `${i.nome.split(" ")[0]} ${i.qtd}`);
+  const resto = ordenado.length > max ? ` +${ordenado.length - max}` : "";
+  return `${total} (${partes.join(", ")}${resto})`;
+}
+
+/**
+ * Variáveis {{1}}..{{8}} do modelo `resumo_diario_time`. Cada uma numa linha só
+ * (a Meta não aceita quebra de linha em variável). Corpo do modelo:
+ *
+ *   Bom dia, {{1}}! Resumo do time de {{2}}:
+ *
+ *   🎬 Gravações hoje: {{3}}
+ *   ❓ Sem videomaker: {{4}}
+ *   ⏰ Captações atrasadas: {{5}}
+ *   ✂️ Esperando editor: {{6}}
+ *   🐢 Edição parada: {{7}}
+ *   📋 Tarefas atrasadas: {{8}}
+ *
+ *   Detalhes no sistema de acompanhamento.
+ */
+export function variaveisModeloResumo(primeiroNome: string, d: ResumoGestaoDados): string[] {
+  const semVmHoje = d.gravacoesHoje.filter((g) => !g.videomaker).length;
+  // Total de hoje + quem grava (as sem videomaker já aparecem em {{4}}).
+  const comVm = contar(d.gravacoesHoje.flatMap((g) => (g.videomaker ? [g.videomaker] : [])));
+  const gravacoes =
+    d.gravacoesHoje.length === 0
+      ? "nenhuma"
+      : comVm.length === 0
+        ? `${d.gravacoesHoje.length}`
+        : `${d.gravacoesHoje.length} (${resumoPessoas(comVm).replace(/^\d+ \((.*)\)$/, "$1")})`;
+  const editor =
+    d.aguardandoEditor.qtd === 0
+      ? "0"
+      : `${d.aguardandoEditor.qtd}` +
+        (d.aguardandoEditor.maisAntigaDias > 0 ? ` (mais antiga há ${d.aguardandoEditor.maisAntigaDias}d)` : "");
+  return [
+    primeiroNome || "time",
+    d.hojeBR,
+    gravacoes,
+    `${d.semVideomaker}` + (semVmHoje > 0 ? ` (${semVmHoje} hoje)` : ""),
+    resumoPessoas(d.captacoesAtrasadas),
+    editor,
+    d.edicaoParada.length === 0 ? "0" : `${resumoPessoas(d.edicaoParada)} há +${d.edicaoParadaDias}d`,
+    resumoPessoas(d.tarefasAtrasadas),
+  ];
+}
+
+function contar(nomes: string[]): Array<{ nome: string; qtd: number }> {
+  const m = new Map<string, number>();
+  for (const n of nomes) m.set(n, (m.get(n) ?? 0) + 1);
+  return [...m.entries()].map(([nome, qtd]) => ({ nome, qtd }));
+}
