@@ -33,8 +33,8 @@ const OUTRAS_PRACAS = [
   { href: "/servicos/assessoria-de-marketing/rondonopolis", texto: "Rondonópolis" },
   { href: "/servicos/assessoria-de-marketing/sinop", texto: "Sinop" },
   { href: "/servicos/assessoria-de-marketing/primavera-do-leste", texto: "Primavera do Leste" },
-  { href: "/servicos/gestao-de-trafego/vitoria", texto: "Vitória" },
-  { href: "/servicos/gestao-de-trafego/vila-velha", texto: "Vila Velha" },
+  { href: "/servicos/assessoria-de-marketing/vitoria", texto: "Vitória" },
+  { href: "/servicos/assessoria-de-marketing/vila-velha", texto: "Vila Velha" },
   { href: "/servicos/gestao-de-trafego/salvador", texto: "Salvador" },
 ];
 
