@@ -1,0 +1,126 @@
+import "server-only";
+import { createServiceRoleClient } from "@/lib/supabase/service-role";
+import { sendWhatsAppMessage } from "@/lib/weekly-reports/evolution-api";
+import { formatDateBR, formatTimeBR, getTodayDate, getDayBoundariesIso } from "@/lib/datetime/timezone";
+import {
+  listEventosSemCaptura,
+  listCapturasSemDelegacao,
+  listCapturasEmEdicao,
+} from "@/lib/audiovisual/queries";
+import { listPendingDelegations } from "@/lib/audiovisual/coord-queries";
+import { formatResumoGestao, type ResumoGestaoDados } from "./format";
+
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
+type SB = any;
+
+/** Quem recebe: cargo ADM (ativo, com telefone cadastrado no perfil). */
+const ROLES_DESTINATARIOS = ["adm"];
+/** Vídeo com editor há mais que isso (desde a captação) = "parado". */
+const DIAS_EDICAO_PARADA = 5;
+const TASK_STATUS_FINAIS = '("concluida","aprovada","postada","agendado")';
+
+function diasDesde(isoDate: string, hoje: string): number {
+  const ms = new Date(`${hoje}T12:00:00Z`).getTime() - new Date(`${isoDate.slice(0, 10)}T12:00:00Z`).getTime();
+  return Math.max(0, Math.round(ms / 86_400_000));
+}
+
+function contarPorNome(nomes: Array<string | null | undefined>): Array<{ nome: string; qtd: number }> {
+  const m = new Map<string, number>();
+  for (const n of nomes) {
+    const nome = n?.trim() || "Sem responsável";
+    m.set(nome, (m.get(nome) ?? 0) + 1);
+  }
+  return [...m.entries()].map(([nome, qtd]) => ({ nome, qtd }));
+}
+
+export async function montarDadosResumoGestao(): Promise<ResumoGestaoDados> {
+  const sb = createServiceRoleClient() as SB;
+  const hoje = getTodayDate();
+  const { fromIso, toIso } = getDayBoundariesIso(hoje);
+
+  const [gravRes, semCaptura, semDelegacao, emEdicao, pendDeleg, tarefasRes] = await Promise.all([
+    sb
+      .from("calendar_events")
+      .select("titulo, inicio, videomaker_assigned_id")
+      .eq("sub_calendar", "videomakers")
+      .neq("videomaker_status", "cancelled")
+      .gte("inicio", fromIso)
+      .lt("inicio", toIso)
+      .order("inicio"),
+    listEventosSemCaptura(),
+    listCapturasSemDelegacao(),
+    listCapturasEmEdicao(),
+    listPendingDelegations(null),
+    sb
+      .from("tasks")
+      .select("atribuido_a")
+      .lt("due_date", hoje)
+      .not("due_date", "is", null)
+      .not("atribuido_a", "is", null)
+      .not("status", "in", TASK_STATUS_FINAIS)
+      .is("deleted_at", null)
+      .limit(2000),
+  ]);
+
+  const gravacoes = (gravRes.data ?? []) as Array<{ titulo: string; inicio: string; videomaker_assigned_id: string | null }>;
+  const tarefas = (tarefasRes.data ?? []) as Array<{ atribuido_a: string }>;
+
+  // Nomes de quem grava hoje + donos de tarefa atrasada (só ativos contam).
+  const ids = new Set<string>();
+  for (const g of gravacoes) if (g.videomaker_assigned_id) ids.add(g.videomaker_assigned_id);
+  for (const t of tarefas) ids.add(t.atribuido_a);
+  const nomes = new Map<string, string>();
+  if (ids.size > 0) {
+    const { data: perfis } = await sb.from("profiles").select("id, nome").in("id", [...ids]).eq("ativo", true);
+    for (const p of (perfis ?? []) as Array<{ id: string; nome: string }>) nomes.set(p.id, p.nome);
+  }
+
+  const maisAntiga = semDelegacao.reduce((max, c) => Math.max(max, diasDesde(c.data_captacao, hoje)), 0);
+
+  return {
+    hojeBR: formatDateBR(hoje),
+    gravacoesHoje: gravacoes.map((g) => ({
+      hora: formatTimeBR(g.inicio),
+      titulo: g.titulo,
+      videomaker: g.videomaker_assigned_id ? nomes.get(g.videomaker_assigned_id) ?? null : null,
+    })),
+    semVideomaker: pendDeleg.length,
+    captacoesAtrasadas: contarPorNome(semCaptura.filter((r) => r.isOverdue).map((r) => r.videomaker_nome)),
+    aguardandoEditor: { qtd: semDelegacao.length, maisAntigaDias: maisAntiga },
+    edicaoParada: contarPorNome(
+      emEdicao.filter((c) => diasDesde(c.data_captacao, hoje) > DIAS_EDICAO_PARADA).map((c) => c.editor_nome),
+    ),
+    edicaoParadaDias: DIAS_EDICAO_PARADA,
+    // Tarefa de quem saiu do time (perfil inativo) não entra.
+    tarefasAtrasadas: contarPorNome(tarefas.filter((t) => nomes.has(t.atribuido_a)).map((t) => nomes.get(t.atribuido_a))),
+  };
+}
+
+export async function sendResumoDiarioGestao(): Promise<{ sent: number; skipped: number; destinatarios: number }> {
+  const sb = createServiceRoleClient() as SB;
+  const { data: gestores } = await sb
+    .from("profiles")
+    .select("id, nome, telefone")
+    .in("role", ROLES_DESTINATARIOS)
+    .eq("ativo", true)
+    .not("telefone", "is", null);
+
+  const lista = (gestores ?? []) as Array<{ id: string; nome: string | null; telefone: string | null }>;
+  if (lista.length === 0) return { sent: 0, skipped: 0, destinatarios: 0 };
+
+  const dados = await montarDadosResumoGestao();
+
+  let sent = 0;
+  let skipped = 0;
+  for (const g of lista) {
+    if (!g.telefone) {
+      skipped++;
+      continue;
+    }
+    const texto = formatResumoGestao(g.nome?.split(" ")[0] ?? "", dados);
+    const r = await sendWhatsAppMessage(g.telefone, texto);
+    if (r.success) sent++;
+    else skipped++;
+  }
+  return { sent, skipped, destinatarios: lista.length };
+}
