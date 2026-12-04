@@ -341,6 +341,7 @@ export const PAGINAS_LOCAIS: PaginaLocal[] = [
       "Reputação, perguntas e prazos de envio a partir de Cuiabá",
     ],
     faq: [
+      { pergunta: "Quanto custa a gestão de Mercado Livre em Cuiabá?", resposta: "Na Yide, a gestão de marketplaces começa a partir de R$ 2.000 por mês, com a verba de Mercado Ads à parte. O valor final depende do número de produtos e de canais." },
       { pergunta: "Empresa de Cuiabá consegue vender bem no Mercado Livre?", resposta: "Sim. O que define o resultado é preço, reputação e prazo de envio. Ajustamos esses pontos considerando o frete a partir de Mato Grosso." },
       { pergunta: "Vocês trabalham com Shopee e Amazon também?", resposta: "Sim. Organizamos os três canais com o mesmo catálogo e acompanhamos a margem de cada um." },
       { pergunta: "A reunião pode ser presencial?", resposta: "Sim. A sede da Yide fica no Jardim das Américas e também vamos até a sua empresa." },
