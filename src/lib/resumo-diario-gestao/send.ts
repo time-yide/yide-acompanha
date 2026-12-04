@@ -9,7 +9,13 @@ import {
 } from "@/lib/audiovisual/queries";
 import { listPendingDelegations } from "@/lib/audiovisual/coord-queries";
 import { enviarModeloLyide } from "@/lib/lyide/enviar-modelo";
-import { formatResumoGestao, MODELO_RESUMO_GESTAO, variaveisModeloResumo, type ResumoGestaoDados } from "./format";
+import {
+  formatResumoGestao,
+  MODELO_RESUMO_GESTAO,
+  variaveisModeloResumo,
+  type ResumoGestaoDados,
+  type TarefaAtrasada,
+} from "./format";
 
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 type SB = any;
@@ -38,6 +44,26 @@ function contarPorNome(nomes: Array<string | null | undefined>): Array<{ nome: s
   return [...m.entries()].map(([nome, qtd]) => ({ nome, qtd }));
 }
 
+/** Tarefas atrasadas agrupadas por pessoa, a mais antiga primeiro. */
+function tarefasPorPessoa(
+  tarefas: Array<{ atribuido_a: string; titulo: string; due_date: string; cliente: { nome: string } | null }>,
+  nomes: Map<string, string>,
+): ResumoGestaoDados["tarefasAtrasadas"] {
+  const m = new Map<string, TarefaAtrasada[]>();
+  for (const t of tarefas) {
+    const nome = nomes.get(t.atribuido_a) ?? "Sem responsável";
+    const lista = m.get(nome) ?? [];
+    lista.push({
+      titulo: t.titulo,
+      cliente: t.cliente?.nome ?? null,
+      // due_date é só data: formatar como Date voltaria 1 dia (UTC -> Cuiabá).
+      venceu: `${t.due_date.slice(8, 10)}/${t.due_date.slice(5, 7)}`,
+    });
+    m.set(nome, lista);
+  }
+  return [...m.entries()].map(([nome, itens]) => ({ nome, qtd: itens.length, itens }));
+}
+
 export async function montarDadosResumoGestao(): Promise<ResumoGestaoDados> {
   const sb = createServiceRoleClient() as SB;
   const hoje = getTodayDate();
@@ -58,17 +84,23 @@ export async function montarDadosResumoGestao(): Promise<ResumoGestaoDados> {
     listPendingDelegations(null),
     sb
       .from("tasks")
-      .select("atribuido_a")
+      .select("atribuido_a, titulo, due_date, cliente:clients(nome)")
       .lt("due_date", hoje)
       .not("due_date", "is", null)
       .not("atribuido_a", "is", null)
       .not("status", "in", TASK_STATUS_FINAIS)
       .is("deleted_at", null)
+      .order("due_date", { ascending: true })
       .limit(2000),
   ]);
 
   const gravacoes = (gravRes.data ?? []) as Array<{ titulo: string; inicio: string; videomaker_assigned_id: string | null }>;
-  const tarefas = (tarefasRes.data ?? []) as Array<{ atribuido_a: string }>;
+  const tarefas = (tarefasRes.data ?? []) as Array<{
+    atribuido_a: string;
+    titulo: string;
+    due_date: string;
+    cliente: { nome: string } | null;
+  }>;
 
   // Nomes de quem grava hoje + donos de tarefa atrasada (só ativos contam).
   const ids = new Set<string>();
@@ -92,6 +124,9 @@ export async function montarDadosResumoGestao(): Promise<ResumoGestaoDados> {
     // Só de hoje em diante: gravação que já passou sem videomaker não é mais
     // ação pra delegar (era lixo antigo inflando o número).
     semVideomaker: pendDeleg.filter((p) => p.inicio >= fromIso).length,
+    semVideomakerLista: pendDeleg
+      .filter((p) => p.inicio >= fromIso)
+      .map((p) => ({ quando: `${formatDateBR(p.inicio).slice(0, 5)} ${formatTimeBR(p.inicio)}`, titulo: p.titulo })),
     captacoesAtrasadas: contarPorNome(semCaptura.filter((r) => r.isOverdue).map((r) => r.videomaker_nome)),
     aguardandoEditor: { qtd: semDelegacao.length, maisAntigaDias: maisAntiga },
     edicaoParada: contarPorNome(
@@ -99,7 +134,7 @@ export async function montarDadosResumoGestao(): Promise<ResumoGestaoDados> {
     ),
     edicaoParadaDias: DIAS_EDICAO_PARADA,
     // Tarefa de quem saiu do time (perfil inativo) não entra.
-    tarefasAtrasadas: contarPorNome(tarefas.filter((t) => nomes.has(t.atribuido_a)).map((t) => nomes.get(t.atribuido_a))),
+    tarefasAtrasadas: tarefasPorPessoa(tarefas.filter((t) => nomes.has(t.atribuido_a)), nomes),
   };
 }
 
