@@ -33,6 +33,8 @@
     { "path": "/api/cron/lembrete-gravacao?tipo=vespera", "schedule": "0 21 * * *" },
     { "path": "/api/cron/lembrete-gravacao?tipo=dia", "schedule": "0 11 * * *" },
     { "path": "/api/cron/resumo-diario-assessor", "schedule": "0 11 * * 1-5" },
+    { "path": "/api/cron/resumo-diario-gestao", "schedule": "0 12 * * *" },
+    { "path": "/api/cron/resumo-fim-dia-gestao", "schedule": "0 22 * * *" },
     { "path": "/api/cron/lembrete-deadline", "schedule": "0 21 * * 1-5" },
     { "path": "/api/cron/aniversario-cliente", "schedule": "0 12 * * *" },
     { "path": "/api/cron/relatorio-semanal-cliente", "schedule": "0 14 * * 5" },
