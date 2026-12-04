@@ -29,9 +29,10 @@ const SERVICOS_CUIABA = [
 
 const OUTRAS_PRACAS = [
   { href: "/servicos/gestao-de-trafego/varzea-grande", texto: "Várzea Grande" },
-  { href: "/servicos/gestao-de-trafego/mato-grosso", texto: "Interior de MT" },
-  { href: "/servicos/gestao-de-trafego/rondonopolis", texto: "Rondonópolis" },
-  { href: "/servicos/gestao-de-trafego/sinop", texto: "Sinop" },
+  { href: "/servicos/assessoria-de-marketing/mato-grosso", texto: "Interior de MT" },
+  { href: "/servicos/assessoria-de-marketing/rondonopolis", texto: "Rondonópolis" },
+  { href: "/servicos/assessoria-de-marketing/sinop", texto: "Sinop" },
+  { href: "/servicos/assessoria-de-marketing/primavera-do-leste", texto: "Primavera do Leste" },
   { href: "/servicos/gestao-de-trafego/vitoria", texto: "Vitória" },
   { href: "/servicos/gestao-de-trafego/vila-velha", texto: "Vila Velha" },
   { href: "/servicos/gestao-de-trafego/salvador", texto: "Salvador" },
@@ -98,7 +99,7 @@ export function AgenciaCuiaba() {
               </li>
             ))}
           </ul>
-          <p className="mt-8 text-sm font-semibold text-neutral-700">Tráfego pago também em:</p>
+          <p className="mt-8 text-sm font-semibold text-neutral-700">Também atendemos empresas em:</p>
           <ul className="mt-3 flex flex-wrap gap-3">
             {OUTRAS_PRACAS.map((l) => (
               <li key={l.href}>
