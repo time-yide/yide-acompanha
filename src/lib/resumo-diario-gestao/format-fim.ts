@@ -44,14 +44,14 @@ function gravacoesTexto(g: ResumoFimDados["gravacoes"]): string {
 /**
  * Variáveis {{1}}..{{8}} do modelo `resumo_fim_dia_time`. Corpo do modelo:
  *
- *   Boa noite, {{1}}! Como foi o dia {{2}}:
+ *   Boa noite, {{1}}. Como foi o dia {{2}}:
  *
- *   🎬 Gravações: {{3}}
- *   📤 Captações subidas hoje: {{4}}
- *   ⏳ Faltam subir (de hoje): {{5}}
- *   ✅ Tarefas concluídas: {{6}}
- *   ⚠️ Venciam hoje e ficaram: {{7}}
- *   ⏰ Captações atrasadas: {{8}}
+ *   Gravações: {{3}}
+ *   Captações subidas hoje: {{4}}
+ *   Faltam subir (de hoje): {{5}}
+ *   Tarefas concluídas: {{6}}
+ *   Venciam hoje e ficaram: {{7}}
+ *   Captações atrasadas: {{8}}
  *
  *   Detalhes no sistema de acompanhamento.
  */
@@ -71,21 +71,21 @@ export function variaveisModeloFimDia(primeiroNome: string, d: ResumoFimDados): 
 function bloco(titulo: string, itens: Array<{ nome: string; qtd: number }>, max = 8): string[] {
   if (soma(itens) === 0) return [];
   const o = ordenar(itens);
-  const l = [`${titulo} (${soma(itens)}):`, ...o.slice(0, max).map((i) => `• ${i.nome}: ${i.qtd}`)];
-  if (o.length > max) l.push(`• … e mais ${o.length - max} pessoa(s)`);
+  const l = [`${titulo} (${soma(itens)}):`, ...o.slice(0, max).map((i) => `- ${i.nome}: ${i.qtd}`)];
+  if (o.length > max) l.push(`- e mais ${o.length - max} pessoa(s)`);
   return l;
 }
 
 /** Texto completo (reserva, quando o modelo ainda não foi aprovado). */
 export function formatResumoFimDia(primeiroNome: string, d: ResumoFimDados): string {
-  const l: string[] = [`🌙 *Boa noite, ${primeiroNome}!*`, `📊 Como foi o dia — *${d.hojeBR}*`, ``];
-  l.push(`🎬 *Gravações:* ${gravacoesTexto(d.gravacoes)}`, ``);
+  const l: string[] = [`*Boa noite, ${primeiroNome}.*`, `Como foi o dia - ${d.hojeBR}`, ``];
+  l.push(`*Gravações:* ${gravacoesTexto(d.gravacoes)}`, ``);
   for (const b of [
-    bloco("📤 *Captações subidas hoje*", d.captacoesSubidas),
-    bloco("⏳ *Faltam subir (de hoje, prazo amanhã 09h)*", d.faltamSubir),
-    bloco("✅ *Tarefas concluídas*", d.tarefasConcluidas),
-    bloco("⚠️ *Venciam hoje e ficaram*", d.venciamHoje),
-    bloco("⏰ *Captações atrasadas*", d.captacoesAtrasadas),
+    bloco("*Captações subidas hoje*", d.captacoesSubidas),
+    bloco("*Faltam subir (de hoje, prazo amanhã 09h)*", d.faltamSubir),
+    bloco("*Tarefas concluídas*", d.tarefasConcluidas),
+    bloco("*Venciam hoje e ficaram*", d.venciamHoje),
+    bloco("*Captações atrasadas*", d.captacoesAtrasadas),
   ]) {
     if (b.length > 0) l.push(...b, ``);
   }

@@ -17,7 +17,7 @@ describe("formatResumoGestao", () => {
     const txt = formatResumoGestao("Yasmin", vazio);
     expect(txt).toContain("Bom dia, Yasmin");
     expect(txt).toContain("Nenhuma gravação hoje");
-    expect(txt).toContain("Time em dia");
+    expect(txt).toContain("Time em dia.");
     expect(temAlgoNoResumo(vazio)).toBe(false);
   });
 
@@ -36,20 +36,20 @@ describe("formatResumoGestao", () => {
     };
     const txt = formatResumoGestao("Yasmin", d);
     expect(txt).toContain("Gravações de hoje (2)");
-    expect(txt).toContain("10:00 — Kumon — ⚠️ sem videomaker");
+    expect(txt).toContain("10:00 | Kumon | SEM VIDEOMAKER");
     expect(txt).toContain("Captações atrasadas (4)");
     expect(txt.indexOf("Ryan: 3")).toBeLessThan(txt.indexOf("Icaro: 1"));
-    expect(txt).toContain("4 captação(ões) esperando editor* (a mais antiga há 2 dias)");
-    expect(txt).toContain("Em edição há +5 dias (2)");
+    expect(txt).toContain("Esperando editor:* 4 captação(ões) (a mais antiga há 2 dias)");
+    expect(txt).toContain("Em edição há mais de 5 dias (2)");
     expect(txt).toContain("Tarefas atrasadas (5)");
-    expect(txt).not.toContain("Time em dia");
+    expect(txt).not.toContain("Time em dia.");
     expect(temAlgoNoResumo(d)).toBe(true);
   });
 
   it("corta listas longas", () => {
     const muitos = Array.from({ length: 11 }, (_, i) => ({ nome: `P${i}`, qtd: 1 }));
     const txt = formatResumoGestao("Y", { ...vazio, tarefasAtrasadas: muitos });
-    expect(txt).toContain("… e mais 3 pessoa(s)");
+    expect(txt).toContain("- e mais 3 pessoa(s)");
   });
 });
 

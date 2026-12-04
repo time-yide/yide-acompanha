@@ -32,7 +32,7 @@ describe("resumo fim do dia", () => {
     for (const s of v) expect(s).not.toMatch(/\n/);
     const txt = formatResumoFimDia("Yasmin", d);
     expect(txt).toContain("Boa noite, Yasmin");
-    expect(txt).toContain("• Ryan Arantes: 2");
+    expect(txt).toContain("- Ryan Arantes: 2");
     expect(txt).not.toContain("Captações atrasadas");
   });
 });
