@@ -302,10 +302,10 @@ export const PAGINAS_LOCAIS: PaginaLocal[] = [
   {
     servico: "ecommerce",
     cidade: "cuiaba",
-    titulo: "Agência de e-commerce e loja virtual em Cuiabá",
-    metaTitulo: "Agência de E-commerce em Cuiabá | Loja Virtual · Yide Digital",
-    metaDescricao: "Agência de e-commerce em Cuiabá: criação e gestão de loja virtual, catálogo, checkout, anúncios e recuperação de carrinho. Sede no Jardim das Américas.",
-    resposta: "A Yide é uma agência de e-commerce com sede em Cuiabá, no Jardim das Américas. Montamos e cuidamos da loja virtual de empresas da capital, do cadastro dos produtos ao checkout, e trazemos tráfego para ela, para a loja física passar a vender para Mato Grosso e para o resto do Brasil.",
+    titulo: "Agência de e-commerce e criação de loja virtual em Cuiabá",
+    metaTitulo: "Agência de E-commerce e Criação de Loja Virtual em Cuiabá · Yide",
+    metaDescricao: "Criação de loja virtual em Cuiabá a partir de R$ 1.500: catálogo, checkout, frete, anúncios e recuperação de carrinho. Sede no Jardim das Américas.",
+    resposta: "A Yide é uma agência de e-commerce com sede em Cuiabá, no Jardim das Américas. Fazemos a criação de loja virtual para empresas da capital, a partir de R$ 1.500, e cuidamos dela do cadastro dos produtos ao checkout, e trazemos tráfego para ela, para a loja física passar a vender para Mato Grosso e para o resto do Brasil.",
     contexto: [
       "Muita loja de Cuiabá já vende bem no balcão e no WhatsApp, mas depende de quem passa na porta ou chama no direct. A loja virtual abre o catálogo para o interior do estado, onde o cliente muitas vezes não tem a mesma variedade, e para outros estados, onde o frete a partir de Cuiabá é competitivo para muitos segmentos.",
       "Por isso o trabalho começa pelo que já vende na loja física: os produtos campeões viram as primeiras vitrines, com foto e descrição pensadas para a busca. Depois entram anúncios de catálogo e remarketing para quem visitou a loja e não comprou. Temos time de e-commerce e estúdio na sede para produzir as fotos.",
@@ -318,6 +318,7 @@ export const PAGINAS_LOCAIS: PaginaLocal[] = [
     ],
     faq: [
       { pergunta: "Vale a pena ter loja virtual tendo loja física em Cuiabá?", resposta: "Sim, quando o catálogo é bom e o frete fecha a conta. A loja virtual vende para o interior de MT e para outros estados, e também serve de vitrine para quem é da capital e prefere ver antes de ir até a loja." },
+      { pergunta: "Quanto custa criar uma loja virtual em Cuiabá?", resposta: "Na Yide, a criação da loja virtual começa a partir de R$ 1.500. O valor final depende do tamanho do catálogo, da plataforma e das integrações de frete e pagamento." },
       { pergunta: "Quanto custa a gestão de e-commerce?", resposta: "Os planos da Yide começam em R$ 1.000 por mês, e a verba de anúncios é à parte. No diagnóstico gratuito indicamos o formato para o tamanho do seu catálogo." },
       { pergunta: "Dá para vender também no Mercado Livre e na Shopee?", resposta: "Sim. A loja virtual pode andar junto com os marketplaces, com estoque e preços organizados nos dois canais." },
     ],
@@ -504,9 +505,56 @@ export const PAGINAS_LOCAIS: PaginaLocal[] = [
       "Tags de anúncio e CRM ligados desde o primeiro dia",
     ],
     faq: [
-      { pergunta: "Quanto custa criar um site em Cuiabá?", resposta: "Depende do tamanho do site e das integrações. Os planos da Yide começam em R$ 1.000; no diagnóstico gratuito passamos o valor fechado para o seu projeto." },
+      { pergunta: "Quanto custa criar um site em Cuiabá?", resposta: "Depende do tamanho do site e das integrações. Os sites da Yide começam em R$ 1.500; no diagnóstico gratuito passamos o valor fechado para o seu projeto." },
       { pergunta: "Em quanto tempo o site fica pronto?", resposta: "Uma landing page fica pronta em poucos dias. Um site institucional costuma levar de duas a quatro semanas, conforme o conteúdo." },
       { pergunta: "O site já sai pronto para aparecer no Google?", resposta: "Sim. Entregamos com a parte técnica de SEO, sitemap e Search Console configurados. Para subir nas buscas mais disputadas, o conteúdo e o Perfil da Empresa no Google também contam." },
+    ],
+  },
+  {
+    servico: "audiovisual",
+    cidade: "cuiaba",
+    titulo: "Videomaker em Cuiabá",
+    metaTitulo: "Videomaker em Cuiabá | Reels e Vídeos para Empresas · Yide",
+    metaDescricao: "Videomaker em Cuiabá e Várzea Grande: roteiro, gravação na sua empresa e edição de reels, stories e vídeos para anúncios. Equipe no Jardim das Américas.",
+    resposta: "A Yide tem videomaker em Cuiabá para gravar reels e vídeos na sua empresa, em Cuiabá e Várzea Grande. Fazemos roteiro, gravação com equipamento profissional e edição de reels, stories e vídeos para anúncios, pensados para trazer clientes pelo WhatsApp.",
+    contexto: [
+      "A Yide fica no Jardim das Américas e a equipe de gravação vai até o seu espaço, seja um restaurante no Goiabeiras, uma loja no Centro, uma clínica no Bosque da Saúde ou uma indústria no Distrito Industrial. Gravar no lugar de verdade, com a equipe e os clientes da empresa, passa mais confiança que imagem de banco.",
+      "Cada diária de gravação sai planejada para o mês: reels para o feed, cortes para stories e versões para anúncio. É o que a Yide faz com clientes como o Nazca Sushi e a Energia Feminina, que usam vídeos com pessoas reais da empresa nas redes e nos anúncios.",
+    ],
+    focos: [
+      "Roteiro com gancho, oferta e chamada para o WhatsApp",
+      "Gravação na sua empresa em Cuiabá e Várzea Grande",
+      "Edição de reels, stories e vídeos para anúncios",
+      "Depoimentos de clientes e vídeos de case",
+    ],
+    faq: [
+      { pergunta: "Quanto custa um videomaker em Cuiabá?", resposta: "Depende da quantidade de diárias e de vídeos por mês. Os planos da Yide começam em R$ 1.000; no diagnóstico gratuito montamos o pacote para o seu negócio." },
+      { pergunta: "Vocês gravam em Várzea Grande?", resposta: "Sim. A equipe presencial grava em Cuiabá e Várzea Grande, e em outras cidades de Mato Grosso com visita programada." },
+      { pergunta: "Quantos reels saem de uma gravação?", resposta: "Uma diária bem planejada costuma render vários vídeos curtos, o suficiente para o conteúdo de semanas." },
+      { pergunta: "Preciso ter roteiro pronto?", resposta: "Não. A Yide escreve o roteiro com você e dirige quem aparece no vídeo durante a gravação." },
+    ],
+  },
+  {
+    servico: "fotos-e-video-para-eventos",
+    cidade: "cuiaba",
+    titulo: "Fotos e vídeo de eventos corporativos em Cuiabá",
+    metaTitulo: "Fotos e Vídeo de Eventos Corporativos em Cuiabá · Yide",
+    metaDescricao: "Fotógrafo e videomaker para eventos corporativos em Cuiabá e Várzea Grande: inaugurações, convenções, palestras e confraternizações, com stories no mesmo dia.",
+    resposta: "A Yide faz fotos e vídeo de eventos corporativos em Cuiabá e Várzea Grande: inaugurações, lançamentos, convenções, palestras, feiras e confraternizações de empresa. A equipe entrega fotos tratadas, vídeo resumo e stories e reels prontos para postar ainda no dia do evento.",
+    contexto: [
+      "Evento de empresa em Cuiabá acontece em hotel, centro de eventos, auditório, fazenda ou na própria sede. A equipe da Yide sai do Jardim das Américas, chega antes para conhecer o espaço e combina com o cerimonial os momentos que não podem faltar: abertura, falas da diretoria, premiações e a foto oficial.",
+      "A diferença de contratar uma agência é o que acontece depois do evento. Além da galeria de fotos, o material vira post, reels, depoimento de cliente e anúncio, e continua trabalhando pela marca nas semanas seguintes.",
+    ],
+    focos: [
+      "Fotógrafo e videomaker no local, com equipamento profissional",
+      "Stories e reels editados para postar no mesmo dia",
+      "Vídeo resumo (aftermovie) e galeria de fotos online",
+      "Depoimentos de convidados e cortes para anúncios",
+    ],
+    faq: [
+      { pergunta: "Quanto custa fotografar e filmar um evento corporativo em Cuiabá?", resposta: "Depende da duração, do número de profissionais e do que você quer receber: só fotos, fotos e vídeo ou stories ao vivo. A Yide faz o orçamento pelo WhatsApp a partir do roteiro do evento." },
+      { pergunta: "Vocês cobrem eventos em Várzea Grande e no interior?", resposta: "Sim. A equipe cobre Cuiabá e Várzea Grande, e outras cidades de Mato Grosso com o deslocamento combinado no orçamento." },
+      { pergunta: "Em quanto tempo recebo o material?", resposta: "Stories e uma prévia das fotos podem sair no mesmo dia. A galeria completa e o vídeo resumo chegam em poucos dias, com prazo combinado no orçamento." },
     ],
   },
   {
@@ -597,7 +645,7 @@ export const PAGINAS_LOCAIS: PaginaLocal[] = [
       "Tags de anúncio e CRM conectados",
     ],
     faq: [
-      { pergunta: "Quanto custa criar um site em Vitória?", resposta: "Depende do tamanho e das integrações. Os planos da Yide começam em R$ 1.000; no diagnóstico passamos o valor fechado para o seu projeto." },
+      { pergunta: "Quanto custa criar um site em Vitória?", resposta: "Depende do tamanho e das integrações. Os sites da Yide começam em R$ 1.500; no diagnóstico passamos o valor fechado para o seu projeto." },
       { pergunta: "Vocês fazem reunião presencial?", resposta: "Sim. A equipe na Grande Vitória faz a reunião de briefing e a entrega presencialmente, se você preferir." },
       { pergunta: "O site aparece no Google?", resposta: "Ele sai com a parte técnica de SEO, sitemap e Search Console prontos. Para subir em buscas disputadas, conteúdo e Perfil da Empresa no Google também contam." },
     ],
@@ -759,7 +807,7 @@ export const PAGINAS_LOCAIS: PaginaLocal[] = [
       "Tags de anúncio e CRM conectados",
     ],
     faq: [
-      { pergunta: "Quanto custa criar um site em Salvador?", resposta: "Depende do tamanho e das integrações. Os planos da Yide começam em R$ 1.000; no diagnóstico gratuito passamos o valor fechado." },
+      { pergunta: "Quanto custa criar um site em Salvador?", resposta: "Depende do tamanho e das integrações. Os sites da Yide começam em R$ 1.500; no diagnóstico gratuito passamos o valor fechado." },
       { pergunta: "Vocês têm equipe em Salvador?", resposta: "Sim. Temos equipe presencial em Salvador para reuniões e gravações, além do acompanhamento online." },
       { pergunta: "O site já sai pronto para o Google?", resposta: "Sim, com SEO técnico, sitemap e Search Console configurados. Para buscas disputadas, conteúdo e Perfil da Empresa no Google também contam." },
     ],

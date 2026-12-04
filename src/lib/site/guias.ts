@@ -925,6 +925,336 @@ A Yide é de Cuiabá e atende empresas de todo o Mato Grosso, de Rondonópolis a
       { pergunta: "A Yide atende empresas do interior de MT?", resposta: "Sim, com atendimento online e visitas programadas para planejamento e gravação." },
     ],
   },
+  {
+    slug: "social-media-em-cuiaba",
+    titulo: "Social media em Cuiabá: o que faz, quanto custa e como escolher",
+    metaTitulo: "Social media em Cuiabá: o que faz, quanto custa e como escolher",
+    metaDescricao: "Gestão de redes sociais em Cuiabá: o que um social media entrega, quanto custa, como escolher uma agência e cases reais de empresas de Cuiabá.",
+    resumo: "Social media é quem planeja, cria e publica o conteúdo do Instagram, do Facebook e do TikTok da empresa, responde o público e mede o que dá resultado. Na Yide, a gestão de redes sociais começa em R$ 1.000 por mês, e o preço muda com a quantidade de posts, a gravação de vídeos e os anúncios. A Yide faz social media em Cuiabá com gravação presencial e cases como a Energia Feminina, que dobrou o faturamento.",
+    servico: "redes-sociais",
+    atualizadoEm: "2026-12-02",
+    conteudo: `## O que faz um social media
+
+- **Planejamento:** calendário do mês com temas, datas e objetivos de venda.
+- **Criação:** posts, carrosséis, stories e reels com a identidade da marca.
+- **Gravação:** vídeos na empresa, com a equipe, os produtos e os clientes.
+- **Publicação** nos melhores horários, com legendas que explicam e chamam para o WhatsApp.
+- **Interação:** responder comentários e direcionar quem pergunta preço.
+- **Relatório:** alcance, seguidores, mensagens e o que mais vendeu no mês.
+
+## Quanto custa social media em Cuiabá
+
+O preço da gestão de redes sociais muda principalmente com:
+
+- **Quantidade de publicações** por semana e de redes cuidadas.
+- **Gravação de vídeos presencial**, com ida à empresa.
+- **Anúncios incluídos** ou não, e o tamanho da verba.
+- **Atendimento e relatórios**, como reuniões mensais e medição de vendas.
+
+Freelancer costuma sair mais barato e funciona para quem só precisa de posts. Agência entrega conteúdo, vídeo, estratégia e anúncios no mesmo lugar. Na Yide, os planos começam em **R$ 1.000 por mês**, com a verba de anúncios à parte.
+
+## Como escolher uma agência de redes sociais
+
+1. **Peça cases com número**, de faturamento ou de mensagens, não só curtidas.
+2. **Veja perfis que ela cuida hoje** e se o conteúdo parece da marca de cada cliente.
+3. **Pergunte quem grava os vídeos.** Reels com pessoas reais da empresa rendem mais que imagem de banco.
+4. **Confirme se ela liga as redes às vendas**, com anúncio para o WhatsApp e acompanhamento das conversas.
+5. **Leia as avaliações no Google** e converse com um cliente atual.
+
+## Erros comuns
+
+- Postar sem constância e sumir por semanas.
+- Só arte de promoção, sem mostrar as pessoas e os bastidores.
+- Medir sucesso por seguidores, e não por mensagens e vendas.
+- Não responder comentário nem direct.
+
+## Cases da Yide em Cuiabá
+
+- **Energia Feminina Store**, moda feminina: com conteúdo, anúncios e atendimento no WhatsApp, **dobrou o faturamento**.
+- **Nazca Sushi**, delivery: saiu de R$ 20 mil para **mais de R$ 400 mil por mês**, com redes sociais, vídeos e iFood trabalhando juntos.
+
+## A Yide em Cuiabá
+
+A Yide é uma agência de marketing digital de Cuiabá. Cuida das redes sociais de empresas da cidade e de Várzea Grande com gravação presencial, e atende o resto do Brasil online.`,
+    faq: [
+      { pergunta: "Quanto custa um social media em Cuiabá?", resposta: "Depende da quantidade de posts, da gravação de vídeos e dos anúncios. Na Yide, os planos começam em R$ 1.000 por mês, com a verba de anúncios à parte." },
+      { pergunta: "O que está incluído na gestão de redes sociais?", resposta: "Planejamento, criação de posts, carrosséis, stories e reels, publicação, resposta aos comentários e relatório mensal. Gravação e anúncios dependem do plano." },
+      { pergunta: "Quantos posts por semana são ideais?", resposta: "Constância vale mais que volume. Três a cinco publicações por semana, com reels e stories todos os dias, já funcionam bem para a maioria das empresas." },
+      { pergunta: "Quem faz gestão de redes sociais em Cuiabá?", resposta: "A Yide Digital faz social media em Cuiabá e Várzea Grande, com gravação presencial, anúncios e atendimento no WhatsApp ligados às redes." },
+    ],
+  },
+  {
+    slug: "quanto-custa-um-site-em-cuiaba",
+    titulo: "Quanto custa um site em Cuiabá? Preços e o que muda o valor",
+    metaTitulo: "Quanto custa um site em Cuiabá? Preços e o que muda o valor",
+    metaDescricao: "Quanto custa criar um site em Cuiabá: o que muda o preço, tipos de site, o que vem incluído e como escolher quem faz. Sites da Yide a partir de R$ 1.500.",
+    resumo: "Um site para empresa em Cuiabá pode custar de um plano mensal simples a mais de R$ 10 mil, conforme o número de páginas, os textos, o design e as integrações. Na Yide, os sites começam a partir de R$ 1.500, já rápidos no celular, prontos para o Google e ligados ao WhatsApp.",
+    servico: "criacao-de-sites",
+    atualizadoEm: "2026-12-02",
+    conteudo: `## O que muda o preço de um site
+
+- **Número de páginas:** uma landing page custa menos que um site com várias páginas de serviço.
+- **Textos:** se a empresa manda os textos ou se a agência escreve pensando no Google.
+- **Design:** modelo pronto adaptado ou layout feito do zero.
+- **Integrações:** WhatsApp com rastreamento, formulários, CRM, agenda, catálogo.
+- **Medição:** tags do Google Ads, GA4 e Meta instaladas para saber de onde vem cada cliente.
+
+## Tipos de site
+
+| Tipo | Para quê | Prazo comum |
+|---|---|---|
+| Landing page | Uma oferta ou campanha de anúncio | Poucos dias |
+| Site institucional | Apresentar a empresa e cada serviço | Duas a quatro semanas |
+| Loja virtual | Vender online com carrinho e pagamento | Depende do catálogo |
+
+Para loja virtual, veja o guia de [e-commerce](/guias/ecommerce).
+
+## O que precisa vir incluído
+
+1. **Abrir rápido no celular**, onde acontece a maior parte das buscas em Cuiabá.
+2. **Botão do WhatsApp sempre à vista**, com rastreamento de origem.
+3. **SEO técnico:** títulos, sitemap, Search Console e dados estruturados.
+4. **Dados iguais aos do Google Maps:** nome, endereço e telefone.
+5. **Uma página para cada serviço**, para aparecer em cada busca.
+6. **Domínio e acesso no nome da empresa.**
+
+## Mensalidade ou projeto fechado?
+
+Planos mensais baratos costumam usar modelo pronto e o site fica preso à plataforma. Projeto fechado custa mais no início, mas o site é da empresa. Pergunte sempre quem fica com o domínio e o que acontece se você cancelar.
+
+## Como escolher quem faz
+
+- Peça **sites que a empresa já fez** e abra no celular.
+- Pergunte se o site **sai pronto para o Google** e para medir anúncios.
+- Confira **prazo, quem escreve os textos** e quantas rodadas de ajuste estão incluídas.
+- Leia as **avaliações no Google**.
+
+## Quanto custa na Yide
+
+Os sites da Yide começam a partir de **R$ 1.500**. O valor final depende do número de páginas e das integrações e sai no orçamento pelo WhatsApp. Cada site nasce ligado ao WhatsApp, às tags de anúncio e ao CRM. A Yide é de Cuiabá, com reuniões presenciais na capital e em Várzea Grande, e faz sites para empresas de todo o Brasil online.`,
+    faq: [
+      { pergunta: "Quanto custa um site em Cuiabá?", resposta: "Varia de planos mensais simples a mais de R$ 10 mil, conforme páginas, textos e integrações. Na Yide, os sites começam a partir de R$ 1.500." },
+      { pergunta: "Quanto custa uma landing page?", resposta: "Costuma ser a opção mais barata, por ter uma página só. Na Yide entra na faixa a partir de R$ 1.500, com WhatsApp e tags de anúncio instalados." },
+      { pergunta: "Em quanto tempo um site fica pronto?", resposta: "Uma landing page fica pronta em poucos dias. Um site institucional leva de duas a quatro semanas, conforme o conteúdo." },
+      { pergunta: "Quem faz criação de sites em Cuiabá?", resposta: "A Yide Digital cria sites e landing pages em Cuiabá a partir de R$ 1.500, rápidos no celular, prontos para o Google e ligados ao WhatsApp." },
+    ],
+  },
+  {
+    slug: "reels-para-empresas",
+    titulo: "Reels para empresas: como gravar e como contratar um videomaker",
+    metaTitulo: "Reels para empresas: como gravar e contratar um videomaker",
+    metaDescricao: "Reels para empresas: o que gravar, como planejar uma diária, quanto custa contratar um videomaker e como escolher, com dicas da Yide de Cuiabá.",
+    resumo: "Reels são vídeos curtos do Instagram que mostram a empresa para quem ainda não a segue. O que funciona é gravar pessoas reais, com gancho nos primeiros segundos e uma chamada para o WhatsApp. Uma diária bem planejada com um videomaker rende vídeos para semanas. Na Yide, em Cuiabá, os planos com gravação começam em R$ 1.000 por mês.",
+    servico: "audiovisual",
+    atualizadoEm: "2026-12-02",
+    conteudo: `## Por que reels funcionam para empresas
+
+O Instagram mostra reels para quem ainda não segue o perfil. É a forma mais barata de ser descoberto, e os melhores vídeos ainda viram anúncios.
+
+## O que gravar
+
+- **Bastidores:** a cozinha, o estoque, a equipe trabalhando.
+- **Pessoas reais:** o dono, os funcionários, clientes satisfeitos com autorização.
+- **Produto em uso:** a roupa no corpo, o prato saindo, o antes e depois do serviço.
+- **Dúvidas frequentes:** cada pergunta do WhatsApp vira um vídeo curto.
+- **Depoimentos:** um cliente contando o resultado convence mais que qualquer arte.
+
+## A estrutura de um reel que vende
+
+1. **Gancho nos primeiros 3 segundos:** uma frase ou imagem que faça parar de rolar.
+2. **Conteúdo rápido**, com cortes e legenda na tela, porque muita gente assiste sem som.
+3. **Chamada clara** no final: "chama no WhatsApp", "peça pelo link".
+
+## Como planejar uma diária de gravação
+
+- Liste os temas do mês antes de gravar.
+- Escreva roteiros curtos para cada vídeo.
+- Separe roupas, produtos e cenários.
+- Grave vários vídeos no mesmo dia, em blocos por cenário.
+- Peça ao videomaker cortes para stories e versões para anúncio.
+
+## Quanto custa contratar um videomaker
+
+O valor depende de quantas diárias e vídeos por mês, se o roteiro está incluído, da edição e de quantos formatos saem de cada vídeo. Contratar por pacote mensal costuma sair mais em conta que gravações avulsas, porque a diária rende conteúdo para semanas. Na Yide, os planos com gravação começam em **R$ 1.000 por mês**.
+
+## Como escolher um videomaker
+
+- Veja **reels que ele já fez para empresas**, não só eventos e casamentos.
+- Pergunte se ele **escreve roteiro e dirige** quem aparece.
+- Confirme **prazo de entrega** e quantas versões saem de cada vídeo.
+- Prefira quem **mede o resultado** em mensagens e vendas, não só em visualizações.
+
+## Videomaker em Cuiabá
+
+A Yide tem equipe de gravação em Cuiabá e grava na sua empresa em Cuiabá e Várzea Grande, com roteiro, edição e anúncios no mesmo lugar. Também tem videomaker presencial em Vitória, Vila Velha e Salvador.`,
+    faq: [
+      { pergunta: "Quanto custa um videomaker para reels?", resposta: "Depende de quantas diárias e vídeos por mês. Pacotes mensais costumam sair mais em conta. Na Yide, os planos com gravação começam em R$ 1.000 por mês." },
+      { pergunta: "Quantos reels uma empresa deve postar?", resposta: "Constância vale mais que volume. Dois a quatro reels por semana já fazem diferença para a maioria das empresas." },
+      { pergunta: "Posso gravar reels só com o celular?", resposta: "Pode, e para o dia a dia funciona. Para anúncios e vídeos de apresentação, a gravação profissional com roteiro e edição costuma converter melhor." },
+      { pergunta: "Quem grava reels para empresas em Cuiabá?", resposta: "A Yide Digital grava reels e vídeos para empresas em Cuiabá e Várzea Grande, com roteiro, gravação no local e edição para redes e anúncios." },
+    ],
+  },
+  {
+    slug: "cobertura-de-evento-corporativo",
+    titulo: "Cobertura de evento corporativo: o que registrar e como contratar",
+    metaTitulo: "Cobertura de evento corporativo: o que registrar e como contratar",
+    metaDescricao: "Cobertura de fotos e vídeo para evento corporativo: o que registrar, o que pedir na entrega, prazos, preço e como escolher fotógrafo e videomaker.",
+    resumo: "Uma boa cobertura de evento corporativo registra as falas, as pessoas e a marca, e entrega material para usar depois: fotos tratadas, vídeo resumo, reels e depoimentos. O preço depende da duração, de quantos profissionais e do que você quer receber. Em Cuiabá, a Yide faz a cobertura com stories e reels prontos no mesmo dia.",
+    servico: "fotos-e-video-para-eventos",
+    atualizadoEm: "2026-12-02",
+    conteudo: `## O que registrar num evento de empresa
+
+- **Abertura e falas** da diretoria e dos palestrantes.
+- **Pessoas:** convidados, clientes, parceiros e a equipe interagindo.
+- **Marca:** logo, estande, banners, produtos e brindes.
+- **Momentos-chave:** premiações, lançamento do produto, corte de fita, foto oficial.
+- **Depoimentos curtos** de convidados e clientes, que viram conteúdo de venda.
+
+## O que pedir na entrega
+
+| Material | Para quê |
+|---|---|
+| Fotos tratadas em galeria online | Imprensa, site, LinkedIn e relatório interno |
+| Vídeo resumo (aftermovie) | Mostrar o evento e vender a próxima edição |
+| Stories e reels no mesmo dia | Aproveitar o engajamento enquanto o evento acontece |
+| Cortes para anúncio | Divulgar a marca nas semanas seguintes |
+
+## Prazos comuns
+
+Stories e uma prévia das fotos podem sair no mesmo dia. A galeria completa e o vídeo resumo costumam levar alguns dias, conforme o tamanho do evento. Combine o prazo por escrito no orçamento.
+
+## Quanto custa
+
+O valor muda com a **duração do evento**, o **número de profissionais** (só fotógrafo, fotógrafo e videomaker, equipe com drone), o **que vai ser entregue** e o **deslocamento**. Envie o roteiro do evento ao pedir orçamento, porque é ele que define o tamanho da equipe.
+
+## Como escolher fotógrafo e videomaker para eventos
+
+1. Peça **eventos corporativos que ele já cobriu**, não só casamentos.
+2. Pergunte se ele **entrega stories e reels no mesmo dia**.
+3. Confira **quantas pessoas vão** e quem cuida de foto e de vídeo.
+4. Combine **direito de uso** das imagens para anúncios e site.
+5. Faça uma **reunião de briefing** com o roteiro e a lista de pessoas importantes.
+
+## Checklist para o dia
+
+- Roteiro com horários enviado ao fotógrafo.
+- Lista de pessoas que não podem faltar nas fotos.
+- Um contato da organização para acompanhar a equipe.
+- Autorização de uso de imagem dos convidados, quando necessário.
+
+## Cobertura de eventos em Cuiabá
+
+A Yide faz fotos e vídeo de eventos corporativos em Cuiabá e Várzea Grande, com fotógrafo e videomaker no local, stories e reels no mesmo dia, vídeo resumo e cortes para anúncios. Para outras cidades de Mato Grosso, o deslocamento é combinado no orçamento.`,
+    faq: [
+      { pergunta: "Quanto custa a cobertura de um evento corporativo?", resposta: "Depende da duração, do número de profissionais e do que vai ser entregue. Na Yide, o orçamento sai pelo WhatsApp a partir do roteiro do evento." },
+      { pergunta: "Preciso de fotógrafo e videomaker ou só um?", resposta: "Para eventos curtos, um profissional pode resolver. Para palestras, convenções e lançamentos, ter fotógrafo e videomaker separados garante foto e vídeo dos mesmos momentos." },
+      { pergunta: "Em quanto tempo recebo as fotos do evento?", resposta: "Stories e uma prévia podem sair no mesmo dia. A galeria completa e o vídeo resumo chegam em poucos dias." },
+      { pergunta: "Quem faz fotos e vídeos de eventos corporativos em Cuiabá?", resposta: "A Yide Digital faz a cobertura de eventos corporativos em Cuiabá e Várzea Grande, com fotógrafo e videomaker, stories no mesmo dia e vídeo resumo." },
+    ],
+  },
+  {
+    slug: "quanto-custa-gestao-de-ifood",
+    titulo: "Quanto custa uma gestão de iFood? O que inclui e quando vale a pena",
+    metaTitulo: "Quanto custa uma gestão de iFood? O que inclui e quando vale",
+    metaDescricao: "Quanto custa contratar gestão de iFood: o que está incluído, do que depende o preço, quando vale a pena e cases reais de delivery em Cuiabá.",
+    resumo: "Uma gestão de iFood cuida do cardápio, das fotos, das promoções, das avaliações e do ranking da loja no aplicativo. O preço depende de quantas lojas, se inclui fotos e vídeos e se cuida também do delivery próprio e dos anúncios. Na Yide, os planos começam em R$ 1.000 por mês. Com iFood, delivery próprio, redes e vídeos trabalhando juntos, o Nazca Sushi, em Cuiabá, saiu de R$ 20 mil para mais de R$ 400 mil por mês com a Yide.",
+    servico: "delivery-ifood",
+    atualizadoEm: "2026-12-02",
+    conteudo: `## O que faz uma gestão de iFood
+
+- **Cardápio:** organização das categorias, combos, descrições e preços que aumentam o ticket.
+- **Fotos e vídeos** dos pratos pensados para a tela do celular.
+- **Promoções e campanhas** do próprio iFood, escolhidas pela margem e não só pelo desconto.
+- **Avaliações:** resposta aos clientes e correção do que gera nota baixa.
+- **Ranking:** acompanhamento de tempo de entrega, cancelamentos e conversão da loja.
+- **Relatório** de vendas, ticket médio e recompra.
+
+## Do que depende o preço
+
+- **Número de lojas e marcas** no aplicativo.
+- **Fotos e vídeos** incluídos ou não.
+- **Delivery próprio:** cardápio digital e pedidos pelo WhatsApp para pagar menos taxa.
+- **Anúncios** no Instagram e no Google na hora da fome, com verba à parte.
+- **Frequência** de reuniões e relatórios.
+
+Na Yide, os planos começam em **R$ 1.000 por mês**, com a verba de anúncios paga à parte.
+
+## Gestão ou fazer sozinho?
+
+Fazer sozinho funciona no começo, com cardápio simples e pouca concorrência. A gestão passa a valer a pena quando o restaurante já vende, mas o faturamento parou de crescer, as promoções estão comendo a margem ou o dono não tem tempo de acompanhar ranking, avaliações e campanhas toda semana.
+
+## Como medir se a gestão está funcionando
+
+1. **Faturamento** no iFood e no delivery próprio.
+2. **Ticket médio** por pedido.
+3. **Nota e avaliações** da loja.
+4. **Recompra:** quantos clientes pedem de novo.
+5. **Quanto vem do canal próprio**, sem taxa do aplicativo.
+
+## Cases de delivery em Cuiabá
+
+- **Nazca Sushi:** começou com a Yide faturando R$ 20 mil por mês e hoje fatura **mais de R$ 400 mil por mês**, 20 vezes mais.
+- **Kai Poke:** a Yide acompanhou desde a abertura, e em um ano de delivery passou de **R$ 50 mil por mês**.
+
+## Gestão de iFood em Cuiabá
+
+A Yide é de Cuiabá e faz a gestão de iFood e delivery próprio de restaurantes da cidade e de Várzea Grande, com gravação de fotos e vídeos no local. Restaurantes de outros estados são atendidos online.`,
+    faq: [
+      { pergunta: "Quanto custa uma gestão no iFood?", resposta: "Depende do número de lojas, das fotos e vídeos e se inclui delivery próprio e anúncios. Na Yide, os planos começam em R$ 1.000 por mês, com a verba de anúncios à parte." },
+      { pergunta: "O que faz um gestor de iFood?", resposta: "Cuida do cardápio, das fotos, das promoções, das avaliações e do ranking da loja, e acompanha faturamento, ticket médio e recompra." },
+      { pergunta: "Vale a pena contratar gestão de iFood?", resposta: "Vale quando o restaurante já vende, mas parou de crescer, as promoções estão comendo a margem ou falta tempo para acompanhar a loja toda semana." },
+      { pergunta: "Quem faz gestão de iFood em Cuiabá?", resposta: "A Yide Digital faz gestão de iFood e delivery próprio em Cuiabá. O Nazca Sushi saiu de R$ 20 mil para mais de R$ 400 mil por mês com a Yide." },
+    ],
+  },
+  {
+    slug: "quanto-custa-uma-loja-virtual",
+    titulo: "Quanto custa uma loja virtual? Preço de criação e custos por mês",
+    metaTitulo: "Quanto custa uma loja virtual? Criação e custos por mês",
+    metaDescricao: "Quanto custa criar uma loja virtual: preço de criação, custos mensais de plataforma, taxas e anúncios, e o que muda o valor. Na Yide, a partir de R$ 1.500.",
+    resumo: "O custo de uma loja virtual tem duas partes: a criação, paga uma vez, e os custos do mês, como plataforma, taxas de pagamento, frete e anúncios. O que mais muda o preço da criação é o tamanho do catálogo, a plataforma e as integrações. Na Yide, a criação de loja virtual começa a partir de R$ 1.500.",
+    servico: "ecommerce",
+    atualizadoEm: "2026-12-02",
+    conteudo: `## Os dois custos de uma loja virtual
+
+| Custo | Quando se paga | O que inclui |
+|---|---|---|
+| Criação | Uma vez | Layout, cadastro dos produtos, pagamento, frete, domínio e configuração |
+| Plataforma | Todo mês | Mensalidade da plataforma da loja, conforme o plano |
+| Taxas | Por venda | Meio de pagamento e, em algumas plataformas, comissão por pedido |
+| Anúncios | Todo mês | Verba no Google e na Meta para levar visitas à loja |
+| Gestão | Todo mês, se contratar | Catálogo, campanhas, recuperação de carrinho e relatórios |
+
+## O que muda o preço da criação
+
+- **Tamanho do catálogo:** 30 produtos dão menos trabalho que 3.000 com variações de cor e tamanho.
+- **Plataforma:** Nuvemshop, Shopify, WooCommerce e outras têm custos e limites diferentes.
+- **Fotos:** usar as fotos que você já tem ou produzir fotos novas.
+- **Integrações:** frete, ERP, estoque, marketplaces e WhatsApp.
+- **Design:** tema pronto adaptado ou layout feito do zero.
+
+## Quanto custa por mês
+
+Além da plataforma e das taxas, a loja só vende se receber visitas. Reserve verba para anúncios de catálogo e remarketing desde o começo. Lojas que dependem só de seguidores costumam vender pouco nos primeiros meses.
+
+## Loja própria ou só marketplace?
+
+Marketplace traz movimento rápido, mas cobra comissão e o cliente é do Mercado Livre ou da Shopee. Loja própria tem margem maior e o cliente é seu. O caminho mais comum é ter os dois, com estoque organizado. Veja também o guia de [e-commerce](/guias/ecommerce).
+
+## Cases da Yide
+
+- **Energia Feminina Store**, moda feminina de Cuiabá: com anúncios, conteúdo e atendimento no WhatsApp, **dobrou o faturamento**.
+- **Casa 925 Joalheria:** começou com a Yide faturando R$ 25 mil por mês e hoje fatura **7 dígitos por ano**, com uma loja nova no shopping.
+
+## Quanto custa na Yide
+
+A criação de loja virtual na Yide começa a partir de **R$ 1.500**. A gestão da loja e dos anúncios é feita em planos mensais, com a verba de anúncios à parte. A Yide é de Cuiabá e cria lojas virtuais para empresas de todo o Brasil, com reuniões por vídeo.`,
+    faq: [
+      { pergunta: "Quanto custa criar uma loja virtual?", resposta: "Depende do catálogo, da plataforma e das integrações. Na Yide, a criação começa a partir de R$ 1.500, e os custos do mês com plataforma, taxas e anúncios são à parte." },
+      { pergunta: "Quanto custa manter uma loja virtual por mês?", resposta: "Mensalidade da plataforma, taxas por venda e verba de anúncios. Se contratar gestão, entra também o plano mensal da agência." },
+      { pergunta: "Qual a melhor plataforma de loja virtual?", resposta: "Depende do tamanho do catálogo e das integrações. Para começar, plataformas como a Nuvemshop resolvem bem; lojas maiores podem precisar de mais recursos." },
+      { pergunta: "Quem cria loja virtual em Cuiabá?", resposta: "A Yide Digital cria e cuida de lojas virtuais em Cuiabá a partir de R$ 1.500, com catálogo, frete, pagamento e anúncios." },
+    ],
+  },
 ];
 
 export function guiaPorSlug(slug: string): Guia | null {

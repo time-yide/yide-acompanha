@@ -9,7 +9,7 @@ export const FAQ_LOCAL: Pergunta[] = [
   },
   {
     pergunta: "A Yide atende presencialmente em Cuiabá e Várzea Grande?",
-    resposta: "Sim. A sede fica na R. Martinica, 267, Jardim das Américas, em Cuiabá. Fazemos reuniões presenciais com empresas de Cuiabá e Várzea Grande e atendemos o resto de Mato Grosso e do Brasil online.",
+    resposta: "Sim. A sede fica na R. Martinica, 09, esquina com a Rua Washington, Jardim das Américas, em Cuiabá. Fazemos reuniões presenciais com empresas de Cuiabá e Várzea Grande e atendemos o resto de Mato Grosso e do Brasil online.",
   },
   {
     pergunta: "O que uma agência de marketing faz pela minha empresa?",
