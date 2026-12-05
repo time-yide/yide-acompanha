@@ -8,6 +8,7 @@ import {
   listCapturasEmEdicao,
 } from "@/lib/audiovisual/queries";
 import { listPendingDelegations } from "@/lib/audiovisual/coord-queries";
+import { isTarefaAtrasadaParaCargo } from "@/lib/tarefas/overdue-rules";
 import { enviarModeloLyide } from "@/lib/lyide/enviar-modelo";
 import {
   formatResumoGestao,
@@ -28,7 +29,13 @@ type SB = any;
 const DESTINATARIO_NOME = "Yasmin";
 /** Vídeo com editor há mais que isso (desde a captação) = "parado". */
 const DIAS_EDICAO_PARADA = 5;
-const TASK_STATUS_FINAIS = '("concluida","aprovada","postada","agendado")';
+/**
+ * Status que já tiram a tarefa da lista pra QUALQUER cargo. `em_aprovacao`
+ * (Aprovação) vem depois do Concluído Operacional — ficava de fora e a tarefa
+ * de designer/editor voltava como "atrasada". O corte fino por cargo vem
+ * depois, com isTarefaAtrasadaParaCargo (mesma regra do lembrete de tarefas).
+ */
+const TASK_STATUS_FINAIS = '("concluida","em_aprovacao","aprovada","postada","agendado")';
 
 function diasDesde(isoDate: string, hoje: string): number {
   const ms = new Date(`${hoje}T12:00:00Z`).getTime() - new Date(`${isoDate.slice(0, 10)}T12:00:00Z`).getTime();
@@ -84,7 +91,7 @@ export async function montarDadosResumoGestao(): Promise<ResumoGestaoDados> {
     listPendingDelegations(null),
     sb
       .from("tasks")
-      .select("atribuido_a, titulo, due_date, cliente:clients(nome)")
+      .select("atribuido_a, titulo, status, due_date, cliente:clients(nome)")
       .lt("due_date", hoje)
       .not("due_date", "is", null)
       .not("atribuido_a", "is", null)
@@ -98,6 +105,7 @@ export async function montarDadosResumoGestao(): Promise<ResumoGestaoDados> {
   const tarefas = (tarefasRes.data ?? []) as Array<{
     atribuido_a: string;
     titulo: string;
+    status: string;
     due_date: string;
     cliente: { nome: string } | null;
   }>;
@@ -107,9 +115,13 @@ export async function montarDadosResumoGestao(): Promise<ResumoGestaoDados> {
   for (const g of gravacoes) if (g.videomaker_assigned_id) ids.add(g.videomaker_assigned_id);
   for (const t of tarefas) ids.add(t.atribuido_a);
   const nomes = new Map<string, string>();
+  const roles = new Map<string, string>();
   if (ids.size > 0) {
-    const { data: perfis } = await sb.from("profiles").select("id, nome").in("id", [...ids]).eq("ativo", true);
-    for (const p of (perfis ?? []) as Array<{ id: string; nome: string }>) nomes.set(p.id, p.nome);
+    const { data: perfis } = await sb.from("profiles").select("id, nome, role").in("id", [...ids]).eq("ativo", true);
+    for (const p of (perfis ?? []) as Array<{ id: string; nome: string; role: string }>) {
+      nomes.set(p.id, p.nome);
+      roles.set(p.id, p.role);
+    }
   }
 
   const maisAntiga = semDelegacao.reduce((max, c) => Math.max(max, diasDesde(c.data_captacao, hoje)), 0);
@@ -134,7 +146,12 @@ export async function montarDadosResumoGestao(): Promise<ResumoGestaoDados> {
     ),
     edicaoParadaDias: DIAS_EDICAO_PARADA,
     // Tarefa de quem saiu do time (perfil inativo) não entra.
-    tarefasAtrasadas: tarefasPorPessoa(tarefas.filter((t) => nomes.has(t.atribuido_a)), nomes),
+    tarefasAtrasadas: tarefasPorPessoa(
+      tarefas.filter(
+        (t) => nomes.has(t.atribuido_a) && isTarefaAtrasadaParaCargo(t.status, roles.get(t.atribuido_a)),
+      ),
+      nomes,
+    ),
   };
 }
 
