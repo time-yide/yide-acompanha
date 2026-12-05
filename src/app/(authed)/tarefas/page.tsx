@@ -77,6 +77,9 @@ export default async function TarefasPage({ searchParams }: { searchParams: Prom
   // "Atribuídas a mim" = só o que EU executo. Antes incluía também onde sou
   // participante (coordenador do cliente / sócio entram automático em quase
   // toda tarefa) e a aba enchia de trabalho dos outros. Isso vai pra "Acompanho".
+  // Nas abas pessoais o filtro de mês não esconde tarefa ABERTA criada em
+  // outro mês (ex.: pedida em novembro, vencida, ainda por fazer em dezembro).
+  if (filters.mes && aba !== "todas") filters.mesIncluiAbertas = true;
   if (aba === "minhas") filters.responsavel = user.id;
   else if (aba === "acompanho") filters.participante = user.id;
   else if (aba === "criadas") filters.criadoPor = user.id;
