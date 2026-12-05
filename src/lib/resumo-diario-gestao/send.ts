@@ -35,7 +35,15 @@ const DIAS_EDICAO_PARADA = 5;
  * de designer/editor voltava como "atrasada". O corte fino por cargo vem
  * depois, com isTarefaAtrasadaParaCargo (mesma regra do lembrete de tarefas).
  */
-const TASK_STATUS_FINAIS = '("concluida","em_aprovacao","aprovada","postada","agendado")';
+export const TASK_STATUS_FINAIS = '("concluida","em_aprovacao","aprovada","postada","agendado")';
+
+/**
+ * "YYYY-MM-DD" -> "DD/MM/YYYY" direto da string. formatDateBR("2026-12-05")
+ * lê como meia-noite UTC e, no fuso de Cuiabá, vira 04/12 (um dia antes).
+ */
+export function diaBR(isoDate: string): string {
+  return `${isoDate.slice(8, 10)}/${isoDate.slice(5, 7)}/${isoDate.slice(0, 4)}`;
+}
 
 function diasDesde(isoDate: string, hoje: string): number {
   const ms = new Date(`${hoje}T12:00:00Z`).getTime() - new Date(`${isoDate.slice(0, 10)}T12:00:00Z`).getTime();
@@ -127,7 +135,7 @@ export async function montarDadosResumoGestao(): Promise<ResumoGestaoDados> {
   const maisAntiga = semDelegacao.reduce((max, c) => Math.max(max, diasDesde(c.data_captacao, hoje)), 0);
 
   return {
-    hojeBR: formatDateBR(hoje),
+    hojeBR: diaBR(hoje),
     gravacoesHoje: gravacoes.map((g) => ({
       hora: formatTimeBR(g.inicio),
       titulo: g.titulo,
