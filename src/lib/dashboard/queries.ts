@@ -522,7 +522,7 @@ export async function _getCarteiraPorAssessorImpl(filter?: ClientFilter, mesRef?
   // só na contagem; o valor é tratado separadamente embaixo.
   let clientsQuery = supabase
     .from("clients")
-    .select("id, valor_mensal, assessor_id, coordenador_id, tipo_relacao, assessor:profiles!clients_assessor_id_fkey(nome, especialidade)")
+    .select("id, valor_mensal, assessor_id, coordenador_id, tipo_relacao, assessor:profiles!clients_assessor_id_fkey(nome, especialidade, ativo)")
     .eq("status", "ativo")
     .is("deleted_at", null);
   clientsQuery = buildClientFilterQuery(clientsQuery as never, filter) as never;
@@ -543,7 +543,7 @@ export async function _getCarteiraPorAssessorImpl(filter?: ClientFilter, mesRef?
     assessor_id: string | null;
     coordenador_id: string | null;
     tipo_relacao: string | null;
-    assessor: { nome: string; especialidade: string | null } | null;
+    assessor: { nome: string; especialidade: string | null; ativo: boolean | null } | null;
   }>;
   const ajusteByClient = new Map(
     ((ajustesData ?? []) as Array<{ client_id: string; tipo: string; valor_desconto: number | null }>).map(
@@ -554,6 +554,8 @@ export async function _getCarteiraPorAssessorImpl(filter?: ClientFilter, mesRef?
   const groups = new Map<string, { nome: string; especialidade: string | null; qtd: number; valor: number }>();
   for (const c of clients) {
     if (!c.assessor_id || !c.assessor) continue;
+    // Quem saiu da empresa (colaborador desativado) não aparece na carteira.
+    if (c.assessor.ativo === false) continue;
     const cur = groups.get(c.assessor_id) ?? { nome: c.assessor.nome, especialidade: c.assessor.especialidade ?? null, qtd: 0, valor: 0 };
     cur.qtd += 1;
     // Só clientes 'comum' faturam. parceria/permuta entram na qtd mas
@@ -597,7 +599,8 @@ export async function getCarteiraPorAssessor(filter?: ClientFilter, mesRef?: str
     // v3: filter ganhou unitId (multi-tenant)
     // v4: qtdClientes inclui parceria/permuta (valorTotal segue só comum)
     // v5: AssessorCarteira ganhou `especialidade` (selo e-commerce)
-    ["dashboard-carteira-por-assessor-v5"],
+    // v6: esconde assessor desativado (ativo=false)
+    ["dashboard-carteira-por-assessor-v6"],
     { revalidate: 300, tags: ["dashboard"] },
   );
   return cached(JSON.stringify({ f: filter ?? null, m: mesRef ?? null }));
