@@ -150,6 +150,12 @@ export interface TaskFilters {
    * algum mês.
    */
   mes?: string;
+  /**
+   * Com `mes`: tarefas ainda abertas (não concluídas/postadas) entram mesmo
+   * criadas em outro mês. Usado nas abas pessoais — trabalho pendente criado
+   * mês passado não pode sumir de "Atribuídas a mim" na virada do mês.
+   */
+  mesIncluiAbertas?: boolean;
 }
 
 async function _listTasksImpl(filters?: TaskFilters): Promise<TaskRow[]> {
@@ -209,9 +215,15 @@ async function _listTasksImpl(filters?: TaskFilters): Promise<TaskRow[]> {
     // created_at é timestamptz. Filtra pelo intervalo do mês em Cuiabá
     // (UTC-4, sem DST), traduzido pra UTC: dia 1 00:00 Cuiabá = dia 1 04:00 UTC.
     const { start, end } = monthRangeIso(filters.mes);
-    query = query
-      .gte("created_at", `${start}T04:00:00.000Z`)
-      .lt("created_at", `${end}T04:00:00.000Z`);
+    const ini = `${start}T04:00:00.000Z`;
+    const fim = `${end}T04:00:00.000Z`;
+    if (filters.mesIncluiAbertas) {
+      query = query.or(
+        `status.not.in.(concluida,postada),and(created_at.gte.${ini},created_at.lt.${fim})`,
+      );
+    } else {
+      query = query.gte("created_at", ini).lt("created_at", fim);
+    }
   }
 
   const { data, error } = await query;
@@ -236,7 +248,8 @@ export async function listTasks(filters?: TaskFilters): Promise<TaskRow[]> {
     // v6: filtro de mês adicionado
     // v7: filtro de mês passou de due_date pra created_at
     // v8: filtros responsavel/participante (aba "Atribuídas a mim" x "Acompanho")
-    ["tarefas-list-v8"],
+    // v9: mesIncluiAbertas (abertas de outros meses nas abas pessoais)
+    ["tarefas-list-v9"],
     { revalidate: 60, tags: ["tasks"] },
   );
   return cached(JSON.stringify(filters ?? null));
