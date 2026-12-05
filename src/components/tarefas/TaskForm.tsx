@@ -144,7 +144,7 @@ export function TaskForm({
   }
 
   // Ao trocar cliente: puxa equipe e auto-adiciona coordenador + assessor como
-  // atribuídos adicionais. NÃO preenche o "Responsável pela execução" (executor
+  // atribuídos adicionais (menos sócio). NÃO preenche o "Responsável pela execução" (executor
   // é definido manualmente pelo criador da tarefa).
   useEffect(() => {
     if (isEdit) return; // edit não auto-puxa pra não atropelar
@@ -152,8 +152,11 @@ export function TaskForm({
     let cancelled = false;
     fetchClienteEquipeAction(clientId).then((equipe) => {
       if (cancelled || !equipe) return;
+      // Sócio não entra automático (pediu a Yasmin): acompanha pela aba
+      // "Acompanho" só quando alguém adicionar na mão.
+      const ehSocio = (id: string) => profiles.find((p) => p.id === id)?.role === "socio";
       const equipeIds = [equipe.coordenador_id, equipe.assessor_id]
-        .filter((id): id is string => !!id);
+        .filter((id): id is string => !!id && !ehSocio(id));
       if (equipeIds.length === 0) return;
       setParticipantes((prev) => Array.from(new Set([...prev, ...equipeIds])));
     });
