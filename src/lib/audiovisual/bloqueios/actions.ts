@@ -61,7 +61,7 @@ export async function solicitarBloqueioAction(formData: FormData): Promise<Resul
     dados_depois: parsed.data as unknown as Record<string, unknown>,
   });
 
-  const coordIds = await getCoordenadoresAudiovisualIds();
+  const coordIds = await getCoordenadoresAudiovisualIds({ incluirSocio: true });
   await dispatchNotification({
     evento_tipo: "bloqueio_agenda_solicitado",
     titulo: "Nova solicitação de bloqueio de agenda",

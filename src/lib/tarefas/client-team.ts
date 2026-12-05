@@ -24,12 +24,20 @@ export async function getClienteEquipe(clientId: string): Promise<ClienteEquipe 
  * uma demanda de vídeo - pra ele acompanhar a entrega independente de quem
  * vai executar.
  */
-export async function getCoordenadoresAudiovisualIds(): Promise<string[]> {
+export async function getCoordenadoresAudiovisualIds(
+  opts: { incluirSocio?: boolean } = {},
+): Promise<string[]> {
+  // Sócio NÃO entra como participante automático de tarefa: a Yasmin virava
+  // participante de toda tarefa de vídeo/edição (centenas por mês). Só quem
+  // precisa avisar aprovador (bloqueio de agenda) pede incluirSocio.
+  const roles = opts.incluirSocio
+    ? (["audiovisual_chefe", "socio"] as const)
+    : (["audiovisual_chefe"] as const);
   const supabase = await createClient();
   const { data } = await supabase
     .from("profiles")
     .select("id")
-    .in("role", ["audiovisual_chefe", "socio"])
+    .in("role", roles)
     .eq("ativo", true);
   return (data ?? []).map((p) => p.id as string);
 }
