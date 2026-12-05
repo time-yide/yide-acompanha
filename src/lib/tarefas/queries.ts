@@ -129,6 +129,10 @@ export function monthRangeIso(mes: string): { start: string; end: string } {
 export interface TaskFilters {
   status?: TaskStatus[];
   atribuidoA?: string;
+  /** Só onde a pessoa é o "Responsável pela execução" (atribuido_a). */
+  responsavel?: string;
+  /** Só onde a pessoa é participante (acompanha) e NÃO é a executora. */
+  participante?: string;
   criadoPor?: string;
   clientId?: string;
   prioridade?: ("alta" | "media" | "baixa")[];
@@ -174,6 +178,12 @@ async function _listTasksImpl(filters?: TaskFilters): Promise<TaskRow[]> {
     query = query.or(
       `atribuido_a.eq.${filters.atribuidoA},participantes_ids.cs.{${filters.atribuidoA}}`,
     );
+  }
+  if (filters?.responsavel) query = query.eq("atribuido_a", filters.responsavel);
+  if (filters?.participante) {
+    query = query
+      .contains("participantes_ids", [filters.participante])
+      .neq("atribuido_a", filters.participante);
   }
   if (filters?.criadoPor) query = query.eq("criado_por", filters.criadoPor);
   if (filters?.clientId) query = query.eq("client_id", filters.clientId);
@@ -225,7 +235,8 @@ export async function listTasks(filters?: TaskFilters): Promise<TaskRow[]> {
     // v5: filtros ganharam unitClientIds (multi-tenant)
     // v6: filtro de mês adicionado
     // v7: filtro de mês passou de due_date pra created_at
-    ["tarefas-list-v7"],
+    // v8: filtros responsavel/participante (aba "Atribuídas a mim" x "Acompanho")
+    ["tarefas-list-v8"],
     { revalidate: 60, tags: ["tasks"] },
   );
   return cached(JSON.stringify(filters ?? null));

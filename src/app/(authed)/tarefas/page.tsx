@@ -20,7 +20,7 @@ import { TasksRealtimeWatcher } from "@/components/tarefas/TasksRealtimeWatcher"
 import { buttonVariants } from "@/components/ui/button";
 import { Plus, BarChart3 } from "lucide-react";
 
-type Aba = "minhas" | "criadas" | "todas";
+type Aba = "minhas" | "acompanho" | "criadas" | "todas";
 type View = "board" | "list" | "grafico";
 
 const VALID_GROUP_BY: GroupBy[] = ["prazo", "cliente", "responsavel", "prioridade"];
@@ -42,7 +42,13 @@ export default async function TarefasPage({ searchParams }: { searchParams: Prom
   const user = await requireAuth();
 
   const aba: Aba =
-    params.aba === "minhas" ? "minhas" : params.aba === "criadas" ? "criadas" : "todas";
+    params.aba === "minhas"
+      ? "minhas"
+      : params.aba === "acompanho"
+        ? "acompanho"
+        : params.aba === "criadas"
+          ? "criadas"
+          : "todas";
   const view: View =
     params.view === "list" ? "list" : params.view === "grafico" ? "grafico" : "board";
   const groupBy: GroupBy = VALID_GROUP_BY.includes(params.groupBy as GroupBy)
@@ -68,7 +74,11 @@ export default async function TarefasPage({ searchParams }: { searchParams: Prom
   if (mesEscolhido) filters.mes = mesEscolhido;
 
   // Sem filtro de status - Quadro mostra todas as colunas; Lista agrupa concluídas em seção própria
-  if (aba === "minhas") filters.atribuidoA = user.id;
+  // "Atribuídas a mim" = só o que EU executo. Antes incluía também onde sou
+  // participante (coordenador do cliente / sócio entram automático em quase
+  // toda tarefa) e a aba enchia de trabalho dos outros. Isso vai pra "Acompanho".
+  if (aba === "minhas") filters.responsavel = user.id;
+  else if (aba === "acompanho") filters.participante = user.id;
   else if (aba === "criadas") filters.criadoPor = user.id;
   else if (aba === "todas" && params.atribuido && params.atribuido !== "qualquer") {
     filters.atribuidoA = params.atribuido;
@@ -145,6 +155,8 @@ export default async function TarefasPage({ searchParams }: { searchParams: Prom
         {tabLink("todas", "Todas")}
         <span className="text-muted-foreground">·</span>
         {tabLink("minhas", "Atribuídas a mim")}
+        <span className="text-muted-foreground">·</span>
+        {tabLink("acompanho", "Acompanho")}
         <span className="text-muted-foreground">·</span>
         {tabLink("criadas", "Criadas por mim")}
       </div>
